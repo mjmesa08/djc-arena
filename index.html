@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Project D.J.C. A.R.E.N.A.</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+:root{--navy:#0B1F3A;--navy2:#13305A;--cyan:#00B4D8;--teal:#0E9F8E;--amber:#FFB703;--coral:#F25C54;--ice:#EAF4FB;--ink:#13233F;--muted:#6B7A90;
+--a0:#E21B3C;--a1:#1368CE;--a2:#D89E00;--a3:#26890C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--navy);color:#fff;min-height:100vh;-webkit-tap-highlight-color:transparent}
+body.light{background:var(--ice);color:var(--ink)}
+#app{max-width:1200px;margin:0 auto;padding:18px 16px 40px;min-height:100vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;cursor:pointer}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--cyan);display:grid;place-items:center;font-size:20px}
+.crumbs{font-size:13px;opacity:.75;margin-bottom:10px}
+h1{font-size:clamp(26px,5vw,44px);line-height:1.15;margin-bottom:8px}
+h2{font-size:clamp(20px,3.5vw,30px);margin-bottom:12px}
+p.sub{opacity:.8;margin-bottom:22px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--navy2);border-radius:18px;padding:20px;cursor:pointer;border:2px solid transparent;transition:transform .12s,border-color .12s;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px}
+.card b{font-size:19px}
+.card small{opacity:.75;font-size:14px}
+.btn{border:0;border-radius:14px;padding:14px 22px;font-size:17px;font-weight:700;cursor:pointer;background:var(--cyan);color:var(--navy);display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.ghost{background:transparent;color:inherit;border:2px solid rgba(255,255,255,.35)}
+body.light .btn.ghost{border-color:#b9c9d8}
+.btn.amber{background:var(--amber)}.btn.coral{background:var(--coral);color:#fff}.btn.teal{background:var(--teal);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:9px 14px;font-size:14px;border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,textarea{width:100%;border-radius:14px;border:2px solid #c9d8e4;padding:14px 16px;font-size:18px;font-family:inherit;color:var(--ink);background:#fff}
+textarea{font-size:15px;min-height:220px}
+.panel{background:var(--navy2);border-radius:20px;padding:22px}
+body.light .panel{background:#fff;box-shadow:0 4px 18px rgba(11,31,58,.08)}
+.join-box{display:flex;gap:10px;margin-top:6px}
+.join-box input{flex:1;text-align:center;letter-spacing:4px;font-weight:800}
+.section-gap{margin-top:30px}
+.maint{text-align:center;padding:50px 20px}
+.maint .big{font-size:80px;margin-bottom:10px}
+/* lobby */
+.lobby{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:20px}
+@media(max-width:800px){.lobby{grid-template-columns:1fr}}
+.qrbox{background:#fff;border-radius:20px;padding:18px;text-align:center;color:var(--ink)}
+.qrbox svg,.qrbox img{width:100%;max-width:320px;height:auto}
+.pin{font-size:46px;font-weight:900;letter-spacing:6px;color:var(--navy)}
+.url{font-size:12px;word-break:break-all;color:var(--muted);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:rgba(255,255,255,.12);padding:8px 14px;border-radius:999px;font-weight:700;animation:pop .25s}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+/* question host */
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.qtext{background:#fff;color:var(--ink);border-radius:20px;padding:26px;font-size:clamp(22px,3.6vw,40px);font-weight:800;text-align:center;margin-bottom:16px;min-height:120px;display:grid;place-items:center}
+.timer{width:84px;height:84px;border-radius:50%;background:var(--amber);color:var(--navy);display:grid;place-items:center;font-size:34px;font-weight:900;flex:none}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ans{border-radius:16px;padding:20px;font-size:clamp(17px,2.4vw,26px);font-weight:800;display:flex;align-items:center;gap:14px;color:#fff;min-height:84px;border:0;text-align:left;position:relative;overflow:hidden}
+.ans .shape{font-size:30px;flex:none;width:36px;text-align:center}
+.c0{background:var(--a0)}.c1{background:var(--a1)}.c2{background:var(--a2)}.c3{background:var(--a3)}
+.ans.dim{opacity:.28}
+.ans .cnt{margin-left:auto;font-size:22px;background:rgba(0,0,0,.25);border-radius:10px;padding:4px 12px}
+.answered{font-size:18px;opacity:.85}
+/* player */
+.pwrap{max-width:520px;margin:0 auto}
+.pans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pans .ans{min-height:150px;flex-direction:column;justify-content:center;text-align:center;font-size:18px;cursor:pointer}
+.pans.two .ans{min-height:200px}
+.pans .ans .shape{font-size:40px;width:auto}
+.status{text-align:center;padding:40px 16px}
+.status .big{font-size:72px}
+.status h2{margin-top:10px}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.res-ok{background:var(--a3)!important}.res-no{background:var(--a0)!important}
+/* board */
+.board{display:flex;flex-direction:column;gap:10px;max-width:760px;margin:0 auto}
+.brow{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:14px;padding:14px 18px;font-size:20px;font-weight:700}
+.brow .rk{width:38px;height:38px;border-radius:50%;background:var(--ice);display:grid;place-items:center;font-weight:900}
+.brow .sc{margin-left:auto;font-weight:900}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:20px 0 26px}
+.pod{width:min(30%,200px);text-align:center}
+.pod .bar{border-radius:14px 14px 0 0;display:grid;place-items:center;font-size:44px;font-weight:900;color:var(--navy)}
+.pod .nm{font-weight:800;font-size:18px;margin-bottom:6px;word-break:break-word}
+.pod .pts{opacity:.85;margin-bottom:8px}
+/* wheel */
+.wheel-wrap{display:grid;grid-template-columns:1fr minmax(260px,340px);gap:20px}
+@media(max-width:800px){.wheel-wrap{grid-template-columns:1fr}}
+.wheel-stage{position:relative;max-width:560px;margin:0 auto;width:100%}
+.wheel-stage canvas{width:100%;height:auto;display:block}
+.pointer{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:22px solid transparent;border-bottom:22px solid transparent;border-right:40px solid var(--amber);filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.winner{font-size:clamp(26px,4vw,42px);font-weight:900;text-align:center;margin:14px 0;min-height:52px;color:var(--amber)}
+.note{font-size:13px;opacity:.75;margin-top:8px;line-height:1.5}
+.demo{background:var(--amber);color:var(--navy);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.list li{margin:6px 0 6px 20px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:9}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+/* =====================================================================
+   1) I-PASTE DITO ANG FIREBASE CONFIG MO (tingnan ang step-by-step).
+   Kapag null, tatakbo sa DEMO MODE: gumagana lang sa iisang browser
+   (bukas ng dalawang tab) para ma-try mo bago i-online.
+   ===================================================================== */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDKR4K1_eXJHhenJBa-4MkQ8y5mDqbkzW4",
+  authDomain: "djc-arena.firebaseapp.com",
+  databaseURL: "https://djc-arena-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "djc-arena",
+  storageBucket: "djc-arena.firebasestorage.app",
+  messagingSenderId: "64675703598",
+  appId: "1:64675703598:web:a13a609b3820154e5728bf"
+};
+/* Halimbawa:
+const FIREBASE_CONFIG = {
+  apiKey: "AIza....",
+  authDomain: "djc-quiz.firebaseapp.com",
+  databaseURL: "https://djc-quiz-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "djc-quiz",
+  appId: "1:123:web:abc"
+};
+*/
+
+/* ===================== SETTINGS ===================== */
+const SCHOOL = "LPCNSHS – Doña Josefa Campus";
+const MAINT_MSG = "System Maintenance. Will update soon.";
+
+/* ===================== NAVIGATION DATA ===================== */
+const TRACKS = {
+  academic: { name: "Academic", icon: "🎓", color: "var(--cyan)",
+    clusters: { be: "Business and Entrepreneurship (BE)", humss: "Humanities and Social Sciences (HUMSS)", stem: "Science, Technology, Engineering and Mathematics (STEM)" } },
+  techpro: { name: "Technical-Professional", icon: "🛠️", color: "var(--amber)",
+    clusters: { ht: "Hotel and Tourism", ict: "Information and Communications Technology (ICT)" } },
+};
+// Only these combinations have subjects. Everything else shows the maintenance page.
+const SUBJECTS = {
+  "techpro/ict/11": ["ec", "mk", "gm", "gs", "lcs", "pkl", "css"],
+};
+const SUBJECT_INFO = {
+  ec: { name: "Effective Communication", icon: "💬" },
+  mk: { name: "Mabisang Komunikasyon", icon: "🗣️" },
+  gm: { name: "General Mathematics", icon: "➗" },
+  gs: { name: "General Science", icon: "🔬" },
+  lcs: { name: "Life and Career Skills", icon: "🧭" },
+  pkl: { name: "Pag-aaral ng Kasaysayan at Lipunang Pilipino", icon: "📜" },
+  css: { name: "Computer Systems Servicing", icon: "🖥️" },
+};
+
+/* ===================== QUESTION BANK =====================
+   Format: [question, [choices...], index of correct choice]
+   Quiz Race = 4 choices, 20 seconds. Tama o Mali = 2 choices, 10 seconds. */
+const TF_EN = ["True", "False"], TF_FIL = ["Tama", "Mali"];
+const BANK = {
+  ec: {
+    mcq: [
+      ["In the communication process, who encodes the message?", ["Sender", "Receiver", "Channel", "Noise"], 0],
+      ["The receiver's response to the message is called…", ["Context", "Feedback", "Channel", "Encoding"], 1],
+      ["A loud electric fan that drowns out the teacher's voice is a…", ["Semantic barrier", "Cultural barrier", "Physical barrier", "Psychological barrier"], 2],
+      ["Using jargon that your audience does not understand creates a…", ["Semantic barrier", "Physical barrier", "Physiological barrier", "Time barrier"], 0],
+      ["Which model shows communication as a one-way process?", ["Transactional", "Interactive", "Linear", "Circular"], 2],
+      ["Which model treats both people as senders and receivers at the same time?", ["Linear", "Transactional", "Shannon-Weaver", "Aristotle's"], 1],
+      ["Eye contact, gestures and facial expressions are forms of…", ["Written communication", "Verbal communication", "Nonverbal communication", "Mass communication"], 2],
+      ["Which opening is best for a formal email to your principal?", ["Hey! Need ko po…", "Good morning, Ma'am. I would like to request…", "Yo, quick question…", "Pls reply asap"], 1],
+      ["Which is one of the 7 Cs of communication?", ["Complexity", "Cleverness", "Courtesy", "Coverage"], 2],
+      ["Talking to yourself while planning your day is…", ["Intrapersonal communication", "Interpersonal communication", "Public communication", "Mass communication"], 0],
+    ],
+    tf: [
+      ["Communication can happen without words.", 0],
+      ["Feedback is not part of the communication process.", 1],
+      ["Tone of voice is part of nonverbal communication.", 0],
+      ["A message is always understood exactly as the sender intended.", 1],
+      ["The channel is the medium used to send a message.", 0],
+    ], tfWords: TF_EN,
+  },
+  mk: {
+    mcq: [
+      ["Ano ang tawag sa nagpapadala ng mensahe?", ["Tagatanggap", "Tagapagpadala", "Daluyan", "Puna"], 1],
+      ["Ang tugon ng tagatanggap sa mensahe ay tinatawag na…", ["Ingay", "Konteksto", "Puna", "Daluyan"], 2],
+      ["Alin ang halimbawa ng di-berbal na komunikasyon?", ["Pagtango ng ulo", "Pagsulat ng liham", "Pagbigkas ng tula", "Pagbasa ng balita"], 0],
+      ["Ang pakikipag-usap sa sarili ay komunikasyong…", ["Interpersonal", "Pampubliko", "Intrapersonal", "Pangmasa"], 2],
+      ["Ang pag-uusap ng dalawang magkaibigan ay komunikasyong…", ["Intrapersonal", "Interpersonal", "Pangmasa", "Pampubliko"], 1],
+      ["Ang talumpati sa harap ng buong paaralan ay halimbawa ng komunikasyong…", ["Pampubliko", "Intrapersonal", "Interpersonal", "Pansarili"], 0],
+      ["Alin ang pormal na pagbati?", ["Uy, musta?", "Magandang umaga po, Ginang Santos.", "Hoy, tara!", "Sup, bes?"], 1],
+      ["Ang malakas na busina ng sasakyan habang nagkaklase ay halimbawa ng…", ["Semantikong hadlang", "Pisikal na hadlang", "Kultural na hadlang", "Sikolohikal na hadlang"], 1],
+      ["Ayon sa Saligang Batas ng 1987, ano ang wikang pambansa ng Pilipinas?", ["Tagalog", "Ingles", "Filipino", "Pilipino"], 2],
+      ["Ang paraan o midyum kung paano naipapasa ang mensahe ay ang…", ["Daluyan", "Puna", "Konteksto", "Ingay"], 0],
+    ],
+    tf: [
+      ["Bahagi ng proseso ng komunikasyon ang puna.", 0],
+      ["Ang kumpas ng kamay ay berbal na komunikasyon.", 1],
+      ["Filipino ang wikang pambansa ng Pilipinas.", 0],
+      ["Pareho dapat ang pananalita sa kaibigan at sa punongguro sa lahat ng pagkakataon.", 1],
+      ["Nakaaapekto ang konteksto sa pag-unawa ng mensahe.", 0],
+    ], tfWords: TF_FIL,
+  },
+  gm: {
+    mcq: [
+      ["If f(x) = 2x + 3, what is f(4)?", ["8", "11", "14", "9"], 1],
+      ["Which set of ordered pairs is a function?", ["{(1,2), (1,3), (2,4)}", "{(2,5), (2,6), (3,7)}", "{(1,2), (2,3), (3,4)}", "{(4,1), (4,2), (4,3)}"], 2],
+      ["Simple interest on ₱10,000 at 5% per year for 2 years is…", ["₱500", "₱1,000", "₱1,500", "₱2,000"], 1],
+      ["What is 25% of 80?", ["15", "20", "25", "32"], 1],
+      ["3/4 + 1/8 = ?", ["4/12", "5/8", "7/8", "1"], 2],
+      ["The domain of f(x) = 1/x is all real numbers except…", ["1", "-1", "0", "x"], 2],
+      ["What is the mean of 4, 6, 8 and 10?", ["6", "7", "8", "28"], 1],
+      ["A ₱1,200 item is on 15% discount. What is the sale price?", ["₱1,020", "₱1,180", "₱1,050", "₱180"], 0],
+      ["Solve: 3x − 5 = 10", ["x = 3", "x = 5", "x = 15", "x = 1.67"], 1],
+      ["What comes next: 3, 6, 12, 24, …", ["30", "36", "48", "60"], 2],
+    ],
+    tf: [
+      ["The slope of y = 2x + 1 is 2.", 0],
+      ["0.5 is equal to 50%.", 0],
+      ["Compound interest earns interest only on the original principal.", 1],
+      ["(−3)² = −9", 1],
+      ["Every function is a relation.", 0],
+    ], tfWords: TF_EN,
+  },
+  gs: {
+    mcq: [
+      ["What is the basic unit of life?", ["Atom", "Cell", "Tissue", "Organ"], 1],
+      ["What is the chemical formula of water?", ["CO₂", "O₂", "H₂O", "NaCl"], 2],
+      ["Which organelle is called the powerhouse of the cell?", ["Nucleus", "Ribosome", "Mitochondrion", "Cell wall"], 2],
+      ["What is the SI unit of force?", ["Joule", "Newton", "Watt", "Pascal"], 1],
+      ["Which planet is closest to the Sun?", ["Venus", "Earth", "Mars", "Mercury"], 3],
+      ["A substance with a pH of 2 is…", ["Acidic", "Neutral", "Basic", "Salty"], 0],
+      ["The process plants use to make food from sunlight is…", ["Respiration", "Photosynthesis", "Digestion", "Evaporation"], 1],
+      ["Which gas do plants take in for photosynthesis?", ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], 2],
+      ["Which energy source is renewable?", ["Coal", "Natural gas", "Solar", "Oil"], 2],
+      ["Which state of matter has a definite volume but no definite shape?", ["Solid", "Liquid", "Gas", "Plasma"], 1],
+    ],
+    tf: [
+      ["Sound travels faster in a vacuum than in air.", 1],
+      ["Earth's rotation causes day and night.", 0],
+      ["The nucleus of an atom contains protons and neutrons.", 0],
+      ["Melting ice is a chemical change.", 1],
+      ["The Philippines lies along the Pacific Ring of Fire.", 0],
+    ], tfWords: TF_EN,
+  },
+  lcs: {
+    mcq: [
+      ["In a SMART goal, what does S stand for?", ["Simple", "Specific", "Strong", "Smart"], 1],
+      ["A document that summarizes your education, skills and experience is a…", ["Resume", "Report card", "Diary", "Certificate"], 0],
+      ["What is the best first step when you disagree with a groupmate?", ["Ignore them", "Post about it online", "Talk calmly and listen to their side", "Leave the group"], 2],
+      ["The ability to understand and manage your own emotions is…", ["Emotional intelligence", "Physical fitness", "Memorization", "Time pressure"], 0],
+      ["Listing your income and expenses to control spending is called…", ["Borrowing", "Budgeting", "Investing", "Bargaining"], 1],
+      ["Which of these is a soft skill?", ["Welding", "Typing speed", "Teamwork", "Coding"], 2],
+      ["What should you do before a job interview?", ["Arrive late to look busy", "Research the company and dress properly", "Skip breakfast", "Bring a friend to answer"], 1],
+      ["A test that matches your interests with possible careers is a…", ["Career interest inventory", "Blood test", "Final exam", "Spelling test"], 0],
+      ["Planning tasks by importance and deadline is…", ["Procrastination", "Multitasking", "Time management", "Daydreaming"], 2],
+      ["Which goal is a long-term goal?", ["Finish homework tonight", "Become a licensed IT professional", "Eat lunch", "Charge my phone"], 1],
+    ],
+    tf: [
+      ["Your strengths and interests can guide your career choice.", 0],
+      ["Being late repeatedly has no effect on your work reputation.", 1],
+      ["Asking for help is a sign of weakness.", 1],
+      ["Saving small amounts regularly builds good money habits.", 0],
+      ["A resume should include false information to impress employers.", 1],
+    ], tfWords: TF_EN,
+  },
+  pkl: {
+    mcq: [
+      ["Alin ang halimbawa ng primaryang sanggunian?", ["Textbook sa kasaysayan", "Talaarawan ng isang saksi sa pangyayari", "Encyclopedia", "Buod ng guro"], 1],
+      ["Sino ang sumulat ng Noli Me Tangere?", ["Andres Bonifacio", "Jose Rizal", "Apolinario Mabini", "Marcelo H. del Pilar"], 1],
+      ["Anong taon ipinahayag ang kalayaan ng Pilipinas sa Kawit, Cavite?", ["1896", "1898", "1946", "1872"], 1],
+      ["Sino ang nagtatag ng Katipunan?", ["Andres Bonifacio", "Emilio Aguinaldo", "Jose Rizal", "Juan Luna"], 0],
+      ["Ano ang pinakamaliit na yunit pampolitika noong panahong prekolonyal?", ["Lalawigan", "Barangay", "Lungsod", "Rehiyon"], 1],
+      ["Ano ang tawag sa sinaunang sistema ng pagsulat ng mga Pilipino?", ["Alibata ng Espanyol", "Baybayin", "Abakada", "Romano"], 1],
+      ["Anong taon dumating ang ekspedisyon ni Magellan sa Pilipinas?", ["1521", "1565", "1492", "1898"], 0],
+      ["Kailan naganap ang EDSA People Power Revolution?", ["1972", "1983", "1986", "2001"], 2],
+      ["Ang Saligang Batas na umiiral ngayon ay pinagtibay noong…", ["1935", "1973", "1987", "1998"], 2],
+      ["Sino ang sumulat ng Kartilya ng Katipunan?", ["Emilio Jacinto", "Jose Rizal", "Graciano Lopez Jaena", "Melchora Aquino"], 0],
+    ],
+    tf: [
+      ["Ang aklat na isinulat tungkol sa isang pangyayari matagal na itong naganap ay sekundaryang sanggunian.", 0],
+      ["Ang Baybayin ay dinala ng mga Espanyol sa Pilipinas.", 1],
+      ["Ipinagdiriwang ang Araw ng Kalayaan tuwing Hunyo 12.", 0],
+      ["Si Jose Rizal ang nagtatag ng Katipunan.", 1],
+      ["Ang barangay ay may pinuno na tinatawag na datu.", 0],
+    ], tfWords: TF_FIL,
+  },
+  css: {
+    mcq: [
+      ["Which part is called the brain of the computer?", ["RAM", "CPU", "PSU", "HDD"], 1],
+      ["Which memory loses its data when the power is turned off?", ["ROM", "SSD", "RAM", "Flash drive"], 2],
+      ["Which tool protects components from electrostatic discharge?", ["Pliers", "Anti-static wrist strap", "Crimping tool", "Multimeter"], 1],
+      ["Which component supplies power to the other parts?", ["Motherboard", "PSU", "GPU", "NIC"], 1],
+      ["The main circuit board of a computer is the…", ["Motherboard", "Daughterboard", "Breadboard", "Keyboard"], 0],
+      ["Which of these is an input device?", ["Monitor", "Printer", "Keyboard", "Speaker"], 2],
+      ["Which connector is used on UTP network cables?", ["RJ45", "VGA", "HDMI", "USB-C"], 0],
+      ["Which command checks if another computer on the network is reachable?", ["format", "ping", "dir", "cls"], 1],
+      ["Which one is an operating system?", ["Microsoft Word", "Google Chrome", "Windows 11", "Adobe Photoshop"], 2],
+      ["In the T568B standard, what color is pin 1?", ["White-orange", "Orange", "White-green", "Blue"], 0],
+    ],
+    tf: [
+      ["SSDs have no moving parts.", 0],
+      ["It is safe to open the PSU while it is plugged in.", 1],
+      ["An IP address identifies a device on a network.", 0],
+      ["ROM loses its data when the power is off.", 1],
+      ["A UPS gives backup power during a brownout.", 0],
+    ], tfWords: TF_EN,
+  },
+};
+
+function gamesFor(subj) {
+  const b = BANK[subj], name = SUBJECT_INFO[subj].name;
+  const games = [
+    { id: subj + ":mcq", title: "Quiz Race", desc: "10 questions • 4 choices • 20 seconds each", icon: "🏁", subject: name, time: 20,
+      qs: b.mcq.map(q => ({ q: q[0], c: q[1], a: q[2] })) },
+    { id: subj + ":tf", title: b.tfWords === TF_FIL ? "Tama o Mali Blitz" : "True or False Blitz", desc: "5 statements • 2 choices • 10 seconds each", icon: "⚡", subject: name, time: 10,
+      qs: b.tf.map(q => ({ q: q[0], c: b.tfWords, a: q[1] })) },
+  ];
+  const custom = loadCustom(subj);
+  if (custom.length) games.push({ id: subj + ":custom", title: "Sariling Quiz (Custom)", desc: custom.length + " questions • ginawa ng guro • 20 seconds each", icon: "✏️", subject: name, time: 20, qs: custom });
+  return games;
+}
+function loadCustom(subj) { try { return JSON.parse(localStorage.getItem("djcq_custom_" + subj) || "[]"); } catch { return []; } }
+function parseCustom(text) {
+  // Q: question / A) choice / *B) correct choice
+  const out = []; let cur = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim(); if (!line) continue;
+    const mq = line.match(/^Q[:.)]\s*(.+)$/i);
+    const mc = line.match(/^(\*)?\s*([A-D])[).:]\s*(.+)$/i);
+    if (mq) { if (cur) out.push(cur); cur = { q: mq[1], c: [], a: -1 }; }
+    else if (mc && cur) { if (mc[1]) cur.a = cur.c.length; cur.c.push(mc[3]); }
+  }
+  if (cur) out.push(cur);
+  return out.filter(q => q.c.length >= 2 && q.a >= 0);
+}
+
+/* ===================== DATABASE ADAPTER ===================== */
+let DB;
+async function initDB() {
+  if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
+    const fa = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    const fd = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+    const d = fd.getDatabase(fa.initializeApp(FIREBASE_CONFIG));
+    let offset = 0; fd.onValue(fd.ref(d, ".info/serverTimeOffset"), s => offset = s.val() || 0);
+    const r = p => fd.ref(d, p);
+    DB = { live: true,
+      set: (p, v) => fd.set(r(p), v), update: (p, v) => fd.update(r(p), v),
+      get: async p => (await fd.get(r(p))).val(), remove: p => fd.remove(r(p)),
+      on: (p, cb) => fd.onValue(r(p), s => cb(s.val())), now: () => Date.now() + offset };
+  } else {
+    // DEMO MODE: shared through localStorage, works across tabs of ONE browser.
+    const KEY = "djcq_demo_db", ch = ("BroadcastChannel" in window) ? new BroadcastChannel("djcq") : null;
+    const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
+    const subs = new Set();
+    const getP = (o, p) => p.split("/").filter(Boolean).reduce((a, k) => a == null ? null : (a[k] ?? null), o);
+    const setP = (o, p, v) => { const ks = p.split("/").filter(Boolean); let a = o; ks.slice(0, -1).forEach(k => { if (typeof a[k] !== "object" || a[k] === null) a[k] = {}; a = a[k]; }); if (v === null) delete a[ks.at(-1)]; else a[ks.at(-1)] = JSON.parse(JSON.stringify(v)); };
+    const fire = () => { const db = load(); subs.forEach(s => s.cb(getP(db, s.p))); };
+    const write = fn => { const db = load(); fn(db); localStorage.setItem(KEY, JSON.stringify(db)); fire(); ch && ch.postMessage(1); };
+    ch && (ch.onmessage = fire); window.addEventListener("storage", e => e.key === KEY && fire());
+    DB = { live: false,
+      set: async (p, v) => write(db => setP(db, p, v)),
+      update: async (p, v) => write(db => Object.entries(v).forEach(([k, val]) => setP(db, p + "/" + k, val))),
+      get: async p => getP(load(), p), remove: async p => write(db => setP(db, p, null)),
+      on: (p, cb) => { const s = { p, cb }; subs.add(s); setTimeout(() => cb(getP(load(), p)), 0); return () => subs.delete(s); },
+      now: () => Date.now() };
+  }
+}
+
+/* ===================== HELPERS ===================== */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SHAPES = ["▲", "◆", "●", "■"];
+let unsubs = [], timers = [];
+function cleanup() { unsubs.forEach(u => { try { u(); } catch {} }); unsubs = []; timers.forEach(clearInterval); timers = []; }
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+function header(crumbs) {
+  return `<div class="top"><div class="brand" data-go="home"><div class="logo">🎯</div><span>D.J.C. A.R.E.N.A.<small style="display:block;font-size:11px;font-weight:600;opacity:.7">Active Review and Engagement through Networked Assessment</small></span></div>
+  <div class="row">${DB.live ? "" : '<span class="demo">DEMO MODE</span>'}<button class="btn sm ghost" data-go="wheel">🎡 Wheel of Names</button></div></div>
+  ${crumbs ? `<div class="crumbs">${crumbs}</div>` : ""}`;
+}
+function bindGo() {
+  app.querySelectorAll("[data-go]").forEach(el => el.onclick = () => go(el.dataset.go));
+}
+function joinURL(pin) { return location.origin + location.pathname + "?join=" + pin; }
+function rid(n = 10) { const a = "abcdefghijkmnpqrstuvwxyz23456789"; let s = ""; crypto.getRandomValues(new Uint8Array(n)).forEach(x => s += a[x % a.length]); return s; }
+
+/* ===================== ROUTER (host side) ===================== */
+const nav = { track: null, cluster: null, grade: null, subject: null };
+function go(where) {
+  cleanup(); document.body.classList.remove("light");
+  if (where === "home") { Object.assign(nav, { track: null, cluster: null, grade: null, subject: null }); return viewHome(); }
+  if (where === "wheel") return viewWheel();
+  if (where === "track") return viewClusters();
+  if (where === "cluster") return viewGrades();
+  if (where === "grade") return viewSubjects();
+  if (where === "subject") return viewGames();
+}
+function crumbsText() {
+  const t = nav.track && TRACKS[nav.track];
+  const parts = [];
+  if (t) parts.push(t.name);
+  if (nav.cluster) parts.push(t.clusters[nav.cluster].replace(/\s*\(.+\)/, "").length > 28 ? nav.cluster.toUpperCase() : t.clusters[nav.cluster].replace(/\s*\(.+\)/, ""));
+  if (nav.grade) parts.push("Grade " + nav.grade);
+  if (nav.subject) parts.push(SUBJECT_INFO[nav.subject].name);
+  return parts.map(esc).join(" › ");
+}
+
+function viewHome() {
+  app.innerHTML = header() + `
+  <h1>Project D.J.C. A.R.E.N.A.</h1><p style="font-size:18px;font-weight:700;color:var(--cyan);margin-bottom:6px">Doña Josefa Campus: Active Review and Engagement through Networked Assessment</p>
+  <p class="sub">${esc(SCHOOL)} • Pumili ng Track para mag-host ng laro, o i-type ang Game PIN para sumali.</p>
+  <div class="grid">${Object.entries(TRACKS).map(([k, t]) => `
+    <div class="card" data-track="${k}"><div class="ic" style="background:${t.color}">${t.icon}</div><b>${t.name}</b>
+    <small>${Object.keys(t.clusters).length} clusters</small></div>`).join("")}</div>
+  <div class="panel section-gap"><h2>Sasali ka? (Learner)</h2>
+    <p class="note" style="margin-bottom:10px">I-scan ang QR code sa screen ng teacher, o i-type ang 6-digit Game PIN.</p>
+    <div class="join-box"><input id="pinIn" inputmode="numeric" maxlength="6" placeholder="Game PIN"><button class="btn amber" id="joinBtn">Join</button></div></div>`;
+  bindGo();
+  app.querySelectorAll("[data-track]").forEach(el => el.onclick = () => { nav.track = el.dataset.track; go("track"); });
+  $("#joinBtn").onclick = () => { const p = $("#pinIn").value.trim(); if (/^\d{6}$/.test(p)) playerJoin(p); else toast("6 digits ang Game PIN"); };
+}
+function viewClusters() {
+  const t = TRACKS[nav.track];
+  app.innerHTML = header(crumbsText()) + `<h1>Pumili ng Cluster</h1><p class="sub">${esc(t.name)} Track</p>
+  <div class="grid">${Object.entries(t.clusters).map(([k, n]) => `<div class="card" data-cl="${k}"><div class="ic" style="background:${t.color}">${t.icon}</div><b>${esc(n)}</b></div>`).join("")}</div>
+  <div class="section-gap"><button class="btn ghost" data-go="home">← Back</button></div>`;
+  bindGo();
+  app.querySelectorAll("[data-cl]").forEach(el => el.onclick = () => { nav.cluster = el.dataset.cl; go("cluster"); });
+}
+function viewGrades() {
+  app.innerHTML = header(crumbsText()) + `<h1>Pumili ng Grade Level</h1><p class="sub">${esc(TRACKS[nav.track].clusters[nav.cluster])}</p>
+  <div class="grid">${[11, 12].map(g => `<div class="card" data-gr="${g}"><div class="ic" style="background:var(--teal)">${g}</div><b>Grade ${g}</b></div>`).join("")}</div>
+  <div class="section-gap"><button class="btn ghost" data-go="track">← Back</button></div>`;
+  bindGo();
+  app.querySelectorAll("[data-gr]").forEach(el => el.onclick = () => { nav.grade = el.dataset.gr; go("grade"); });
+}
+function viewSubjects() {
+  const key = `${nav.track}/${nav.cluster}/${nav.grade}`, list = SUBJECTS[key];
+  if (!list) {
+    app.innerHTML = header(crumbsText()) + `<div class="panel maint"><div class="big">🛠️</div><h1>System Maintenance</h1>
+      <p class="sub">${esc(MAINT_MSG)}<br>Inihahanda pa ang mga quiz para sa ${crumbsText()}.</p>
+      <button class="btn" data-go="cluster">← Back</button></div>`;
+    return bindGo();
+  }
+  app.innerHTML = header(crumbsText()) + `<h1>Pumili ng Subject</h1><p class="sub">Grade ${nav.grade} • ${esc(TRACKS[nav.track].clusters[nav.cluster])}</p>
+  <div class="grid">${list.map(s => `<div class="card" data-sj="${s}"><div class="ic" style="background:var(--navy);border:2px solid var(--cyan)">${SUBJECT_INFO[s].icon}</div><b>${esc(SUBJECT_INFO[s].name)}</b><small>${gamesFor(s).length} games</small></div>`).join("")}</div>
+  <div class="section-gap"><button class="btn ghost" data-go="cluster">← Back</button></div>`;
+  bindGo();
+  app.querySelectorAll("[data-sj]").forEach(el => el.onclick = () => { nav.subject = el.dataset.sj; go("subject"); });
+}
+function viewGames() {
+  const games = gamesFor(nav.subject);
+  app.innerHTML = header(crumbsText()) + `<h1>${esc(SUBJECT_INFO[nav.subject].name)}</h1><p class="sub">Pumili ng laro. Lalabas ang QR code para makasali ang learners.</p>
+  <div class="grid">${games.map((g, i) => `<div class="card" data-gm="${i}"><div class="ic" style="background:var(--amber)">${g.icon}</div><b>${esc(g.title)}</b><small>${esc(g.desc)}</small></div>`).join("")}
+  <div class="card" id="mkCustom"><div class="ic" style="background:var(--teal)">➕</div><b>Gumawa / I-edit ang Sariling Quiz</b><small>Ilagay ang sarili mong tanong para sa subject na ito</small></div></div>
+  <div class="section-gap"><button class="btn ghost" data-go="grade">← Back</button></div>`;
+  bindGo();
+  app.querySelectorAll("[data-gm]").forEach(el => el.onclick = () => hostCreate(games[+el.dataset.gm]));
+  $("#mkCustom").onclick = viewCustom;
+}
+function viewCustom() {
+  const subj = nav.subject, cur = loadCustom(subj);
+  const asText = cur.map(q => "Q: " + q.q + "\n" + q.c.map((c, i) => (i === q.a ? "*" : "") + "ABCD"[i] + ") " + c).join("\n")).join("\n\n");
+  document.body.classList.add("light");
+  app.innerHTML = header(crumbsText()) + `<h1>Sariling Quiz</h1>
+  <p class="sub">Isulat ang tanong sa ganitong format. Lagyan ng * ang tamang sagot. 2 hanggang 4 na pagpipilian.</p>
+  <div class="panel"><textarea id="ct" placeholder="Q: What does CPU stand for?\nA) Central Processing Unit\n*B) ...">${esc(asText || "Q: What does CPU stand for?\n*A) Central Processing Unit\nB) Computer Personal Unit\nC) Central Power Unit\nD) Control Program Utility")}</textarea>
+  <div class="row" style="margin-top:12px"><button class="btn" id="saveC">💾 Save</button><button class="btn coral" id="delC">Delete</button><button class="btn ghost" data-go="subject">← Back</button></div>
+  <p class="note">Naka-save ito sa browser ng device na ito (hal. sa panel o laptop mo).</p></div>`;
+  bindGo();
+  $("#saveC").onclick = () => { const qs = parseCustom($("#ct").value); if (!qs.length) return toast("Walang nabasang tanong. Tingnan ang format."); localStorage.setItem("djcq_custom_" + subj, JSON.stringify(qs)); toast(qs.length + " questions saved"); go("subject"); };
+  $("#delC").onclick = () => { localStorage.removeItem("djcq_custom_" + subj); toast("Deleted"); go("subject"); };
+}
+
+/* ===================== HOST GAME ===================== */
+let H = null; // host game state
+async function hostCreate(game) {
+  cleanup();
+  let pin;
+  for (let i = 0; i < 10; i++) { pin = String(Math.floor(100000 + Math.random() * 900000)); if (!(await DB.get("rooms/" + pin + "/meta"))) break; }
+  H = { pin, game, qi: -1, players: {}, answers: {} };
+  await DB.set("rooms/" + pin, { meta: { state: "lobby", title: game.title, subject: game.subject, created: DB.now() } });
+  unsubs.push(DB.on("rooms/" + pin + "/players", v => { H.players = v || {}; if (H.onPlayers) H.onPlayers(); }));
+  hostLobby();
+}
+function rankList() {
+  return Object.entries(H.players).map(([id, p]) => ({ id, ...p, score: p.score || 0 })).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+}
+function hostLobby() {
+  const url = joinURL(H.pin);
+  app.innerHTML = header(esc(H.game.subject) + " › " + esc(H.game.title)) + `
+  <div class="lobby"><div class="qrbox"><div id="qr"></div><div style="font-weight:700;margin-top:6px">Game PIN</div><div class="pin">${H.pin}</div><div class="url">${esc(url)}</div></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Mga Kasali: <span id="pc">0</span></h2>
+  <div class="row"><button class="btn sm ghost" id="toWheel">🎡 Wheel</button><button class="btn sm coral" id="endBtn">End</button></div></div>
+  <div class="chips" id="chips"><span class="note">Hinihintay ang learners… I-scan ang QR code.</span></div>
+  <div style="margin-top:20px"><button class="btn amber" id="startBtn" disabled>▶ Start Game</button></div>
+  ${DB.live ? "" : '<p class="note">DEMO MODE: Buksan ang link sa itaas sa bagong tab ng parehong browser para mag-test bilang learner.</p>'}</div></div>`;
+  bindGo();
+  try { const q = qrcode(0, "M"); q.addData(url); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); }
+  catch { $("#qr").innerHTML = '<p class="note" style="color:#333">Hindi ma-load ang QR (offline?). Ipakita ang Game PIN o link.</p>'; }
+  H.onPlayers = () => {
+    const ps = Object.values(H.players);
+    $("#pc").textContent = ps.length;
+    $("#chips").innerHTML = ps.length ? ps.map(p => `<span class="chip">${esc(p.name)}</span>`).join("") : '<span class="note">Hinihintay ang learners… I-scan ang QR code.</span>';
+    $("#startBtn").disabled = !ps.length;
+  };
+  H.onPlayers();
+  $("#startBtn").onclick = () => hostNext();
+  $("#endBtn").onclick = () => hostEnd();
+  $("#toWheel").onclick = () => viewWheel(Object.values(H.players).map(p => p.name), true);
+}
+async function hostEnd() { if (!confirm("Tapusin at burahin ang game room?")) return; await DB.remove("rooms/" + H.pin); H = null; go("home"); }
+
+async function hostNext() {
+  cleanup();
+  unsubs.push(DB.on("rooms/" + H.pin + "/players", v => { H.players = v || {}; H.onPlayers && H.onPlayers(); }));
+  H.qi++;
+  if (H.qi >= H.game.qs.length) return hostFinal();
+  const q = H.game.qs[H.qi], start = DB.now(), limit = H.game.time;
+  await DB.update("rooms/" + H.pin + "/meta", { state: "question", reveal: null, cur: { i: H.qi, total: H.game.qs.length, c: q.c, start, limit } });
+  let answers = {}, done = false;
+  app.innerHTML = `<div class="qhead"><span class="pill">${H.qi + 1} / ${H.game.qs.length}</span><span class="answered" id="ac">0 answers</span><div class="timer" id="tm">${limit}</div></div>
+  <div class="qtext">${esc(q.q)}</div>
+  <div class="answers">${q.c.map((c, i) => `<div class="ans c${i}"><span class="shape">${SHAPES[i]}</span>${esc(c)}</div>`).join("")}</div>
+  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn sm ghost" id="skip">Skip timer ⏭</button></div>`;
+  const finish = () => { if (done) return; done = true; hostReveal(q, answers, start, limit); };
+  H.onPlayers = () => { if (Object.keys(answers).length >= Object.keys(H.players).length && Object.keys(H.players).length) finish(); };
+  unsubs.push(DB.on(`rooms/${H.pin}/answers/${H.qi}`, v => { answers = v || {}; const n = Object.keys(answers).length; const el = $("#ac"); if (el) el.textContent = n + " answer" + (n === 1 ? "" : "s"); H.onPlayers(); }));
+  timers.push(setInterval(() => { const left = Math.max(0, Math.ceil(limit - (DB.now() - start) / 1000)); const el = $("#tm"); if (el) el.textContent = left; if (left <= 0) finish(); }, 250));
+  $("#skip").onclick = finish;
+}
+async function hostReveal(q, answers, start, limit) {
+  cleanup();
+  const counts = q.c.map(() => 0), upd = {};
+  for (const [pid, p] of Object.entries(H.players)) {
+    const a = answers[pid];
+    const correct = !!a && a.c === q.a;
+    if (a && a.c >= 0 && a.c < counts.length) counts[a.c]++;
+    const elapsed = a ? Math.min(limit, Math.max(0, (a.at - start) / 1000)) : limit;
+    const gained = correct ? Math.round(500 + 500 * (1 - elapsed / limit)) : 0;
+    const streak = correct ? (p.streak || 0) + 1 : 0;
+    H.players[pid] = { ...p, score: (p.score || 0) + gained, streak, last: { correct, gained, answered: !!a } };
+  }
+  const ranked = rankList();
+  ranked.forEach((p, i) => { upd[p.id] = { name: p.name, score: p.score, streak: p.streak || 0, last: p.last, rank: i + 1 }; H.players[p.id].rank = i + 1; });
+  await DB.set("rooms/" + H.pin + "/players", upd);
+  await DB.update("rooms/" + H.pin + "/meta", { state: "reveal", reveal: { i: H.qi, a: q.a, counts } });
+  app.innerHTML = `<div class="qhead"><span class="pill">${H.qi + 1} / ${H.game.qs.length}</span><span class="answered">Tamang sagot: <b>${esc(q.c[q.a])}</b></span></div>
+  <div class="qtext">${esc(q.q)}</div>
+  <div class="answers">${q.c.map((c, i) => `<div class="ans c${i} ${i === q.a ? "" : "dim"}"><span class="shape">${i === q.a ? "✔" : SHAPES[i]}</span>${esc(c)}<span class="cnt">${counts[i]}</span></div>`).join("")}</div>
+  <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn amber" id="nx">Leaderboard ›</button></div>`;
+  $("#nx").onclick = hostBoard;
+}
+async function hostBoard() {
+  const last = H.qi + 1 >= H.game.qs.length;
+  if (last) return hostFinal();
+  await DB.update("rooms/" + H.pin + "/meta", { state: "board" });
+  const top = rankList().slice(0, 5);
+  app.innerHTML = `<h1 style="text-align:center;margin-bottom:20px">🏆 Leaderboard</h1><div class="board">${top.map((p, i) => `<div class="brow"><span class="rk">${i + 1}</span>${esc(p.name)}${p.streak >= 2 ? ` <span title="streak">🔥${p.streak}</span>` : ""}<span class="sc">${p.score}</span></div>`).join("") || '<p class="note">Walang sumagot.</p>'}</div>
+  <div class="row" style="margin-top:22px;justify-content:center"><button class="btn amber" id="nx">Next question ›</button></div>`;
+  $("#nx").onclick = hostNext;
+}
+async function hostFinal() {
+  cleanup();
+  await DB.update("rooms/" + H.pin + "/meta", { state: "final", cur: null, reveal: null });
+  const r = rankList(), medal = ["🥇", "🥈", "🥉"], hts = [220, 160, 120], cols = ["var(--amber)", "#C9D6E3", "#E0A96D"];
+  const order = [1, 0, 2].filter(i => r[i]);
+  app.innerHTML = `<h1 style="text-align:center">🎉 Final Ranking</h1><p class="sub" style="text-align:center">${esc(H.game.subject)} • ${esc(H.game.title)}</p>
+  <div class="podium">${order.map(i => `<div class="pod"><div class="nm">${medal[i]} ${esc(r[i].name)}</div><div class="pts">${r[i].score} pts</div><div class="bar" style="height:${hts[i]}px;background:${cols[i]}">${i + 1}</div></div>`).join("")}</div>
+  <div class="board">${r.slice(3).map((p, i) => `<div class="brow"><span class="rk">${i + 4}</span>${esc(p.name)}<span class="sc">${p.score}</span></div>`).join("")}</div>
+  <div class="row" style="margin-top:22px;justify-content:center">
+    <button class="btn ghost" id="wh">🎡 Wheel of Names</button><button class="btn teal" id="csv">⬇ Download results</button><button class="btn amber" id="home">Done</button></div>`;
+  $("#wh").onclick = () => viewWheel(r.map(p => p.name), true);
+  $("#csv").onclick = () => {
+    const rows = [["Rank", "Name", "Score"], ...r.map((p, i) => [i + 1, p.name, p.score])];
+    const blob = new Blob(["﻿" + rows.map(x => x.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Results_${H.game.subject}_${H.pin}.csv`.replace(/[^\w.\- ]/g, ""); a.click();
+  };
+  $("#home").onclick = async () => { await DB.remove("rooms/" + H.pin); H = null; go("home"); };
+}
+
+/* ===================== PLAYER ===================== */
+let P = null;
+async function playerJoin(pin) {
+  cleanup();
+  const meta = await DB.get("rooms/" + pin + "/meta");
+  if (!meta) { app.innerHTML = header() + `<div class="panel status"><div class="big">🔍</div><h2>Walang game sa PIN na ${esc(pin)}</h2><p class="note">Tingnan ulit ang PIN o i-scan ulit ang QR.</p><br><button class="btn" data-go="home">Home</button></div>`; return bindGo(); }
+  const saved = sessionStorage.getItem("djcq_pid_" + pin);
+  if (saved && await DB.get(`rooms/${pin}/players/${saved}`)) { P = { pin, pid: saved }; return playerLoop(); }
+  app.innerHTML = `<div class="pwrap"><div class="status"><div class="big">🎯</div><h2>${esc(meta.subject || "")}</h2><p class="note">${esc(meta.title || "")} • PIN ${esc(pin)}</p></div>
+  <div class="panel"><input id="nm" maxlength="20" placeholder="Pangalan mo (hal. Juan D.)" autocomplete="off"><button class="btn amber" id="go" style="width:100%;margin-top:12px">Sumali ▶</button></div></div>`;
+  $("#nm").focus();
+  const submit = async () => {
+    const name = $("#nm").value.trim().replace(/\s+/g, " ");
+    if (name.length < 2) return toast("Ilagay ang pangalan mo");
+    const m = await DB.get("rooms/" + pin + "/meta");
+    if (!m) return toast("Tapos na ang game");
+    if (m.state !== "lobby") return toast("Nagsimula na ang game. Hintayin ang susunod.");
+    const pid = rid();
+    await DB.set(`rooms/${pin}/players/${pid}`, { name, score: 0 });
+    sessionStorage.setItem("djcq_pid_" + pin, pid);
+    P = { pin, pid }; playerLoop();
+  };
+  $("#go").onclick = submit; $("#nm").onkeydown = e => e.key === "Enter" && submit();
+}
+function playerLoop() {
+  cleanup();
+  let meta = null, me = null, answeredI = -1;
+  const draw = () => {
+    if (!meta) { app.innerHTML = `<div class="pwrap status"><div class="big">👋</div><h2>Tapos na ang game</h2><p class="note">Salamat sa paglahok!</p><br><button class="btn" id="hm">Home</button></div>`; $("#hm").onclick = () => { history.replaceState(null, "", location.pathname); go("home"); }; return; }
+    if (!me) { app.innerHTML = `<div class="pwrap status"><div class="big">⚠️</div><h2>Na-remove ka sa game</h2></div>`; return; }
+    const top = `<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="pill">${esc(me.name)}</span><span class="pill">${me.score || 0} pts</span></div>`;
+    if (meta.state === "lobby") app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">✅</div><h2>Nakasali ka na!</h2><p class="note">Hintayin ang teacher na mag-start. Tingnan ang pangalan mo sa screen.</p></div></div>`;
+    else if (meta.state === "question" && meta.cur) {
+      const c = meta.cur;
+      if (answeredI === c.i) app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">⏳</div><h2>Naipadala ang sagot!</h2><p class="note">Hintayin ang iba…</p></div></div>`;
+      else {
+        app.innerHTML = `<div class="pwrap">${top}<div style="text-align:center"><span class="pill">Tanong ${c.i + 1} / ${c.total}</span><p class="note" style="margin-top:8px">Tingnan ang tanong sa screen ng teacher</p></div>
+        <div class="pans ${c.c.length === 2 ? "two" : ""}">${c.c.map((ch, i) => `<button class="ans c${i}" data-a="${i}"><span class="shape">${SHAPES[i]}</span>${esc(ch)}</button>`).join("")}</div></div>`;
+        app.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
+          if (answeredI === c.i) return; answeredI = c.i;
+          await DB.set(`rooms/${P.pin}/answers/${c.i}/${P.pid}`, { c: +b.dataset.a, at: DB.now() });
+          draw();
+        });
+      }
+    } else if ((meta.state === "reveal" || meta.state === "board") && me.last) {
+      const L = me.last;
+      app.innerHTML = `<div class="pwrap">${top}<div class="status panel ${L.correct ? "res-ok" : "res-no"}" style="margin-top:10px"><div class="big">${L.correct ? "🎉" : L.answered ? "❌" : "⌛"}</div>
+      <h2>${L.correct ? "Tama!" : L.answered ? "Mali" : "Naubusan ng oras"}</h2><p style="font-size:22px;font-weight:800">+${L.gained || 0}</p>
+      <p class="note" style="opacity:1">Rank #${me.rank || "-"}${me.streak >= 2 ? " • 🔥 " + me.streak + " streak" : ""}</p></div></div>`;
+    } else if (meta.state === "final") {
+      const r = me.rank || "-";
+      app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">${r === 1 ? "🥇" : r === 2 ? "🥈" : r === 3 ? "🥉" : "🏁"}</div><h2>Rank #${r}</h2><p style="font-size:24px;font-weight:800">${me.score || 0} points</p><p class="note">Tingnan ang final ranking sa screen.</p></div></div>`;
+    } else app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">⏳</div><h2>Sandali lang…</h2></div></div>`;
+  };
+  unsubs.push(DB.on(`rooms/${P.pin}/meta`, v => { meta = v; draw(); }));
+  unsubs.push(DB.on(`rooms/${P.pin}/players/${P.pid}`, v => { me = v; draw(); }));
+}
+
+/* ===================== WHEEL OF NAMES ===================== */
+function viewWheel(prefill, fromGame) {
+  cleanup();
+  let names = JSON.parse(localStorage.getItem("djcq_wheel") || "[]");
+  if (prefill && prefill.length) { names = [...new Set([...names, ...prefill])]; }
+  const save = () => localStorage.setItem("djcq_wheel", JSON.stringify(names));
+  save();
+  app.innerHTML = header("Wheel of Names") + `<div class="wheel-wrap"><div><div class="wheel-stage"><canvas id="cv" width="900" height="900"></canvas><div class="pointer"></div></div>
+  <div class="winner" id="win"></div><div class="row" style="justify-content:center"><button class="btn amber" id="spin">🎡 SPIN</button><button class="btn ghost" id="rmw" style="display:none">Alisin ang napili</button></div></div>
+  <div class="panel"><h2>Mga Pangalan</h2><textarea id="nl" style="min-height:260px" placeholder="Isang pangalan bawat linya">${esc(names.join("\n"))}</textarea>
+  <div class="row" style="margin-top:10px">${H ? '<button class="btn sm teal" id="addp">+ Add joined players</button>' : ""}<button class="btn sm ghost" id="shuf">Shuffle</button><button class="btn sm coral" id="clr">Clear</button></div>
+  <p class="note">Isang pangalan bawat linya. Kusang naise-save.</p>
+  <div style="margin-top:14px">${fromGame && H ? '<button class="btn sm" id="back">← Bumalik sa game</button>' : '<button class="btn sm ghost" data-go="home">← Home</button>'}</div></div></div>`;
+  bindGo();
+  const cv = $("#cv"), ctx = cv.getContext("2d"), cols = ["#E21B3C", "#1368CE", "#D89E00", "#26890C", "#00B4D8", "#7B61FF", "#F25C54", "#0E9F8E"];
+  let angle = 0, spinning = false, lastWin = null;
+  const draw = () => {
+    const n = names.length, R = 440; ctx.clearRect(0, 0, 900, 900);
+    if (!n) { ctx.fillStyle = "#13305A"; ctx.beginPath(); ctx.arc(450, 450, R, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "bold 40px Arial"; ctx.textAlign = "center"; ctx.fillText("Magdagdag ng pangalan", 450, 465); return; }
+    const seg = Math.PI * 2 / n;
+    for (let i = 0; i < n; i++) {
+      const a0 = angle + i * seg;
+      ctx.beginPath(); ctx.moveTo(450, 450); ctx.arc(450, 450, R, a0, a0 + seg); ctx.closePath();
+      ctx.fillStyle = cols[i % cols.length] === cols[0] && i === n - 1 && n % cols.length === 1 ? cols[4] : cols[i % cols.length]; ctx.fill();
+      ctx.strokeStyle = "#0B1F3A"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.save(); ctx.translate(450, 450); ctx.rotate(a0 + seg / 2); ctx.textAlign = "right"; ctx.fillStyle = "#fff";
+      const fs = Math.max(14, Math.min(40, 640 / n)); ctx.font = `bold ${fs}px Arial`;
+      let t = names[i]; if (t.length > 22) t = t.slice(0, 21) + "…"; ctx.fillText(t, R - 24, fs / 3); ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(450, 450, 60, 0, 7); ctx.fillStyle = "#0B1F3A"; ctx.fill(); ctx.strokeStyle = "#FFB703"; ctx.lineWidth = 8; ctx.stroke();
+  };
+  draw();
+  $("#nl").oninput = () => { names = $("#nl").value.split("\n").map(s => s.trim()).filter(Boolean); save(); if (!spinning) draw(); };
+  const setList = () => { $("#nl").value = names.join("\n"); save(); draw(); };
+  $("#shuf").onclick = () => { names.sort(() => Math.random() - .5); setList(); };
+  $("#clr").onclick = () => { if (confirm("Burahin lahat ng pangalan?")) { names = []; setList(); } };
+  if ($("#addp")) $("#addp").onclick = () => { names = [...new Set([...names, ...Object.values(H.players).map(p => p.name)])]; setList(); toast("Naidagdag ang mga kasali"); };
+  if ($("#back")) $("#back").onclick = () => { if (H.qi < 0) { cleanup(); unsubs.push(DB.on("rooms/" + H.pin + "/players", v => { H.players = v || {}; H.onPlayers && H.onPlayers(); })); hostLobby(); } else hostFinal(); };
+  $("#rmw").onclick = () => { if (lastWin == null) return; names.splice(names.indexOf(lastWin), 1); lastWin = null; $("#rmw").style.display = "none"; $("#win").textContent = ""; setList(); };
+  $("#spin").onclick = () => {
+    if (spinning || names.length < 2) return toast("Kailangan ng 2 o higit pang pangalan");
+    spinning = true; $("#win").textContent = ""; $("#rmw").style.display = "none";
+    const n = names.length, seg = Math.PI * 2 / n, pick = Math.floor(Math.random() * n);
+    // pointer is at angle 0 (right side). Land the middle of the picked segment there.
+    const target = -(pick * seg + seg / 2) + (Math.random() - .5) * seg * .6;
+    const start = angle, base = start - (start % (Math.PI * 2));
+    const end = base + Math.PI * 2 * (6 + Math.floor(Math.random() * 3)) + ((target % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const dur = 5200, t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 4);
+      angle = start + (end - start) * e; draw();
+      if (t < 1) requestAnimationFrame(step);
+      else { spinning = false; lastWin = names[pick]; $("#win").textContent = "🎉 " + lastWin; $("#rmw").style.display = ""; }
+    };
+    requestAnimationFrame(step);
+  };
+}
+
+/* ===================== START ===================== */
+(async () => {
+  try { await initDB(); } catch (e) { app.innerHTML = `<div class="panel status"><h2>Hindi maka-connect sa database</h2><p class="note">${esc(e.message)}</p></div>`; return; }
+  const pin = new URLSearchParams(location.search).get("join");
+  if (pin && /^\d{6}$/.test(pin)) playerJoin(pin); else go("home");
+})();
+</script>
+</body>
+</html>
