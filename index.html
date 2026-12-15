@@ -89,10 +89,28 @@ textarea{font-size:15px;min-height:220px}
 @media(max-width:860px){.hero{grid-template-columns:1fr}}
 .hero h1 .shine{background:linear-gradient(90deg,#fff,#7fe6ff,#ffd166,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:300% 0}}
-.hero .meaning{font-size:clamp(10px,1.32vw,17px);font-weight:700;color:#7fe6ff;margin-bottom:10px;white-space:nowrap;letter-spacing:.1px}
+.hero .meaning{font-size:17px;font-weight:700;color:#7fe6ff;margin-bottom:10px;white-space:nowrap;overflow:hidden;letter-spacing:.1px}
 .hero>.panel:last-child{display:flex;flex-direction:column;justify-content:center}
 .credit{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:linear-gradient(135deg,rgba(255,183,3,.2),rgba(123,97,255,.2));border:1px solid rgba(255,209,102,.5);padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px}
-.credit .heart{animation:beat 1.4s infinite}
+.credit{padding:5px 14px 5px 8px}
+.cat{flex:none;overflow:visible;animation:hop 2.2s ease-in-out infinite}
+.cat .tail{transform-origin:44px 50px;animation:wag .9s ease-in-out infinite alternate}
+.cat .head{transform-origin:30px 30px;animation:tilt 3s ease-in-out infinite}
+.cat .eyes{transform-origin:30px 23px;animation:blink 4s infinite}
+@keyframes wag{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+@keyframes tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-5px)}90%{transform:translateY(0)}}
+.vol{position:relative;display:inline-flex}
+.volpop{position:absolute;top:calc(100% + 8px);right:0;z-index:70;display:flex;align-items:center;gap:10px;background:rgba(8,20,48,.96);border:1px solid rgba(0,229,255,.4);border-radius:14px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 18px rgba(0,229,255,.25);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s;white-space:nowrap;color:#fff}
+.volpop::before{content:"";position:absolute;top:-10px;left:0;right:0;height:10px}
+.vol:hover .volpop,.vol:focus-within .volpop{opacity:1;visibility:visible;transform:none}
+.volpop .vl{font-size:13px;font-weight:800;opacity:.85}
+.volpop b{min-width:40px;text-align:right;font-size:14px}
+.volpop input[type=range]{-webkit-appearance:none;appearance:none;width:140px;height:8px;border-radius:99px;border:0;padding:0;background:linear-gradient(90deg,#00E5FF var(--v,80%),rgba(255,255,255,.2) var(--v,80%))}
+.volpop input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 10px #00E5FF;cursor:pointer}
+.volpop input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0}
+.hud-tr{position:absolute;top:14px;right:14px;z-index:3;display:flex;gap:10px;align-items:center}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
 .footer{text-align:center;opacity:.6;font-size:13px;margin-top:40px}
 .maint{text-align:center;padding:50px 20px}
@@ -119,6 +137,8 @@ textarea{font-size:15px;min-height:220px}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ans{border-radius:18px;padding:20px;font-size:clamp(17px,2.3vw,26px);font-weight:800;display:flex;align-items:center;gap:14px;color:#fff;min-height:86px;border:0;text-align:left;position:relative;overflow:hidden;animation:rise .4s both;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .ans .shape{font-size:30px;flex:none;width:36px;text-align:center}
+.ans{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){.answers{grid-template-columns:1fr}.answers .ans{min-height:64px}}
 .c0{background:var(--a0)}.c1{background:var(--a1)}.c2{background:var(--a2)}.c3{background:var(--a3)}
 .ans.dim{opacity:.25;filter:grayscale(.5)}
 .ans.win{box-shadow:0 0 0 5px #fff,0 0 30px rgba(255,255,255,.6);animation:pulse 1s infinite}
@@ -191,8 +211,6 @@ textarea{font-size:15px;min-height:220px}
 /* arcade */
 .arcade{position:fixed;inset:0;z-index:30;background:#000}
 .arcade canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.arcade .x{position:absolute;top:14px;right:14px;z-index:2}
-.arcade .mute{position:absolute;top:14px;right:66px;z-index:2}
 .modeg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .mode{cursor:pointer;border-radius:18px;padding:18px;text-align:center;background:var(--glass);border:2px solid var(--line);transition:.15s}
 .mode .e{font-size:40px}.mode b{display:block;font-size:18px;margin-top:6px}.mode small{opacity:.75}
@@ -596,8 +614,10 @@ function prep(item) {
 
 /* ===================== AUDIO ===================== */
 const AUDIO = (() => {
-  const el = {}; let current = null, muted = localStorage.getItem("djc_mute") === "1", unlocked = false;
-  const get = n => { if (!el[n]) { const a = new Audio(SOUNDS[n]); a.preload = "auto"; if (n === "lobby" || n === "question" || n === "home") { a.loop = true; a.volume = n === "home" ? .45 : .55; } el[n] = a; } return el[n]; };
+  const el = {}; let current = null, muted = localStorage.getItem("djc_mute") === "1", unlocked = false, vol = +(localStorage.getItem("djc_vol") ?? 80);
+  const BASE = { home: .6, lobby: .7, question: .7, correct: 1, wrong: 1 };
+  const applyVol = a => { a.volume = Math.max(0, Math.min(1, (BASE[a._n] ?? 1) * vol / 100)); };
+  const get = n => { if (!el[n]) { const a = new Audio(SOUNDS[n]); a.preload = "auto"; a._n = n; if (n === "lobby" || n === "question" || n === "home") a.loop = true; applyVol(a); el[n] = a; } return el[n]; };
   const unlock = () => { if (current && el[current] && el[current].paused) el[current].play().catch(() => {}); if (unlocked) return; unlocked = true; ["correct", "wrong"].forEach(n => { const a = get(n); a.muted = true; a.play().then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; }); }); };
   window.addEventListener("pointerdown", unlock, { once: false, capture: true });
   return {
@@ -605,6 +625,8 @@ const AUDIO = (() => {
     stop() { if (current) { const a = get(current); a.pause(); } current = null; },
     sfx(n) { const a = get(n); a.muted = muted; try { a.currentTime = 0; } catch {} a.play().catch(() => {}); },
     get muted() { return muted; },
+    get volume() { return vol; },
+    setVolume(v) { vol = Math.round(v); localStorage.setItem("djc_vol", vol); Object.values(el).forEach(applyVol); if (vol > 0 && muted) this.toggle(); },
     toggle() { muted = !muted; localStorage.setItem("djc_mute", muted ? "1" : "0"); Object.values(el).forEach(a => a.muted = muted); if (!muted && current) get(current).play().catch(() => {}); return muted; },
   };
 })();
@@ -657,14 +679,29 @@ function confetti(n = 140) {
   const cols = ["#00B4D8", "#FFB703", "#F25C54", "#7B61FF", "#26890C", "#fff"];
   for (let i = 0; i < n; i++) { const c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % cols.length]; c.style.setProperty("--dx", (Math.random() * 200 - 100) + "px"); c.style.setProperty("--r", (Math.random() * 1080) + "deg"); c.style.animationDuration = (2.2 + Math.random() * 2) + "s"; c.style.animationDelay = Math.random() * .6 + "s"; document.body.appendChild(c); setTimeout(() => c.remove(), 5200); }
 }
-function muteBtn() { return `<button class="iconbtn" id="muteBtn" title="Sound on/off">${AUDIO.muted ? "🔇" : "🔊"}</button>`; }
-function bindMute() { const b = $("#muteBtn"); if (b) b.onclick = () => { AUDIO.toggle(); b.textContent = AUDIO.muted ? "🔇" : "🔊"; }; }
+const volIcon = () => AUDIO.muted || AUDIO.volume === 0 ? "🔇" : AUDIO.volume < 40 ? "🔈" : AUDIO.volume < 75 ? "🔉" : "🔊";
+function muteBtn() { return `<div class="vol"><button class="iconbtn" data-mute title="Sound on/off">${volIcon()}</button><div class="volpop"><span class="vl">🎵 Volume</span><input type="range" min="0" max="100" step="5" value="${AUDIO.volume}" data-vol><b data-volv>${AUDIO.volume}%</b></div></div>`; }
+function bindMute(root = document) {
+  const sync = () => { root.querySelectorAll("[data-mute]").forEach(b => b.textContent = volIcon()); root.querySelectorAll("[data-volv]").forEach(b => b.textContent = (AUDIO.muted ? 0 : AUDIO.volume) + "%"); root.querySelectorAll("[data-vol]").forEach(r => { r.value = AUDIO.muted ? 0 : AUDIO.volume; r.style.setProperty("--v", r.value + "%"); }); };
+  root.querySelectorAll("[data-mute]").forEach(b => b.onclick = () => { AUDIO.toggle(); sync(); });
+  root.querySelectorAll("[data-vol]").forEach(r => r.oninput = () => { AUDIO.setVolume(+r.value); if (+r.value === 0 && !AUDIO.muted) AUDIO.toggle(); sync(); });
+  sync();
+}
+function fitText(root = document) {
+  root.querySelectorAll("[data-fit]").forEach(el => {
+    el.style.fontSize = ""; if (getComputedStyle(el).whiteSpace !== "nowrap") return;
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 9) { fs -= .5; el.style.fontSize = fs + "px"; }
+  });
+}
+window.addEventListener("resize", () => fitText());
 function header(crumbs) {
   return `<div class="top"><div class="brand" data-go="home"><div class="logo">🎯</div><span>DJC ARENA<small>Active Review and Engagement through Networked Assessment</small></span></div>
   <div class="row">${DB.live ? "" : '<span class="demo">DEMO MODE</span>'}${muteBtn()}<button class="btn sm ghost" data-go="wheel">🎡 Wheel of Names</button></div></div>
   ${crumbs ? `<div class="crumbs">${crumbs.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}`;
 }
 function bindGo() {
+  requestAnimationFrame(() => fitText());
   app.querySelectorAll("[data-go]").forEach(el => el.onclick = () => go(el.dataset.go));
   bindMute();
   app.querySelectorAll(".card").forEach((c, i) => { c.style.animationDelay = (i * 0.05) + "s"; c.onpointermove = e => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%"); }; });
@@ -701,9 +738,9 @@ function viewHome() {
   <div class="hero">
     <div class="panel"><div class="pill" style="margin-bottom:12px">🏫 ${esc(SCHOOL)}</div>
       <h1><span class="shine">DJC ARENA</span></h1>
-      <div class="meaning">Doña Josefa Campus: Active Review and Engagement through Networked Assessment</div>
+      <div class="meaning" data-fit>Doña Josefa Campus: Active Review and Engagement through Networked Assessment</div>
       <p class="sub" style="margin-bottom:0">Gamified lessons for every subject. Host live quizzes, play camera games and spin the Wheel of Names.</p>
-      <div class="credit"><span class="heart">💙</span>${esc(CREDIT)}</div>
+      <div class="credit"><svg class="cat" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g class="tail"><path d="M44 50 C58 50 60 36 52 30" stroke="#FFB703" stroke-width="5" fill="none" stroke-linecap="round"/></g><ellipse cx="30" cy="48" rx="16" ry="11" fill="#FFB703"/><g class="head"><path d="M14 18 L18 4 L26 14 Z M46 18 L42 4 L34 14 Z" fill="#FFB703"/><path d="M17 15 L19 8 L23 13 Z M43 15 L41 8 L37 13 Z" fill="#ff8fab"/><circle cx="30" cy="24" r="16" fill="#FFB703"/><g class="eyes"><ellipse cx="24" cy="23" rx="2.6" ry="3.4" fill="#13233F"/><ellipse cx="36" cy="23" rx="2.6" ry="3.4" fill="#13233F"/></g><path d="M28.5 28 L31.5 28 L30 30 Z" fill="#ff6b8a"/><path d="M30 30 Q27 33 25 31 M30 30 Q33 33 35 31" stroke="#13233F" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M14 27 L21 28 M14 31 L21 30 M46 27 L39 28 M46 31 L39 30" stroke="#7a4a00" stroke-width="1" stroke-linecap="round"/></g><path d="M20 56 v4 M28 57 v4 M36 57 v4" stroke="#e09a00" stroke-width="4" stroke-linecap="round"/></svg>${esc(CREDIT)}</div>
     </div>
     <div class="panel"><h2>🙋 Join a Game (Learner)</h2>
       <p class="note" style="margin-bottom:12px">Scan the QR code on the teacher's screen, or type the 6-digit Game PIN.</p>
@@ -1137,7 +1174,7 @@ function viewArcadeSetup(kind) {
 
 async function startArcade(kind, opt) {
   const wrap = document.createElement("div"); wrap.className = "arcade";
-  wrap.innerHTML = `<canvas></canvas><button class="btn sm coral x">✕ Exit</button><button class="iconbtn mute">${AUDIO.muted ? "🔇" : "🔊"}</button>`;
+  wrap.innerHTML = `<canvas></canvas><div class="hud-tr">${muteBtn()}<button class="btn sm coral x">✕ Exit</button></div>`;
   document.body.appendChild(wrap);
   const cv = wrap.querySelector("canvas"), ctx = cv.getContext("2d");
   let W = 0, H2 = 0, alive = true, stream = null, video = null;
@@ -1145,7 +1182,7 @@ async function startArcade(kind, opt) {
   resize(); window.addEventListener("resize", resize);
   const quit = () => { alive = false; AUDIO.stop(); stream && stream.getTracks().forEach(t => t.stop()); window.removeEventListener("resize", resize); wrap.remove(); viewArcadeSetup(kind); };
   wrap.querySelector(".x").onclick = quit;
-  wrap.querySelector(".mute").onclick = e => { AUDIO.toggle(); e.target.textContent = AUDIO.muted ? "🔇" : "🔊"; };
+  bindMute(wrap);
   if (opt.control === "camera") {
     try {
       stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
@@ -1347,7 +1384,7 @@ function viewDuelFowlSetup() {
 
 async function startDuelFowl(opt) {
   const wrap = document.createElement("div"); wrap.className = "arcade";
-  wrap.innerHTML = `<canvas></canvas><button class="btn sm coral x">✕ Exit</button><button class="iconbtn mute">${AUDIO.muted ? "🔇" : "🔊"}</button><button class="btn sm amber" id="dfSkip" style="position:absolute;bottom:18px;right:18px;z-index:2;display:none">Start now ▶</button>`;
+  wrap.innerHTML = `<canvas></canvas><div class="hud-tr">${muteBtn()}<button class="btn sm coral x">✕ Exit</button></div><button class="btn sm amber" id="dfSkip" style="position:absolute;bottom:18px;right:18px;z-index:2;display:none">Start now ▶</button>`;
   document.body.appendChild(wrap);
   const cv = wrap.querySelector("canvas"), ctx = cv.getContext("2d"), skipBtn = wrap.querySelector("#dfSkip");
   let W = 0, H2 = 0, alive = true, stream = null, video = null, skip = false;
@@ -1355,7 +1392,7 @@ async function startDuelFowl(opt) {
   resize(); window.addEventListener("resize", resize);
   const stopAll = () => { alive = false; AUDIO.stop(); stream && stream.getTracks().forEach(t => t.stop()); window.removeEventListener("resize", resize); wrap.remove(); };
   wrap.querySelector(".x").onclick = () => { stopAll(); viewDuelFowlSetup(); };
-  wrap.querySelector(".mute").onclick = e => { AUDIO.toggle(); e.target.textContent = AUDIO.muted ? "🔇" : "🔊"; };
+  bindMute(wrap);
   skipBtn.onclick = () => skip = true;
   if (opt.control === "camera") {
     try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }); video = document.createElement("video"); video.playsInline = true; video.muted = true; video.srcObject = stream; await video.play(); }
