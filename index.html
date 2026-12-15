@@ -6,19 +6,42 @@
 <meta name="theme-color" content="#0B1F3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Project D.J.C. A.R.E.N.A.</title>
+<title>DJC ARENA</title>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
 :root{--navy:#081833;--navy2:#13305A;--cyan:#00B4D8;--teal:#0E9F8E;--amber:#FFB703;--coral:#F25C54;--violet:#7B61FF;--ice:#EAF4FB;--ink:#13233F;--muted:#8796AD;
 --a0:#E21B3C;--a1:#1368CE;--a2:#D89E00;--a3:#26890C;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.13)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
+@media (pointer:fine){html{cursor:var(--cur,auto)}a,button,.card,.mode,.btn,.iconbtn,[data-go],[data-chip],.brand,canvas{cursor:var(--curp,pointer)!important}}
 body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--navy);color:#fff;min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1200px 700px at 85% -10%,#12407a 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#1b2f6b 0%,transparent 60%),var(--navy)}
 .bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:float 18s ease-in-out infinite}
 .bg i:nth-child(1){width:380px;height:380px;background:#00B4D8;left:-80px;top:20%}
 .bg i:nth-child(2){width:320px;height:320px;background:#7B61FF;right:-60px;top:45%;animation-delay:-6s}
 .bg i:nth-child(3){width:260px;height:260px;background:#FFB703;left:40%;bottom:-120px;opacity:.18;animation-delay:-12s}
+body.home .bg{background:#030a1c}
+body.home .bg .photo{display:block}
+.bg .photo{display:none;position:absolute;inset:-3%;background:url("img/home-bg.jpg") center 35%/cover no-repeat;filter:saturate(1.15) contrast(1.05);animation:drift 30s ease-in-out infinite alternate}
+.bg .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,28,.55) 0%,rgba(3,10,28,.25) 35%,rgba(3,10,28,.85) 80%,#030a1c 100%),radial-gradient(circle at 50% 40%,transparent 30%,rgba(3,10,28,.7) 85%)}
+.bg .scan{display:none;position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+body.home .bg .scan{display:block}
+.bg .floor{display:none;position:absolute;left:-50%;right:-50%;bottom:-10%;height:55%;background-image:linear-gradient(rgba(0,229,255,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(0,229,255,.55) 2px,transparent 2px);background-size:80px 80px;transform:perspective(500px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(to top,#000 10%,transparent 85%);animation:floor 3s linear infinite;opacity:.55}
+body.home .bg .floor{display:block}
+.bg .sweep{display:none;position:absolute;left:0;right:0;height:140px;background:linear-gradient(180deg,transparent,rgba(57,255,140,.12),transparent);animation:sweep 6s linear infinite}
+body.home .bg .sweep{display:block}
+body.home .bg i{opacity:.22}
+@keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+@keyframes floor{to{background-position:0 80px,0 0}}
+@keyframes sweep{from{top:-140px}to{top:100%}}
+body.home .card,body.home .panel{background:rgba(6,18,45,.55);border-color:rgba(0,229,255,.28);box-shadow:0 0 0 1px rgba(0,229,255,.08) inset,0 10px 30px rgba(0,0,0,.35)}
+body.home .card:hover{box-shadow:0 0 0 2px #00E5FF inset,0 0 26px rgba(0,229,255,.45),0 14px 34px rgba(0,0,0,.4)}
+body.home .sec-title{text-shadow:0 0 12px rgba(0,229,255,.6)}
+body.home .hero h1 .shine{filter:drop-shadow(0 0 14px rgba(0,229,255,.55))}
+#dfCard{flex-direction:row;align-items:center;gap:22px;padding:26px}
+.dficon{flex:none;white-space:nowrap;font-size:clamp(44px,6vw,72px);animation:wobble 2.4s ease-in-out infinite}
+@media(max-width:700px){#dfCard{flex-direction:column;align-items:flex-start;padding-top:44px}.hero .meaning{white-space:normal!important;font-size:14px!important}}
+.hero>*{min-width:0}
 .bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(.95)}}
 #app{max-width:1240px;margin:0 auto;padding:18px 18px 60px;min-height:100vh}
@@ -66,7 +89,8 @@ textarea{font-size:15px;min-height:220px}
 @media(max-width:860px){.hero{grid-template-columns:1fr}}
 .hero h1 .shine{background:linear-gradient(90deg,#fff,#7fe6ff,#ffd166,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:300% 0}}
-.hero .meaning{font-size:17px;font-weight:700;color:#7fe6ff;margin-bottom:10px}
+.hero .meaning{font-size:clamp(10px,1.32vw,17px);font-weight:700;color:#7fe6ff;margin-bottom:10px;white-space:nowrap;letter-spacing:.1px}
+.hero>.panel:last-child{display:flex;flex-direction:column;justify-content:center}
 .credit{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:linear-gradient(135deg,rgba(255,183,3,.2),rgba(123,97,255,.2));border:1px solid rgba(255,209,102,.5);padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px}
 .credit .heart{animation:beat 1.4s infinite}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
@@ -179,7 +203,7 @@ textarea{font-size:15px;min-height:220px}
 </style>
 </head>
 <body>
-<div class="bg"><i></i><i></i><i></i><div class="grid"></div></div>
+<div class="bg"><div class="photo"></div><i></i><i></i><i></i><div class="grid"></div><div class="floor"></div><div class="sweep"></div><div class="scan"></div></div>
 <div id="app"></div>
 <script type="module">
 /* =====================================================================
@@ -200,7 +224,7 @@ const FIREBASE_CONFIG = {
 const SCHOOL = "Las Piñas City National Senior High School – Doña Josefa Campus";
 const CREDIT = "Created and Modified by Sir Mesa :)";
 const MAINT_MSG = "System Maintenance. Will update soon.";
-const SOUNDS = { correct: "sounds/correct.mp3", wrong: "sounds/wrong.mp3", lobby: "sounds/lobby.mp3", question: "sounds/question.mp3" };
+const SOUNDS = { correct: "sounds/correct.mp3", wrong: "sounds/wrong.mp3", lobby: "sounds/lobby.mp3", question: "sounds/question.mp3", home: "sounds/home.mp3" };
 
 /* ===================== CURRICULUM ===================== */
 const TRACKS = {
@@ -521,9 +545,9 @@ const TOPICS = {
 
 const TF_EN = ["True", "False"], TF_FIL = ["Tama", "Mali"];
 const L = lang => lang === "fil"
-  ? { tf: "Tama o Mali", drag: "I-drag ang Sagot", match: "Pagtatapat-tapat", matchQ: "Itapat ang bawat isa sa tamang sagot", mixed: "Halo-halong Hamon" }
-  : { tf: "True or False", drag: "Drag the Answer", match: "Matching Type", matchQ: "Match each item to its partner", mixed: "Mixed Challenge" };
-const TYPE_LABEL = { mc: "Multiple Choice", tf: "True or False", blank: "Drag the Answer", match: "Matching Type" };
+  ? { tf: "Fact or Cap?", drag: "Snap the Gap", match: "Match Attack", matchQ: "Match each item to its partner", mixed: "Boss Battle" }
+  : { tf: "Fact or Cap?", drag: "Snap the Gap", match: "Match Attack", matchQ: "Match each item to its partner", mixed: "Boss Battle" };
+const TYPE_LABEL = { mc: "Multiple Choice", tf: "True or False", blank: "Fill the Gap", match: "Matching" };
 
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function itemsOf(topic, lang) {
@@ -539,18 +563,18 @@ function gamesForTopic(subj, topic) {
   const lang = SUBJECT_INFO[subj].lang, l = L(lang), I = itemsOf(topic, lang), sub = SUBJECT_INFO[subj].name;
   const g = (id, title, icon, desc, items, mix) => ({ id: topic.id + ":" + id, title, icon, desc, items, mix, subject: sub, topic: topic.name });
   return [
-    g("mc", "Quiz Race", "🏁", `${I.mc.length} tanong • 4 choices • 20 seconds`, I.mc),
-    g("tf", l.tf + " Blitz", "⚡", `${I.tf.length} statements • 12 seconds`, I.tf),
-    g("blank", l.drag, "🧲", `${I.blank.length} sentences • i-drag ang tamang salita sa patlang`, I.blank),
-    g("match", l.match, "🔗", `${I.match.length} rounds • 4 pares bawat round`, I.match),
-    g("mix", l.mixed, "🎲", "Lahat ng uri ng tanong, pinaghalo", [...I.mc.slice(0, 3), ...I.tf.slice(0, 2), ...I.blank.slice(0, 2), I.match[0]], true),
+    g("mc", "Brain Rush", "🧠", `${I.mc.length} questions • 4 choices • race the clock`, I.mc),
+    g("tf", l.tf, "🧢", `${I.tf.length} statements • true or false, think fast`, I.tf),
+    g("blank", l.drag, "🧲", `${I.blank.length} sentences • drag the right word into the blank`, I.blank),
+    g("match", l.match, "🔗", `${I.match.length} rounds • pair up words and pictures`, I.match),
+    g("mix", l.mixed, "👾", "Every question type mixed together", [...I.mc.slice(0, 3), ...I.tf.slice(0, 2), ...I.blank.slice(0, 2), I.match[0]], true),
   ];
 }
 function subjectReview(subj) {
   const lang = SUBJECT_INFO[subj].lang, all = TOPICS[subj].map(t => itemsOf(t, lang));
   const items = all.flatMap(I => [...shuffle(I.mc).slice(0, 2), shuffle(I.blank)[0], shuffle(I.tf)[0]]);
   items.push(all[0].match[0]);
-  return { id: subj + ":review", title: "Subject Review", icon: "🏆", desc: "Halo mula sa lahat ng topics", items, mix: true, subject: SUBJECT_INFO[subj].name, topic: "Lahat ng Topics" };
+  return { id: subj + ":review", title: "Final Boss", icon: "🏆", desc: "Mixed questions from all topics", items, mix: true, subject: SUBJECT_INFO[subj].name, topic: "All Topics" };
 }
 function loadCustom(subj) { try { return JSON.parse(localStorage.getItem("djcq_custom_" + subj) || "[]"); } catch { return []; } }
 function parseCustom(text) {
@@ -573,8 +597,8 @@ function prep(item) {
 /* ===================== AUDIO ===================== */
 const AUDIO = (() => {
   const el = {}; let current = null, muted = localStorage.getItem("djc_mute") === "1", unlocked = false;
-  const get = n => { if (!el[n]) { const a = new Audio(SOUNDS[n]); a.preload = "auto"; if (n === "lobby" || n === "question") { a.loop = true; a.volume = .55; } el[n] = a; } return el[n]; };
-  const unlock = () => { if (unlocked) return; unlocked = true; ["correct", "wrong"].forEach(n => { const a = get(n); a.muted = true; a.play().then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; }); }); };
+  const get = n => { if (!el[n]) { const a = new Audio(SOUNDS[n]); a.preload = "auto"; if (n === "lobby" || n === "question" || n === "home") { a.loop = true; a.volume = n === "home" ? .45 : .55; } el[n] = a; } return el[n]; };
+  const unlock = () => { if (current && el[current] && el[current].paused) el[current].play().catch(() => {}); if (unlocked) return; unlocked = true; ["correct", "wrong"].forEach(n => { const a = get(n); a.muted = true; a.play().then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; }); }); };
   window.addEventListener("pointerdown", unlock, { once: false, capture: true });
   return {
     music(n) { if (current === n && !el[n]?.paused) return; this.stop(); current = n; const a = get(n); a.currentTime = 0; a.muted = muted; a.play().catch(() => {}); },
@@ -636,7 +660,7 @@ function confetti(n = 140) {
 function muteBtn() { return `<button class="iconbtn" id="muteBtn" title="Sound on/off">${AUDIO.muted ? "🔇" : "🔊"}</button>`; }
 function bindMute() { const b = $("#muteBtn"); if (b) b.onclick = () => { AUDIO.toggle(); b.textContent = AUDIO.muted ? "🔇" : "🔊"; }; }
 function header(crumbs) {
-  return `<div class="top"><div class="brand" data-go="home"><div class="logo">🎯</div><span>D.J.C. A.R.E.N.A.<small>Active Review and Engagement through Networked Assessment</small></span></div>
+  return `<div class="top"><div class="brand" data-go="home"><div class="logo">🎯</div><span>DJC ARENA<small>Active Review and Engagement through Networked Assessment</small></span></div>
   <div class="row">${DB.live ? "" : '<span class="demo">DEMO MODE</span>'}${muteBtn()}<button class="btn sm ghost" data-go="wheel">🎡 Wheel of Names</button></div></div>
   ${crumbs ? `<div class="crumbs">${crumbs.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}`;
 }
@@ -652,7 +676,7 @@ function sentenceHTML(q, fillText, cls = "blank") { return esc(q).replace("____"
 /* ===================== ROUTER (host side) ===================== */
 const nav = { track: null, cluster: null, grade: null, subject: null, topic: null };
 function go(where) {
-  cleanup(); AUDIO.stop();
+  cleanup(); AUDIO.music("home"); document.body.classList.toggle("home", where === "home");
   if (where === "home") { Object.assign(nav, { track: null, cluster: null, grade: null, subject: null, topic: null }); return viewHome(); }
   if (where === "wheel") return viewWheel();
   if (where === "track") return viewClusters();
@@ -676,47 +700,46 @@ function viewHome() {
   app.innerHTML = header() + `
   <div class="hero">
     <div class="panel"><div class="pill" style="margin-bottom:12px">🏫 ${esc(SCHOOL)}</div>
-      <h1><span class="shine">Project D.J.C. A.R.E.N.A.</span></h1>
+      <h1><span class="shine">DJC ARENA</span></h1>
       <div class="meaning">Doña Josefa Campus: Active Review and Engagement through Networked Assessment</div>
-      <p class="sub" style="margin-bottom:0">Gamified lessons para sa bawat subject. Mag-host ng live quiz, maglaro gamit ang camera, at paikutin ang Wheel of Names.</p>
+      <p class="sub" style="margin-bottom:0">Gamified lessons for every subject. Host live quizzes, play camera games and spin the Wheel of Names.</p>
       <div class="credit"><span class="heart">💙</span>${esc(CREDIT)}</div>
     </div>
-    <div class="panel"><h2>🙋 Sasali ka? (Learner)</h2>
-      <p class="note" style="margin-bottom:12px">I-scan ang QR code sa screen ng teacher, o i-type ang 6-digit Game PIN.</p>
+    <div class="panel"><h2>🙋 Join a Game (Learner)</h2>
+      <p class="note" style="margin-bottom:12px">Scan the QR code on the teacher's screen, or type the 6-digit Game PIN.</p>
       <div class="join-box"><input id="pinIn" inputmode="numeric" maxlength="6" placeholder="PIN"><button class="btn amber" id="joinBtn">Join</button></div>
     </div>
   </div>
-  <div class="sec-title">🎓 Mag-host ng Quiz (Teacher)</div>
+  <div class="sec-title">🎓 Host a Quiz (Teacher)</div>
   <div class="grid">${Object.entries(TRACKS).map(([k, t]) => `
     <div class="card" data-track="${k}"><div class="ic" style="background:${t.color}">${t.icon}</div><b>${t.name}</b>
     <small>${Object.values(t.clusters).map(c => c.short).join(" • ")}</small></div>`).join("")}</div>
   <div class="sec-title">🕹️ Arcade Games (Camera)</div>
-  <div class="card" id="dfCard" style="min-height:0;flex-direction:row;align-items:center;gap:18px;background:linear-gradient(120deg,rgba(230,57,70,.35),rgba(123,97,255,.3),rgba(29,111,224,.35));margin-bottom:16px"><span class="tag">BAGO! • CAMERA • LIVE</span>
-    <div style="font-size:clamp(44px,7vw,72px);animation:wobble 2.4s ease-in-out infinite">🐓⚔️🦆</div>
-    <div><b style="font-size:26px">Duel Fowl</b><br><small>Party game gamit ang camera ng Android TV, phone, tablet o panel. 5 mini-games: Punas Putik, Salo Itlog, Pukpok Manok, Galaw-Tigil at Lipad Manok. 🤖 Single vs AI • ⚔️ Duel • 👥 Team (hanggang 5)</small></div></div>
+  <div class="card" id="dfCard" style="min-height:0;background:linear-gradient(120deg,rgba(230,57,70,.35),rgba(123,97,255,.3),rgba(29,111,224,.35));margin-bottom:16px"><span class="tag">NEW! • CAMERA • LIVE</span>
+    <div class="dficon">🐓⚔️🦆</div>
+    <div><b style="font-size:26px">Duel Fowl</b><br><small>Body-controlled party game using the camera of an Android TV, phone, tablet or panel. 5 mini-games: Mud Buster, Egg Grab, Bonk-a-Chicken, Freeze Frenzy and Flap &amp; Snack. 🤖 Single vs AI • ⚔️ Duel • 👥 Team (up to 5)</small></div></div>
   <div class="grid">
-    <div class="card" data-arcade="fruit"><span class="tag">CAMERA • TOUCH</span><div class="ic" style="background:linear-gradient(135deg,#ff7b6e,#e21b3c)">🍉</div><b>Fruit Slash</b><small>Hiwain ang prutas gamit ang galaw ng kamay sa harap ng camera. Iwasan ang bomba!</small></div>
-    <div class="card" data-arcade="flap"><span class="tag">CAMERA • TOUCH</span><div class="ic" style="background:linear-gradient(135deg,#FFD166,#FB8500)">🐥</div><b>Sisiw Flap Race</b><small>I-flap ang mga braso para lumipad ang sisiw hanggang finish line. Pabilisan!</small></div>
-    <div class="card" data-go="wheel"><div class="ic" style="background:linear-gradient(135deg,#9b87ff,#7B61FF)">🎡</div><b>Wheel of Names</b><small>Random na pagpili ng learner o grupo</small></div>
+    <div class="card" data-arcade="fruit"><span class="tag">CAMERA • TOUCH</span><div class="ic" style="background:linear-gradient(135deg,#ff7b6e,#e21b3c)">🍉</div><b>Slice Frenzy</b><small>Slice flying fruit with your hands in front of the camera. Dodge the bombs!</small></div>
+    <div class="card" data-arcade="flap"><span class="tag">CAMERA • TOUCH</span><div class="ic" style="background:linear-gradient(135deg,#FFD166,#FB8500)">🐥</div><b>Chick Rocket</b><small>Flap your arms like wings to launch your chick to the finish line. Fastest flapper wins!</small></div>
   </div>
-  <p class="note" style="margin-top:10px">Arcade modes: 👤 Single / 🤖 vs AI • ⚔️ Duel • 👥 Team Battle (hanggang 5 bawat team)</p>
-  <div class="footer">© Project D.J.C. A.R.E.N.A. • ${esc(CREDIT)}</div>`;
+  <p class="note" style="margin-top:10px">Arcade modes: 👤 Single / 🤖 vs AI • ⚔️ Duel • 👥 Team Battle (up to 5 per team)</p>
+  <div class="footer">© DJC ARENA • ${esc(CREDIT)}<br><small>Cursor: "Gliter Blue" by oneloneman (<a href="http://www.rw-designer.com/cursor-set/gliter-blue" target="_blank" style="color:#7fe6ff">rw-designer.com</a>), CC BY</small></div>`;
   bindGo();
   app.querySelectorAll("[data-track]").forEach(el => el.onclick = () => { nav.track = el.dataset.track; go("track"); });
   app.querySelectorAll("[data-arcade]").forEach(el => el.onclick = () => viewArcadeSetup(el.dataset.arcade));
   $("#dfCard").onclick = viewDuelFowlSetup;
-  $("#joinBtn").onclick = () => { const p = $("#pinIn").value.trim(); if (/^\d{6}$/.test(p)) playerJoin(p); else toast("6 digits ang Game PIN"); };
+  $("#joinBtn").onclick = () => { const p = $("#pinIn").value.trim(); if (/^\d{6}$/.test(p)) playerJoin(p); else toast("The Game PIN has 6 digits"); };
   $("#pinIn").onkeydown = e => e.key === "Enter" && $("#joinBtn").click();
 }
 function viewClusters() {
   const t = TRACKS[nav.track];
-  app.innerHTML = header(crumbsList()) + `<h1>Pumili ng Cluster</h1><p class="sub">${esc(t.name)} Track</p>
+  app.innerHTML = header(crumbsList()) + `<h1>Choose a Cluster</h1><p class="sub">${esc(t.name)} Track</p>
   <div class="grid">${Object.entries(t.clusters).map(([k, c]) => `<div class="card" data-cl="${k}"><div class="ic" style="background:${t.color}">${c.icon}</div><b>${esc(c.short)}</b><small>${esc(c.name)}</small></div>`).join("")}</div>${back("home")}`;
   bindGo();
   app.querySelectorAll("[data-cl]").forEach(el => el.onclick = () => { nav.cluster = el.dataset.cl; go("cluster"); });
 }
 function viewGrades() {
-  app.innerHTML = header(crumbsList()) + `<h1>Pumili ng Grade Level</h1><p class="sub">${esc(TRACKS[nav.track].clusters[nav.cluster].name)}</p>
+  app.innerHTML = header(crumbsList()) + `<h1>Choose a Grade Level</h1><p class="sub">${esc(TRACKS[nav.track].clusters[nav.cluster].name)}</p>
   <div class="grid">${[11, 12].map(g => `<div class="card" data-gr="${g}"><div class="ic" style="background:linear-gradient(135deg,#25c3ad,#0E9F8E);font-weight:900">${g}</div><b>Grade ${g}</b></div>`).join("")}</div>${back("track")}`;
   bindGo();
   app.querySelectorAll("[data-gr]").forEach(el => el.onclick = () => { nav.grade = el.dataset.gr; go("grade"); });
@@ -725,11 +748,11 @@ function viewSubjects() {
   const list = SUBJECTS[`${nav.track}/${nav.cluster}/${nav.grade}`];
   if (!list) {
     app.innerHTML = header(crumbsList()) + `<div class="panel maint"><div class="big">🛠️</div><h1>System Maintenance</h1>
-      <p class="sub">${esc(MAINT_MSG)}<br>Inihahanda pa ang mga gamified lesson para sa ${esc(crumbsList().join(" › "))}.</p>
+      <p class="sub">${esc(MAINT_MSG)}<br>Gamified lessons for ${esc(crumbsList().join(" › "))} are being prepared.</p>
       <button class="btn" data-go="cluster">← Back</button></div>`;
     return bindGo();
   }
-  app.innerHTML = header(crumbsList()) + `<h1>Pumili ng Subject</h1><p class="sub">Grade ${nav.grade} • ${esc(TRACKS[nav.track].clusters[nav.cluster].name)}</p>
+  app.innerHTML = header(crumbsList()) + `<h1>Choose a Subject</h1><p class="sub">Grade ${nav.grade} • ${esc(TRACKS[nav.track].clusters[nav.cluster].name)}</p>
   <div class="grid">${list.map(s => `<div class="card" data-sj="${s}"><div class="ic" style="background:${SUBJECT_INFO[s].color}">${SUBJECT_INFO[s].icon}</div><b>${esc(SUBJECT_INFO[s].name)}</b><small>${TOPICS[s].length} topics • ${TOPICS[s].length * 5} games</small></div>`).join("")}</div>${back("cluster")}`;
   bindGo();
   app.querySelectorAll("[data-sj]").forEach(el => el.onclick = () => { nav.subject = el.dataset.sj; nav.topic = null; go("subject"); });
@@ -737,21 +760,21 @@ function viewSubjects() {
 function viewTopics() {
   const s = nav.subject, info = SUBJECT_INFO[s], custom = loadCustom(s);
   nav.topic = null;
-  app.innerHTML = header(crumbsList()) + `<h1>${info.icon} ${esc(info.name)}</h1><p class="sub">Pumili ng Topic. Bawat topic ay may 5 laro: Quiz Race, ${L(info.lang).tf}, ${L(info.lang).drag}, ${L(info.lang).match} at ${L(info.lang).mixed}.</p>
-  <div class="grid">${TOPICS[s].map((t, i) => `<div class="card" data-tp="${i}"><span class="tag">Topic ${i + 1}</span><div class="ic" style="background:${info.color}">${t.icon}</div><b>${esc(t.name)}</b><small>5 games</small></div>`).join("")}
-  <div class="card" id="review"><span class="tag">ALL TOPICS</span><div class="ic" style="background:linear-gradient(135deg,#FFD166,#FFB703)">🏆</div><b>Subject Review</b><small>Halo-halong tanong mula sa lahat ng topics</small></div>
-  ${custom.length ? `<div class="card" id="playCustom"><div class="ic" style="background:linear-gradient(135deg,#25c3ad,#0E9F8E)">✏️</div><b>Sariling Quiz</b><small>${custom.length} tanong na ginawa ng guro</small></div>` : ""}
-  <div class="card" id="mkCustom"><div class="ic" style="background:rgba(255,255,255,.12)">➕</div><b>Gumawa / I-edit ang Sariling Quiz</b><small>Ilagay ang sarili mong tanong para sa subject na ito</small></div></div>${back("grade")}`;
+  app.innerHTML = header(crumbsList()) + `<h1>${info.icon} ${esc(info.name)}</h1><p class="sub">Choose a topic. Every topic has 5 games: Brain Rush, Fact or Cap?, Snap the Gap, Match Attack and Boss Battle.</p>
+  <div class="grid">${TOPICS[s].map((t, i) => `<div class="card" data-tp="${i}"><span class="tag">Topic ${i + 1}</span><div class="ic" style="background:${info.color}">${t.icon}</div><b>${esc(t.name)}</b><small>5 games inside</small></div>`).join("")}
+  <div class="card" id="review"><span class="tag">ALL TOPICS</span><div class="ic" style="background:linear-gradient(135deg,#FFD166,#FFB703)">🏆</div><b>Final Boss</b><small>The ultimate showdown: mixed questions from all topics</small></div>
+  ${custom.length ? `<div class="card" id="playCustom"><div class="ic" style="background:linear-gradient(135deg,#25c3ad,#0E9F8E)">✏️</div><b>Teacher's Special</b><small>${custom.length} questions made by the teacher</small></div>` : ""}
+  <div class="card" id="mkCustom"><div class="ic" style="background:rgba(255,255,255,.12)">➕</div><b>Create / Edit Teacher's Special</b><small>Write your own questions for this subject</small></div></div>${back("grade")}`;
   bindGo();
   app.querySelectorAll("[data-tp]").forEach(el => el.onclick = () => { nav.topic = +el.dataset.tp; go("topic"); });
   $("#review").onclick = () => hostCreate(subjectReview(s));
-  if ($("#playCustom")) $("#playCustom").onclick = () => hostCreate({ id: s + ":custom", title: "Sariling Quiz", icon: "✏️", items: custom, subject: info.name, topic: "Custom" });
+  if ($("#playCustom")) $("#playCustom").onclick = () => hostCreate({ id: s + ":custom", title: "Teacher's Special", icon: "✏️", items: custom, subject: info.name, topic: "Custom" });
   $("#mkCustom").onclick = viewCustom;
 }
 function viewGames() {
   const t = TOPICS[nav.subject][nav.topic], games = gamesForTopic(nav.subject, t), info = SUBJECT_INFO[nav.subject];
   const col = ["linear-gradient(135deg,#25d0f0,#0095c7)", "linear-gradient(135deg,#FFD166,#FFB703)", "linear-gradient(135deg,#9b87ff,#7B61FF)", "linear-gradient(135deg,#25c3ad,#0E9F8E)", "linear-gradient(135deg,#ff7b6e,#F25C54)"];
-  app.innerHTML = header(crumbsList()) + `<h1>${t.icon} ${esc(t.name)}</h1><p class="sub">${esc(info.name)} • Pumili ng laro. Lalabas ang QR code para makasali ang learners.</p>
+  app.innerHTML = header(crumbsList()) + `<h1>${t.icon} ${esc(t.name)}</h1><p class="sub">${esc(info.name)} • Pick a game. A QR code will appear so learners can join.</p>
   <div class="grid">${games.map((g, i) => `<div class="card" data-gm="${i}"><div class="ic" style="background:${col[i % col.length]}">${g.icon}</div><b>${esc(g.title)}</b><small>${esc(g.desc)}</small></div>`).join("")}</div>${back("subject")}`;
   bindGo();
   app.querySelectorAll("[data-gm]").forEach(el => el.onclick = () => hostCreate(games[+el.dataset.gm]));
@@ -759,20 +782,20 @@ function viewGames() {
 function viewCustom() {
   const subj = nav.subject, cur = loadCustom(subj);
   const asText = cur.map(q => "Q: " + q.q + "\n" + q.c.map((c, i) => (i === q.a ? "*" : "") + LETTERS[i] + ") " + c).join("\n")).join("\n\n");
-  app.innerHTML = header(crumbsList()) + `<h1>✏️ Sariling Quiz</h1>
-  <p class="sub">Isulat ang tanong sa ganitong format. Lagyan ng * ang tamang sagot. 2 hanggang 4 na pagpipilian.</p>
+  app.innerHTML = header(crumbsList()) + `<h1>✏️ Teacher's Special</h1>
+  <p class="sub">Write your questions in this format. Put * before the correct answer. Use 2 to 4 choices.</p>
   <div class="panel"><textarea id="ct">${esc(asText || "Q: What does CPU stand for?\n*A) Central Processing Unit\nB) Computer Personal Unit\nC) Central Power Unit\nD) Control Program Utility")}</textarea>
   <div class="row" style="margin-top:12px"><button class="btn" id="saveC">💾 Save</button><button class="btn coral" id="delC">Delete</button><button class="btn ghost" data-go="subject">← Back</button></div>
-  <p class="note">Naka-save ito sa browser ng device na ito (hal. sa panel o laptop mo).</p></div>`;
+  <p class="note">Saved in this device's browser (e.g., your panel or laptop).</p></div>`;
   bindGo();
-  $("#saveC").onclick = () => { const qs = parseCustom($("#ct").value); if (!qs.length) return toast("Walang nabasang tanong. Tingnan ang format."); localStorage.setItem("djcq_custom_" + subj, JSON.stringify(qs)); toast(qs.length + " questions saved"); go("subject"); };
+  $("#saveC").onclick = () => { const qs = parseCustom($("#ct").value); if (!qs.length) return toast("No questions found. Please check the format."); localStorage.setItem("djcq_custom_" + subj, JSON.stringify(qs)); toast(qs.length + " questions saved"); go("subject"); };
   $("#delC").onclick = () => { localStorage.removeItem("djcq_custom_" + subj); toast("Deleted"); go("subject"); };
 }
 
 /* ===================== HOST GAME ===================== */
 let H = null;
 async function hostCreate(game) {
-  cleanup();
+  cleanup(); document.body.classList.remove("home");
   let pin;
   for (let i = 0; i < 10; i++) { pin = String(Math.floor(100000 + Math.random() * 900000)); if (!(await DB.get("rooms/" + pin + "/meta"))) break; }
   const items = (game.mix ? shuffle(game.items) : game.items).map(prep);
@@ -788,19 +811,19 @@ function hostLobby() {
   AUDIO.music("lobby");
   app.innerHTML = header([H.game.subject, H.game.topic, H.game.title].filter(Boolean)) + `
   <div class="lobby"><div class="qrbox"><div id="qr"></div><div style="font-weight:800;margin-top:6px">Game PIN</div><div class="pin">${H.pin}</div><div class="url">${esc(url)}</div></div>
-  <div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">👥 Mga Kasali: <span id="pc">0</span></h2>
+  <div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">👥 Players: <span id="pc">0</span></h2>
   <div class="row"><button class="btn sm ghost" id="toWheel">🎡 Wheel</button><button class="btn sm coral" id="endBtn">End</button></div></div>
   <p class="note">${H.items.length} items • ${[...new Set(H.items.map(i => TYPE_LABEL[i.t]))].join(", ")}</p>
   <div class="chips" id="chips"></div>
   <div style="margin-top:20px"><button class="btn amber" id="startBtn" disabled>▶ Start Game</button></div>
-  ${DB.live ? "" : '<p class="note">DEMO MODE: Buksan ang link sa itaas sa bagong tab ng parehong browser para mag-test bilang learner.</p>'}</div></div>`;
+  ${DB.live ? "" : '<p class="note">DEMO MODE: Open the link above in a new tab of the same browser to test as a learner.</p>'}</div></div>`;
   bindGo();
   try { const q = qrcode(0, "M"); q.addData(url); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); }
-  catch { $("#qr").innerHTML = '<p class="note" style="color:#333">Hindi ma-load ang QR (offline?). Ipakita ang Game PIN o link.</p>'; }
+  catch { $("#qr").innerHTML = '<p class="note" style="color:#333">QR code could not load (offline?). Show the Game PIN or link instead.</p>'; }
   H.onPlayers = () => {
     const ps = Object.values(H.players); if (!$("#pc")) return;
     $("#pc").textContent = ps.length;
-    $("#chips").innerHTML = ps.length ? ps.map(p => `<span class="chip">${esc(p.name)}</span>`).join("") : '<span class="note">Hinihintay ang learners… I-scan ang QR code. 📱</span>';
+    $("#chips").innerHTML = ps.length ? ps.map(p => `<span class="chip">${esc(p.name)}</span>`).join("") : '<span class="note">Waiting for learners… Scan the QR code. 📱</span>';
     $("#startBtn").disabled = !ps.length;
   };
   H.onPlayers();
@@ -808,7 +831,7 @@ function hostLobby() {
   $("#endBtn").onclick = () => hostEnd();
   $("#toWheel").onclick = () => viewWheel(Object.values(H.players).map(p => p.name), true);
 }
-async function hostEnd() { if (!confirm("Tapusin at burahin ang game room?")) return; AUDIO.stop(); await DB.remove("rooms/" + H.pin); H = null; go("home"); }
+async function hostEnd() { if (!confirm("End and delete this game room?")) return; AUDIO.stop(); await DB.remove("rooms/" + H.pin); H = null; go("home"); }
 
 async function hostNext() {
   cleanup(); listenPlayers();
@@ -817,7 +840,7 @@ async function hostNext() {
   const it = H.items[H.qi];
   AUDIO.stop();
   await DB.update("rooms/" + H.pin + "/meta", { state: "ready", reveal: null, cur: { i: H.qi, total: H.items.length, t: it.t } });
-  app.innerHTML = `<div class="count"><div><small>Tanong ${H.qi + 1} / ${H.items.length} • ${TYPE_LABEL[it.t]}</small><b id="cd">3</b></div></div>`;
+  app.innerHTML = `<div class="count"><div><small>Question ${H.qi + 1} / ${H.items.length} • ${TYPE_LABEL[it.t]}</small><b id="cd">3</b></div></div>`;
   let n = 3; beep("tick");
   timers.push(setInterval(() => { n--; if (n <= 0) { beep("go"); hostQuestion(); return; } beep("tick"); const el = $("#cd"); if (el) { el.textContent = n; el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; } }, 1000));
 }
@@ -841,7 +864,7 @@ async function hostQuestion() {
   }
   app.innerHTML = `<div class="qhead"><span class="pill">${H.qi + 1} / ${H.items.length} • ${TYPE_LABEL[it.t]}</span><span class="answered" id="ac">0 answers</span><div class="timer" id="tm"><b>${limit}</b></div></div>
   <div class="tbar"><i id="tb" style="width:100%"></i></div>${body}
-  <div class="row" style="margin-top:16px;justify-content:flex-end">${muteBtn()}<button class="btn sm ghost" id="skip">Tapusin na ⏭</button></div>`;
+  <div class="row" style="margin-top:16px;justify-content:flex-end">${muteBtn()}<button class="btn sm ghost" id="skip">End now ⏭</button></div>`;
   bindMute();
   const finish = () => { if (done) return; done = true; hostReveal(it, answers, start, limit); };
   H.onPlayers = () => { const np = Object.keys(H.players).length; if (np && Object.keys(answers).length >= np) finish(); };
@@ -876,14 +899,14 @@ async function hostReveal(it, answers, start, limit) {
   AUDIO.sfx(anyRight || !Object.keys(H.players).length ? "correct" : "wrong");
   let body;
   if (it.t === "match") {
-    body = `<div class="qtext" style="min-height:0;padding:18px">✅ Tamang pagtatapat • ${perfect} / ${Object.keys(H.players).length} perfect</div>
+    body = `<div class="qtext" style="min-height:0;padding:18px">✅ Correct matches • ${perfect} / ${Object.keys(H.players).length} perfect</div>
       <div>${it.left.map((l, i) => `<div class="mitem ok" style="animation-delay:${i * .08}s"><span class="k" style="background:var(--navy2)">${i + 1}</span><span class="big-emoji">${esc(l)}</span><span style="margin-left:auto">→ ${esc(it.right[it.key[i]])}</span></div>`).join("")}</div>`;
   } else if (it.t === "blank") {
     body = `<div class="qtext"><div>${sentenceHTML(it.q, it.c[it.a], "blank fill")}</div></div><div class="wordbank">${it.c.map((c, i) => `<div class="ans c${i} ${i === it.a ? "win" : "dim"}"><span class="shape">${i === it.a ? "✔" : SHAPES[i]}</span>${esc(c)}<span class="cnt">${counts[i]}</span></div>`).join("")}</div>`;
   } else {
     body = `<div class="qtext">${esc(it.q)}</div><div class="answers">${it.c.map((c, i) => `<div class="ans c${i} ${i === it.a ? "win" : "dim"}"><span class="shape">${i === it.a ? "✔" : SHAPES[i]}</span>${esc(c)}<span class="cnt">${counts[i]}</span></div>`).join("")}</div>`;
   }
-  app.innerHTML = `<div class="qhead"><span class="pill">${H.qi + 1} / ${H.items.length} • ${TYPE_LABEL[it.t]}</span><span class="answered">Tamang sagot ✔</span></div>${body}
+  app.innerHTML = `<div class="qhead"><span class="pill">${H.qi + 1} / ${H.items.length} • ${TYPE_LABEL[it.t]}</span><span class="answered">Correct answer ✔</span></div>${body}
   <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn amber" id="nx">${H.qi + 1 >= H.items.length ? "Final Ranking 🏆" : "Leaderboard ›"}</button></div>`;
   $("#nx").onclick = hostBoard;
 }
@@ -891,8 +914,8 @@ async function hostBoard() {
   if (H.qi + 1 >= H.items.length) return hostFinal();
   await DB.update("rooms/" + H.pin + "/meta", { state: "board" });
   const top = rankList().slice(0, 5), medal = ["🥇", "🥈", "🥉", "4", "5"];
-  app.innerHTML = `<h1 style="text-align:center;margin-bottom:20px">🏆 Leaderboard</h1><div class="board">${top.map((p, i) => `<div class="brow" style="animation-delay:${i * .1}s"><span class="rk">${medal[i]}</span>${esc(p.name)}${p.streak >= 2 ? ` <span title="streak">🔥${p.streak}</span>` : ""}<span class="sc">${p.score}</span></div>`).join("") || '<p class="note">Walang sumagot.</p>'}</div>
-  <div class="row" style="margin-top:22px;justify-content:center"><button class="btn amber" id="nx">Susunod na tanong ›</button></div>`;
+  app.innerHTML = `<h1 style="text-align:center;margin-bottom:20px">🏆 Leaderboard</h1><div class="board">${top.map((p, i) => `<div class="brow" style="animation-delay:${i * .1}s"><span class="rk">${medal[i]}</span>${esc(p.name)}${p.streak >= 2 ? ` <span title="streak">🔥${p.streak}</span>` : ""}<span class="sc">${p.score}</span></div>`).join("") || '<p class="note">No answers yet.</p>'}</div>
+  <div class="row" style="margin-top:22px;justify-content:center"><button class="btn amber" id="nx">Next question ›</button></div>`;
   $("#nx").onclick = hostNext;
 }
 async function hostFinal() {
@@ -944,21 +967,21 @@ function dnd(root, onDrop, onTap) {
 /* ===================== PLAYER ===================== */
 let P = null;
 async function playerJoin(pin) {
-  cleanup();
+  cleanup(); AUDIO.stop(); document.body.classList.remove("home");
   const meta = await DB.get("rooms/" + pin + "/meta");
-  if (!meta) { app.innerHTML = header() + `<div class="panel status"><div class="big">🔍</div><h2>Walang game sa PIN na ${esc(pin)}</h2><p class="note">Tingnan ulit ang PIN o i-scan ulit ang QR.</p><br><button class="btn" data-go="home">Home</button></div>`; return bindGo(); }
+  if (!meta) { app.innerHTML = header() + `<div class="panel status"><div class="big">🔍</div><h2>No game found for PIN ${esc(pin)}</h2><p class="note">Check the PIN or scan the QR code again.</p><br><button class="btn" data-go="home">Home</button></div>`; return bindGo(); }
   const saved = sessionStorage.getItem("djcq_pid_" + pin);
   if (saved && await DB.get(`rooms/${pin}/players/${saved}`)) { P = { pin, pid: saved }; return playerLoop(); }
   app.innerHTML = `<div class="pwrap"><div class="status"><div class="big">🎯</div><h2>${esc(meta.subject || "")}</h2><p class="note">${esc(meta.topic || "")} • ${esc(meta.title || "")} • PIN ${esc(pin)}</p></div>
-  <div class="panel"><input id="nm" maxlength="20" placeholder="Pangalan mo (hal. Juan D.)" autocomplete="off"><button class="btn amber" id="go" style="width:100%;margin-top:12px">Sumali ▶</button></div>
-  <div class="footer">D.J.C. A.R.E.N.A. • ${esc(CREDIT)}</div></div>`;
+  <div class="panel"><input id="nm" maxlength="20" placeholder="Your name (e.g., Juan D.)" autocomplete="off"><button class="btn amber" id="go" style="width:100%;margin-top:12px">Join ▶</button></div>
+  <div class="footer">DJC ARENA • ${esc(CREDIT)}</div></div>`;
   $("#nm").focus();
   const submit = async () => {
     const name = $("#nm").value.trim().replace(/\s+/g, " ");
-    if (name.length < 2) return toast("Ilagay ang pangalan mo");
+    if (name.length < 2) return toast("Please enter your name");
     const m = await DB.get("rooms/" + pin + "/meta");
-    if (!m) return toast("Tapos na ang game");
-    if (m.state !== "lobby") return toast("Nagsimula na ang game. Hintayin ang susunod.");
+    if (!m) return toast("This game has ended");
+    if (m.state !== "lobby") return toast("The game has already started. Wait for the next one.");
     const pid = rid();
     await DB.set(`rooms/${pin}/players/${pid}`, { name, score: 0 });
     sessionStorage.setItem("djcq_pid_" + pin, pid);
@@ -971,36 +994,36 @@ function playerLoop() {
   let meta = null, me = null, answeredI = -1, sfxI = -1, local = { i: -1 };
   const send = async payload => { if (answeredI === meta.cur.i) return; answeredI = meta.cur.i; await DB.set(`rooms/${P.pin}/answers/${meta.cur.i}/${P.pid}`, { ...payload, at: DB.now() }); draw(); };
   const draw = () => {
-    if (!meta) { app.innerHTML = `<div class="pwrap status"><div class="big">👋</div><h2>Tapos na ang game</h2><p class="note">Salamat sa paglahok!</p><br><button class="btn" id="hm">Home</button></div>`; $("#hm").onclick = () => { history.replaceState(null, "", location.pathname); go("home"); }; return; }
-    if (!me) { app.innerHTML = `<div class="pwrap status"><div class="big">⚠️</div><h2>Na-remove ka sa game</h2></div>`; return; }
+    if (!meta) { app.innerHTML = `<div class="pwrap status"><div class="big">👋</div><h2>Game over</h2><p class="note">Thanks for playing!</p><br><button class="btn" id="hm">Home</button></div>`; $("#hm").onclick = () => { history.replaceState(null, "", location.pathname); go("home"); }; return; }
+    if (!me) { app.innerHTML = `<div class="pwrap status"><div class="big">⚠️</div><h2>You were removed from the game</h2></div>`; return; }
     const top = `<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="pill">👤 ${esc(me.name)}</span><span class="pill">⭐ ${me.score || 0} pts</span></div>`;
     const st = meta.state, c = meta.cur;
-    if (st === "lobby") app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">✅</div><h2>Nakasali ka na!</h2><p class="note">Hintayin ang teacher na mag-start. Tingnan ang pangalan mo sa screen.</p></div></div>`;
-    else if (st === "ready" && c) app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">🚀</div><h2>Get ready!</h2><p class="note">Tanong ${c.i + 1} / ${c.total} • ${TYPE_LABEL[c.t]}</p></div></div>`;
+    if (st === "lobby") app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">✅</div><h2>You're in!</h2><p class="note">Wait for the teacher to start. Look for your name on the screen.</p></div></div>`;
+    else if (st === "ready" && c) app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">🚀</div><h2>Get ready!</h2><p class="note">Question ${c.i + 1} / ${c.total} • ${TYPE_LABEL[c.t]}</p></div></div>`;
     else if (st === "question" && c) {
-      if (answeredI === c.i) { app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">⏳</div><h2>Naipadala ang sagot!</h2><p class="note">Hintayin ang iba…</p></div></div>`; return; }
+      if (answeredI === c.i) { app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">⏳</div><h2>Answer sent!</h2><p class="note">Waiting for the others…</p></div></div>`; return; }
       if (local.i !== c.i) local = { i: c.i, sel: -1, assign: (c.left || []).map(() => -1), pick: -1 };
-      const head = `<div style="text-align:center"><span class="pill">Tanong ${c.i + 1} / ${c.total} • ${TYPE_LABEL[c.t]}</span></div>`;
+      const head = `<div style="text-align:center"><span class="pill">Question ${c.i + 1} / ${c.total} • ${TYPE_LABEL[c.t]}</span></div>`;
       if (c.t === "blank") {
         const filled = local.sel >= 0;
-        app.innerHTML = `<div class="pwrap">${top}${head}<div class="psent">${esc(c.q).replace("____", `<span class="slot ${filled ? "filled" : ""}" data-slot="0">${filled ? esc(c.c[local.sel]) : "I-drag dito"}</span>`)}</div>
+        app.innerHTML = `<div class="pwrap">${top}${head}<div class="psent">${esc(c.q).replace("____", `<span class="slot ${filled ? "filled" : ""}" data-slot="0">${filled ? esc(c.c[local.sel]) : "Drop here"}</span>`)}</div>
           <div class="bank">${c.c.map((w, i) => `<span class="dchip c${i} ${local.sel === i ? "used" : ""}" data-chip="${i}">${SHAPES[i]} ${esc(w)}</span>`).join("")}</div>
-          <button class="btn amber submit" id="sub" ${filled ? "" : "disabled"}>Isumite ✔</button><p class="note" style="text-align:center">I-drag ang salita sa patlang, o i-tap ito.</p></div>`;
+          <button class="btn amber submit" id="sub" ${filled ? "" : "disabled"}>Submit ✔</button><p class="note" style="text-align:center">Drag a word into the blank, or just tap it.</p></div>`;
         dnd(app, ci => { local.sel = ci; draw(); }, ci => { local.sel = ci; draw(); });
         const s = app.querySelector("[data-slot]"); s.onclick = () => { if (local.sel >= 0) { local.sel = -1; draw(); } };
         $("#sub").onclick = () => send({ c: local.sel });
       } else if (c.t === "match") {
         const used = new Set(local.assign.filter(x => x >= 0)), all = local.assign.every(x => x >= 0);
         app.innerHTML = `<div class="pwrap">${top}${head}
-          ${c.left.map((l, i) => `<div class="mrow"><span class="lt" style="${[...l].length <= 3 ? "font-size:34px" : ""}">${esc(l)}</span><span class="slot ${local.assign[i] >= 0 ? "filled" : ""}" data-slot="${i}">${local.assign[i] >= 0 ? esc(c.right[local.assign[i]]) : "I-drag dito"}</span></div>`).join("")}
+          ${c.left.map((l, i) => `<div class="mrow"><span class="lt" style="${[...l].length <= 3 ? "font-size:34px" : ""}">${esc(l)}</span><span class="slot ${local.assign[i] >= 0 ? "filled" : ""}" data-slot="${i}">${local.assign[i] >= 0 ? esc(c.right[local.assign[i]]) : "Drop here"}</span></div>`).join("")}
           <div class="bank">${c.right.map((r, i) => `<span class="dchip c${i} ${used.has(i) ? "used" : ""} ${local.pick === i ? "sel" : ""}" data-chip="${i}">${esc(r)}</span>`).join("")}</div>
-          <button class="btn amber submit" id="sub" ${all ? "" : "disabled"}>Isumite ✔</button><p class="note" style="text-align:center">I-drag ang sagot sa tamang kahon, o i-tap ang sagot tapos i-tap ang kahon. I-tap ang napunang kahon para alisin.</p></div>`;
+          <button class="btn amber submit" id="sub" ${all ? "" : "disabled"}>Submit ✔</button><p class="note" style="text-align:center">Drag each answer into the right box, or tap an answer then tap a box. Tap a filled box to clear it.</p></div>`;
         const place = (ci, si) => { local.assign = local.assign.map(x => x === ci ? -1 : x); local.assign[si] = ci; local.pick = -1; draw(); };
         dnd(app, place, ci => { local.pick = local.pick === ci ? -1 : ci; draw(); });
         app.querySelectorAll("[data-slot]").forEach(s => s.onclick = () => { const si = +s.dataset.slot; if (local.pick >= 0) place(local.pick, si); else if (local.assign[si] >= 0) { local.assign[si] = -1; draw(); } });
         $("#sub").onclick = () => send({ m: local.assign });
       } else {
-        app.innerHTML = `<div class="pwrap">${top}${head}<p class="note" style="text-align:center">Tingnan ang tanong sa screen ng teacher 👀</p>
+        app.innerHTML = `<div class="pwrap">${top}${head}<p class="note" style="text-align:center">Look at the question on the teacher's screen 👀</p>
         <div class="pans ${c.c.length === 2 ? "two" : ""}">${c.c.map((ch, i) => `<button class="ans c${i}" data-a="${i}" style="animation-delay:${i * .06}s"><span class="shape">${SHAPES[i]}</span>${esc(ch)}</button>`).join("")}</div></div>`;
         app.querySelectorAll("[data-a]").forEach(b => b.onclick = () => send({ c: +b.dataset.a }));
       }
@@ -1008,13 +1031,13 @@ function playerLoop() {
       const Ls = me.last, part = !Ls.correct && Ls.frac > 0;
       if (sfxI !== Ls.i && st === "reveal") { sfxI = Ls.i; AUDIO.sfx(Ls.correct ? "correct" : "wrong"); if (Ls.correct) confetti(60); }
       app.innerHTML = `<div class="pwrap">${top}<div class="status panel ${Ls.correct ? "res-ok" : part ? "res-part" : "res-no"}" style="margin-top:10px"><div class="big">${Ls.correct ? "🎉" : part ? "👍" : Ls.answered ? "❌" : "⌛"}</div>
-      <h2>${Ls.correct ? "Tama!" : part ? Math.round(Ls.frac * 4) + "/4 tama" : Ls.answered ? "Mali" : "Naubusan ng oras"}</h2><p style="font-size:24px;font-weight:900">+${Ls.gained || 0}</p>
+      <h2>${Ls.correct ? "Correct!" : part ? Math.round(Ls.frac * 4) + "/4 correct" : Ls.answered ? "Wrong" : "Time's up"}</h2><p style="font-size:24px;font-weight:900">+${Ls.gained || 0}</p>
       <p style="opacity:1;margin-top:6px;font-weight:700">Rank #${me.rank || "-"}${me.streak >= 2 ? " • 🔥 " + me.streak + " streak" : ""}</p></div></div>`;
     } else if (st === "final") {
       const r = me.rank || "-";
       if (sfxI !== "final") { sfxI = "final"; if (r <= 3) { AUDIO.sfx("correct"); confetti(); } }
-      app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">${r === 1 ? "🥇" : r === 2 ? "🥈" : r === 3 ? "🥉" : "🏁"}</div><h2>Rank #${r}</h2><p style="font-size:26px;font-weight:900">${me.score || 0} points</p><p class="note">Tingnan ang final ranking sa screen.</p></div></div>`;
-    } else app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">⏳</div><h2>Sandali lang…</h2></div></div>`;
+      app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">${r === 1 ? "🥇" : r === 2 ? "🥈" : r === 3 ? "🥉" : "🏁"}</div><h2>Rank #${r}</h2><p style="font-size:26px;font-weight:900">${me.score || 0} points</p><p class="note">Check the final ranking on the screen.</p></div></div>`;
+    } else app.innerHTML = `<div class="pwrap">${top}<div class="status"><div class="big">⏳</div><h2>Hang tight…</h2></div></div>`;
   };
   unsubs.push(DB.on(`rooms/${P.pin}/meta`, v => { meta = v; draw(); }));
   unsubs.push(DB.on(`rooms/${P.pin}/players/${P.pid}`, v => { me = v; draw(); }));
@@ -1022,22 +1045,22 @@ function playerLoop() {
 
 /* ===================== WHEEL OF NAMES ===================== */
 function viewWheel(prefill, fromGame) {
-  cleanup(); AUDIO.stop();
+  cleanup(); document.body.classList.remove("home"); if (H && fromGame) AUDIO.stop(); else AUDIO.music("home");
   let names = JSON.parse(localStorage.getItem("djcq_wheel") || "[]");
   if (prefill && prefill.length) names = [...new Set([...names, ...prefill])];
   const save = () => localStorage.setItem("djcq_wheel", JSON.stringify(names)); save();
   app.innerHTML = header(["Wheel of Names"]) + `<div class="wheel-wrap"><div><div class="wheel-stage"><canvas id="cv" width="900" height="900"></canvas><div class="pointer"></div></div>
-  <div class="winner" id="win"></div><div class="row" style="justify-content:center"><button class="btn amber" id="spin">🎡 SPIN</button><button class="btn ghost" id="rmw" style="display:none">Alisin ang napili</button></div></div>
-  <div class="panel"><h2>Mga Pangalan</h2><textarea id="nl" style="min-height:260px" placeholder="Isang pangalan bawat linya">${esc(names.join("\n"))}</textarea>
+  <div class="winner" id="win"></div><div class="row" style="justify-content:center"><button class="btn amber" id="spin">🎡 SPIN</button><button class="btn ghost" id="rmw" style="display:none">Remove winner</button></div></div>
+  <div class="panel"><h2>Names</h2><textarea id="nl" style="min-height:260px" placeholder="One name per line">${esc(names.join("\n"))}</textarea>
   <div class="row" style="margin-top:10px">${H ? '<button class="btn sm teal" id="addp">+ Add joined players</button>' : ""}<button class="btn sm ghost" id="shuf">Shuffle</button><button class="btn sm coral" id="clr">Clear</button></div>
-  <p class="note">Isang pangalan bawat linya. Kusang naise-save.</p>
-  <div style="margin-top:14px">${fromGame && H ? '<button class="btn sm" id="back">← Bumalik sa game</button>' : '<button class="btn sm ghost" data-go="home">← Home</button>'}</div></div></div>`;
+  <p class="note">One name per line. Saved automatically.</p>
+  <div style="margin-top:14px">${fromGame && H ? '<button class="btn sm" id="back">← Back to the game</button>' : '<button class="btn sm ghost" data-go="home">← Home</button>'}</div></div></div>`;
   bindGo();
   const cv = $("#cv"), ctx = cv.getContext("2d"), cols = ["#E21B3C", "#1368CE", "#D89E00", "#26890C", "#00B4D8", "#7B61FF", "#F25C54", "#0E9F8E"];
   let angle = 0, spinning = false, lastWin = null;
   const draw = () => {
     const n = names.length, R = 440; ctx.clearRect(0, 0, 900, 900);
-    if (!n) { ctx.fillStyle = "#13305A"; ctx.beginPath(); ctx.arc(450, 450, R, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "bold 40px Arial"; ctx.textAlign = "center"; ctx.fillText("Magdagdag ng pangalan", 450, 465); return; }
+    if (!n) { ctx.fillStyle = "#13305A"; ctx.beginPath(); ctx.arc(450, 450, R, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "bold 40px Arial"; ctx.textAlign = "center"; ctx.fillText("Add some names", 450, 465); return; }
     const seg = Math.PI * 2 / n;
     for (let i = 0; i < n; i++) {
       const a0 = angle + i * seg;
@@ -1055,12 +1078,12 @@ function viewWheel(prefill, fromGame) {
   $("#nl").oninput = () => { names = $("#nl").value.split("\n").map(s => s.trim()).filter(Boolean); save(); if (!spinning) draw(); };
   const setList = () => { $("#nl").value = names.join("\n"); save(); draw(); };
   $("#shuf").onclick = () => { names = shuffle(names); setList(); };
-  $("#clr").onclick = () => { if (confirm("Burahin lahat ng pangalan?")) { names = []; setList(); } };
-  if ($("#addp")) $("#addp").onclick = () => { names = [...new Set([...names, ...Object.values(H.players).map(p => p.name)])]; setList(); toast("Naidagdag ang mga kasali"); };
+  $("#clr").onclick = () => { if (confirm("Clear all names?")) { names = []; setList(); } };
+  if ($("#addp")) $("#addp").onclick = () => { names = [...new Set([...names, ...Object.values(H.players).map(p => p.name)])]; setList(); toast("Players added"); };
   if ($("#back")) $("#back").onclick = () => { cleanup(); listenPlayers(); if (H.qi < 0) hostLobby(); else hostFinal(); };
   $("#rmw").onclick = () => { if (lastWin == null) return; names.splice(names.indexOf(lastWin), 1); lastWin = null; $("#rmw").style.display = "none"; $("#win").textContent = ""; setList(); };
   $("#spin").onclick = () => {
-    if (spinning || names.length < 2) return toast("Kailangan ng 2 o higit pang pangalan");
+    if (spinning || names.length < 2) return toast("Add at least 2 names");
     spinning = true; $("#win").textContent = ""; $("#rmw").style.display = "none";
     const n = names.length, seg = Math.PI * 2 / n, pick = Math.floor(Math.random() * n);
     const target = -(pick * seg + seg / 2) + (Math.random() - .5) * seg * .6, TAU = Math.PI * 2;
@@ -1080,26 +1103,26 @@ function viewWheel(prefill, fromGame) {
 
 /* ===================== ARCADE (CAMERA) GAMES ===================== */
 const ARCADE = {
-  fruit: { name: "Fruit Slash", icon: "🍉", how: "Igalaw ang kamay sa ibabaw ng prutas para hiwain ito. Iwasan ang 💣 bomba! Sa touch mode, i-swipe ang daliri sa screen." },
-  flap: { name: "Sisiw Flap Race", icon: "🐥", how: "I-flap ang mga braso (parang pakpak) para lumipad ang sisiw pataas. Unang makarating sa FINISH ang panalo! Sa touch mode, i-tap nang mabilis ang sariling side ng screen." },
+  fruit: { name: "Slice Frenzy", icon: "🍉", how: "Swipe your hands over the fruit to slice it. Avoid the 💣 bombs! In touch mode, swipe your finger across the screen." },
+  flap: { name: "Chick Rocket", icon: "🐥", how: "Flap your arms like wings to make your chick fly up. First to reach the FINISH wins! In touch mode, tap your side of the screen fast." },
 };
 function viewArcadeSetup(kind) {
-  cleanup(); AUDIO.stop();
+  cleanup(); AUDIO.music("home"); document.body.classList.remove("home");
   const A = ARCADE[kind], st = { mode: "single", control: "camera" };
   const saved = JSON.parse(localStorage.getItem("djc_teams") || "null") || { a: "Team Blue", b: "Team Red", am: ["", "", "", "", ""], bm: ["", "", "", "", ""] };
   const render = () => {
     app.innerHTML = header(["Arcade", A.name]) + `<h1>${A.icon} ${A.name}</h1><p class="sub">${esc(A.how)}</p>
-    <div class="panel"><h2>1. Pumili ng Mode</h2><div class="modeg">
-      <div class="mode ${st.mode === "single" ? "on" : ""}" data-m="single"><div class="e">👤</div><b>Single Player</b><small>Isang manlalaro, buong screen</small></div>
-      <div class="mode ${st.mode === "duel" ? "on" : ""}" data-m="duel"><div class="e">⚔️</div><b>Duel</b><small>1 vs 1 • kaliwa vs kanan ng screen</small></div>
-      <div class="mode ${st.mode === "team" ? "on" : ""}" data-m="team"><div class="e">👥</div><b>Team Battle</b><small>5 vs 5 • 5 rounds, isang miyembro bawat round</small></div></div>
-    ${st.mode === "team" ? `<div class="teams">${["a", "b"].map((k, ti) => `<div class="panel" style="padding:16px"><b style="color:${ti ? "#ff8a80" : "#7fe6ff"}">${ti ? "🔴 Kanang team" : "🔵 Kaliwang team"}</b>
-      <input data-t="${k}" value="${esc(saved[k])}" placeholder="Pangalan ng team">${saved[k + "m"].map((m, i) => `<input data-tm="${k}" data-i="${i}" value="${esc(m)}" placeholder="Member ${i + 1}">`).join("")}</div>`).join("")}</div>` : ""}
+    <div class="panel"><h2>1. Choose a Mode</h2><div class="modeg">
+      <div class="mode ${st.mode === "single" ? "on" : ""}" data-m="single"><div class="e">👤</div><b>Single Player</b><small>One player, full screen</small></div>
+      <div class="mode ${st.mode === "duel" ? "on" : ""}" data-m="duel"><div class="e">⚔️</div><b>Duel</b><small>1 vs 1 • left vs right side of the screen</small></div>
+      <div class="mode ${st.mode === "team" ? "on" : ""}" data-m="team"><div class="e">👥</div><b>Team Battle</b><small>5 vs 5 • 5 rounds, one member per round</small></div></div>
+    ${st.mode === "team" ? `<div class="teams">${["a", "b"].map((k, ti) => `<div class="panel" style="padding:16px"><b style="color:${ti ? "#ff8a80" : "#7fe6ff"}">${ti ? "🔴 Right team" : "🔵 Left team"}</b>
+      <input data-t="${k}" value="${esc(saved[k])}" placeholder="Team name">${saved[k + "m"].map((m, i) => `<input data-tm="${k}" data-i="${i}" value="${esc(m)}" placeholder="Member ${i + 1}">`).join("")}</div>`).join("")}</div>` : ""}
     <h2 style="margin-top:22px">2. Controls</h2><div class="modeg">
-      <div class="mode ${st.control === "camera" ? "on" : ""}" data-c="camera"><div class="e">📷</div><b>Camera</b><small>Galaw ng katawan sa harap ng camera</small></div>
-      <div class="mode ${st.control === "touch" ? "on" : ""}" data-c="touch"><div class="e">👆</div><b>Touch / Mouse</b><small>Para sa touchscreen panel kahit walang camera</small></div></div>
-    <div class="row" style="margin-top:22px"><button class="btn amber" id="startA">▶ Simulan</button><button class="btn ghost" data-go="home">← Home</button></div>
-    <p class="note">Tip: Tumayo 1.5–2 metro mula sa camera. Sa Duel at Team Battle, ang isang manlalaro ay nasa kaliwa at ang isa ay nasa kanan ng screen.</p></div>`;
+      <div class="mode ${st.control === "camera" ? "on" : ""}" data-c="camera"><div class="e">📷</div><b>Camera</b><small>Move your body in front of the camera</small></div>
+      <div class="mode ${st.control === "touch" ? "on" : ""}" data-c="touch"><div class="e">👆</div><b>Touch / Mouse</b><small>For touchscreen panels without a camera</small></div></div>
+    <div class="row" style="margin-top:22px"><button class="btn amber" id="startA">▶ Start</button><button class="btn ghost" data-go="home">← Home</button></div>
+    <p class="note">Tip: Stand 1.5–2 meters from the camera. In Duel and Team Battle, one player stands on the left and the other on the right.</p></div>`;
     bindGo();
     app.querySelectorAll("[data-m]").forEach(e => e.onclick = () => { readTeams(); st.mode = e.dataset.m; render(); });
     app.querySelectorAll("[data-c]").forEach(e => e.onclick = () => { readTeams(); st.control = e.dataset.c; render(); });
@@ -1127,7 +1150,7 @@ async function startArcade(kind, opt) {
     try {
       stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
       video = document.createElement("video"); video.playsInline = true; video.muted = true; video.srcObject = stream; await video.play();
-    } catch (e) { toast("Walang camera o hindi pinayagan. Touch mode muna."); opt.control = "touch"; }
+    } catch (e) { toast("No camera found or permission denied. Switching to touch mode."); opt.control = "touch"; }
   }
   AUDIO.music("lobby");
   // ---------- motion detection (frame difference) ----------
@@ -1163,7 +1186,7 @@ async function startArcade(kind, opt) {
 
   const sides = opt.mode === "single" ? 1 : 2;
   const T = opt.teams, rounds = opt.mode === "team" ? 5 : 1;
-  const names = r => opt.mode === "team" ? [T.am[r] || `${T.a} #${r + 1}`, T.bm[r] || `${T.b} #${r + 1}`] : opt.mode === "duel" ? ["Player 1", "Player 2"] : ["Ikaw"];
+  const names = r => opt.mode === "team" ? [T.am[r] || `${T.a} #${r + 1}`, T.bm[r] || `${T.b} #${r + 1}`] : opt.mode === "duel" ? ["Player 1", "Player 2"] : ["You"];
   const total = [0, 0];
 
   // ---------- FRUIT SLASH ----------
@@ -1246,7 +1269,7 @@ async function startArcade(kind, opt) {
   for (let r = 0; r < rounds && alive; r++) {
     const nm = names(r);
     const title = opt.mode === "team" ? `Round ${r + 1} / 5` : ARCADE[kind].name;
-    await countdown(title, sides === 2 ? `${nm[0]}  vs  ${nm[1]}` : "Handa ka na ba?");
+    await countdown(title, sides === 2 ? `${nm[0]}  vs  ${nm[1]}` : "Are you ready?");
     if (!alive) return;
     if (kind === "fruit") {
       const sc = await fruitRound(nm, opt.mode === "team" ? 30 : opt.mode === "duel" ? 45 : 60);
@@ -1264,15 +1287,15 @@ async function startArcade(kind, opt) {
   AUDIO.stop(); AUDIO.sfx("correct"); confetti();
   let headline, lines = [];
   if (kind === "fruit") {
-    if (sides === 1) { const best = +(localStorage.getItem("djc_best_fruit") || 0); if (total[0] > best) localStorage.setItem("djc_best_fruit", total[0]); headline = `⭐ ${total[0]} points`; lines.push(total[0] > best ? "🏅 Bagong high score!" : `High score: ${best}`); }
-    else { const a = opt.mode === "team" ? T.a : "Player 1", b = opt.mode === "team" ? T.b : "Player 2"; headline = total[0] === total[1] ? "🤝 Tabla!" : `🏆 ${total[0] > total[1] ? a : b} ang panalo!`; lines.push(`${a}: ${total[0]}  •  ${b}: ${total[1]}`); }
+    if (sides === 1) { const best = +(localStorage.getItem("djc_best_fruit") || 0); if (total[0] > best) localStorage.setItem("djc_best_fruit", total[0]); headline = `⭐ ${total[0]} points`; lines.push(total[0] > best ? "🏅 New high score!" : `High score: ${best}`); }
+    else { const a = opt.mode === "team" ? T.a : "Player 1", b = opt.mode === "team" ? T.b : "Player 2"; headline = total[0] === total[1] ? "🤝 It's a tie!" : `🏆 ${total[0] > total[1] ? a : b} wins!`; lines.push(`${a}: ${total[0]}  •  ${b}: ${total[1]}`); }
   } else {
-    if (sides === 1) { const f = results[0].fin[0]; const best = +(localStorage.getItem("djc_best_flap") || 0); if (f != null && (!best || f < best)) localStorage.setItem("djc_best_flap", f.toFixed(2)); headline = f != null ? `🏁 ${f.toFixed(1)} seconds` : `🐥 ${Math.round(results[0].p[0] * 100)}%`; lines.push(f != null && (!best || f < best) ? "🏅 Bagong record!" : best ? `Best time: ${(+best).toFixed(1)}s` : "Subukan ulit!"); }
-    else { const a = opt.mode === "team" ? T.a : "Player 1", b = opt.mode === "team" ? T.b : "Player 2"; headline = roundWins[0] === roundWins[1] ? "🤝 Tabla!" : `🏆 ${roundWins[0] > roundWins[1] ? a : b} ang panalo!`; lines.push(`Round wins • ${a}: ${roundWins[0]}  •  ${b}: ${roundWins[1]}`); }
+    if (sides === 1) { const f = results[0].fin[0]; const best = +(localStorage.getItem("djc_best_flap") || 0); if (f != null && (!best || f < best)) localStorage.setItem("djc_best_flap", f.toFixed(2)); headline = f != null ? `🏁 ${f.toFixed(1)} seconds` : `🐥 ${Math.round(results[0].p[0] * 100)}%`; lines.push(f != null && (!best || f < best) ? "🏅 New record!" : best ? `Best time: ${(+best).toFixed(1)}s` : "Try again!"); }
+    else { const a = opt.mode === "team" ? T.a : "Player 1", b = opt.mode === "team" ? T.b : "Player 2"; headline = roundWins[0] === roundWins[1] ? "🤝 It's a tie!" : `🏆 ${roundWins[0] > roundWins[1] ? a : b} wins!`; lines.push(`Round wins • ${a}: ${roundWins[0]}  •  ${b}: ${roundWins[1]}`); }
   }
   const end = document.createElement("div"); end.className = "count";
   end.innerHTML = `<div class="panel" style="text-align:center;max-width:640px"><div style="font-size:70px">${ARCADE[kind].icon}</div><h1>${esc(headline)}</h1>${lines.map(l => `<p class="sub" style="margin:6px 0">${esc(l)}</p>`).join("")}
-    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn amber" id="again">🔁 Laro ulit</button><button class="btn ghost" id="ahome">🏠 Home</button></div><div class="footer" style="margin-top:14px">${esc(CREDIT)}</div></div>`;
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn amber" id="again">🔁 Play again</button><button class="btn ghost" id="ahome">🏠 Home</button></div><div class="footer" style="margin-top:14px">${esc(CREDIT)}</div></div>`;
   wrap.appendChild(end);
   end.querySelector("#again").onclick = () => { alive = false; stream && stream.getTracks().forEach(t => t.stop()); window.removeEventListener("resize", resize); wrap.remove(); startArcade(kind, opt); };
   end.querySelector("#ahome").onclick = () => { alive = false; stream && stream.getTracks().forEach(t => t.stop()); window.removeEventListener("resize", resize); wrap.remove(); go("home"); };
@@ -1280,39 +1303,39 @@ async function startArcade(kind, opt) {
 
 /* ===================== DUEL FOWL (camera party game) ===================== */
 const DF_GAMES = [
-  { id: "mud", name: "Punas Putik", icon: "🧽", how: "Punasan ang putik sa screen gamit ang mga kamay! +10 bawat malinis.", ai: 9 },
-  { id: "egg", name: "Salo Itlog", icon: "🥚", how: "Saluhin ang 🥚 (+10) at ⭐ (+25). Iwasan ang 🪨 (−10)!", ai: 7 },
-  { id: "whack", name: "Pukpok Manok", icon: "🔨", how: "Hampasin ang lumilitaw na 🐔 (+15). Huwag ang 🦊 (−10)!", ai: 6 },
-  { id: "freeze", name: "Galaw-Tigil", icon: "🚦", how: "GREEN: gumalaw nang todo para tumakbo! RED: STOP! Bawal gumalaw (−15).", ai: 5 },
-  { id: "flap", name: "Lipad Manok", icon: "🌽", how: "I-flap ang mga braso para lumipad ang manok at kainin ang 🌽 (+10)!", ai: 5 },
+  { id: "mud", name: "Mud Buster", icon: "🧽", how: "Wipe the mud off the screen with your hands! +10 for every splat cleaned.", ai: 9 },
+  { id: "egg", name: "Egg Grab", icon: "🥚", how: "Catch the 🥚 (+10) and ⭐ (+25). Dodge the 🪨 (−10)!", ai: 7 },
+  { id: "whack", name: "Bonk-a-Chicken", icon: "🔨", how: "Bonk the 🐔 that pops up (+15). Leave the 🦊 alone (−10)!", ai: 6 },
+  { id: "freeze", name: "Freeze Frenzy", icon: "🚦", how: "GREEN: move like crazy to run! RED: FREEZE! Moving costs you 15 points.", ai: 5 },
+  { id: "flap", name: "Flap & Snack", icon: "🌽", how: "Flap your arms to fly and gobble up the 🌽 (+10)!", ai: 5 },
 ];
 const DF_COL = ["#E63946", "#1D6FE0"], DF_AV = ["🐓", "🦆"];
 
 function viewDuelFowlSetup() {
   cleanup(); AUDIO.stop();
-  const S = JSON.parse(localStorage.getItem("djc_df") || "null") || { mode: "single", control: "camera", diff: "normal", me: "", p1: "", p2: "", a: "Team Pula", b: "Team Asul", am: ["", "", "", "", ""], bm: ["", "", "", "", ""] };
+  const S = JSON.parse(localStorage.getItem("djc_df") || "null") || { mode: "single", control: "camera", diff: "normal", me: "", p1: "", p2: "", a: "Team Red", b: "Team Blue", am: ["", "", "", "", ""], bm: ["", "", "", "", ""] };
   const save = () => { app.querySelectorAll("[data-k]").forEach(i => S[i.dataset.k] = i.value.trim()); app.querySelectorAll("[data-tm]").forEach(i => S[i.dataset.tm + "m"][+i.dataset.i] = i.value.trim()); localStorage.setItem("djc_df", JSON.stringify(S)); };
   const render = () => {
     app.innerHTML = header(["Arcade", "Duel Fowl"]) + `
     <div class="panel" style="background:linear-gradient(135deg,rgba(230,57,70,.25),rgba(29,111,224,.25));text-align:center">
       <div style="font-size:64px">🐓⚔️🦆</div><h1>Duel Fowl</h1>
-      <p class="sub" style="margin-bottom:6px">Live na party game gamit ang camera. Walang controller, katawan lang! 5 mini-games bawat laban, may puntos bawat round.</p>
+      <p class="sub" style="margin-bottom:6px">A live party game played with the camera. No controllers, just your body! 5 mini-games per match, with points every round.</p>
       <div class="row" style="justify-content:center">${DF_GAMES.map(g => `<span class="pill">${g.icon} ${g.name}</span>`).join("")}</div></div>
-    <div class="panel section-gap"><h2>1. Pumili ng Mode</h2><div class="modeg">
-      <div class="mode ${S.mode === "single" ? "on" : ""}" data-m="single"><div class="e">🤖</div><b>Single vs AI</b><small>Ikaw laban sa computer</small></div>
-      <div class="mode ${S.mode === "duel" ? "on" : ""}" data-m="duel"><div class="e">⚔️</div><b>Duel</b><small>1P (kaliwa) vs 2P (kanan), live</small></div>
-      <div class="mode ${S.mode === "team" ? "on" : ""}" data-m="team"><div class="e">👥</div><b>Team Battle</b><small>Hanggang 5 miyembro bawat team, salitan bawat round</small></div></div>
-    ${S.mode === "single" ? `<div class="teams"><div><b>Pangalan mo</b><input data-k="me" value="${esc(S.me)}" placeholder="Player"></div>
-      <div><b>Hirap ng AI</b><div class="row" style="margin-top:6px">${["easy", "normal", "hard"].map(d => `<button class="btn sm ${S.diff === d ? "amber" : "ghost"}" data-d="${d}">${{ easy: "😊 Easy", normal: "😎 Normal", hard: "🔥 Hard" }[d]}</button>`).join("")}</div></div></div>` : ""}
-    ${S.mode === "duel" ? `<div class="teams"><div><b style="color:#ff8a80">🐓 1P (kaliwa)</b><input data-k="p1" value="${esc(S.p1)}" placeholder="Player 1"></div><div><b style="color:#8ab4ff">🦆 2P (kanan)</b><input data-k="p2" value="${esc(S.p2)}" placeholder="Player 2"></div></div>` : ""}
-    ${S.mode === "team" ? `<div class="teams">${["a", "b"].map((k, ti) => `<div class="panel" style="padding:16px"><b style="color:${ti ? "#8ab4ff" : "#ff8a80"}">${ti ? "🦆 Kanang team" : "🐓 Kaliwang team"}</b>
-      <input data-k="${k}" value="${esc(S[k])}" placeholder="Pangalan ng team">${S[k + "m"].map((m, i) => `<input data-tm="${k}" data-i="${i}" value="${esc(m)}" placeholder="Member ${i + 1}${i ? " (optional)" : ""}">`).join("")}</div>`).join("")}</div>
-      <p class="note">Salitan ang mga miyembro bawat round. 5 rounds = 5 mini-games.</p>` : ""}
+    <div class="panel section-gap"><h2>1. Choose a Mode</h2><div class="modeg">
+      <div class="mode ${S.mode === "single" ? "on" : ""}" data-m="single"><div class="e">🤖</div><b>Single vs AI</b><small>You vs the computer</small></div>
+      <div class="mode ${S.mode === "duel" ? "on" : ""}" data-m="duel"><div class="e">⚔️</div><b>Duel</b><small>1P (left) vs 2P (right), live</small></div>
+      <div class="mode ${S.mode === "team" ? "on" : ""}" data-m="team"><div class="e">👥</div><b>Team Battle</b><small>Up to 5 members per team, taking turns each round</small></div></div>
+    ${S.mode === "single" ? `<div class="teams"><div><b>Your name</b><input data-k="me" value="${esc(S.me)}" placeholder="Player"></div>
+      <div><b>AI difficulty</b><div class="row" style="margin-top:6px">${["easy", "normal", "hard"].map(d => `<button class="btn sm ${S.diff === d ? "amber" : "ghost"}" data-d="${d}">${{ easy: "😊 Easy", normal: "😎 Normal", hard: "🔥 Hard" }[d]}</button>`).join("")}</div></div></div>` : ""}
+    ${S.mode === "duel" ? `<div class="teams"><div><b style="color:#ff8a80">🐓 1P (left)</b><input data-k="p1" value="${esc(S.p1)}" placeholder="Player 1"></div><div><b style="color:#8ab4ff">🦆 2P (right)</b><input data-k="p2" value="${esc(S.p2)}" placeholder="Player 2"></div></div>` : ""}
+    ${S.mode === "team" ? `<div class="teams">${["a", "b"].map((k, ti) => `<div class="panel" style="padding:16px"><b style="color:${ti ? "#8ab4ff" : "#ff8a80"}">${ti ? "🦆 Right team" : "🐓 Left team"}</b>
+      <input data-k="${k}" value="${esc(S[k])}" placeholder="Team name">${S[k + "m"].map((m, i) => `<input data-tm="${k}" data-i="${i}" value="${esc(m)}" placeholder="Member ${i + 1}${i ? " (optional)" : ""}">`).join("")}</div>`).join("")}</div>
+      <p class="note">Members take turns each round. 5 rounds = 5 mini-games.</p>` : ""}
     <h2 style="margin-top:22px">2. Controls</h2><div class="modeg">
-      <div class="mode ${S.control === "camera" ? "on" : ""}" data-c="camera"><div class="e">📷</div><b>Camera</b><small>Android TV, phone, tablet, laptop o panel na may webcam</small></div>
-      <div class="mode ${S.control === "touch" ? "on" : ""}" data-c="touch"><div class="e">👆</div><b>Touch / Mouse</b><small>Kung walang camera</small></div></div>
-    <div class="row" style="margin-top:22px"><button class="btn amber" id="startDF">▶ Simulan ang Duel Fowl</button><button class="btn ghost" data-go="home">← Home</button></div>
-    <p class="note">Tip: Ilagay ang camera sa taas o ibaba ng TV. Tumayo 2–3 metro ang layo para kita ang buong katawan. Sa Duel/Team, 1P sa kaliwa ng screen at 2P sa kanan.</p></div>`;
+      <div class="mode ${S.control === "camera" ? "on" : ""}" data-c="camera"><div class="e">📷</div><b>Camera</b><small>Android TV, phone, tablet, laptop or panel with a webcam</small></div>
+      <div class="mode ${S.control === "touch" ? "on" : ""}" data-c="touch"><div class="e">👆</div><b>Touch / Mouse</b><small>If there is no camera</small></div></div>
+    <div class="row" style="margin-top:22px"><button class="btn amber" id="startDF">▶ Start Duel Fowl</button><button class="btn ghost" data-go="home">← Home</button></div>
+    <p class="note">Tip: Put the camera above or below the TV. Stand 2–3 meters away so your whole body is visible. In Duel/Team, 1P stands on the left of the screen and 2P on the right.</p></div>`;
     bindGo();
     app.querySelectorAll("[data-m]").forEach(e => e.onclick = () => { save(); S.mode = e.dataset.m; render(); });
     app.querySelectorAll("[data-c]").forEach(e => e.onclick = () => { save(); S.control = e.dataset.c; render(); });
@@ -1324,7 +1347,7 @@ function viewDuelFowlSetup() {
 
 async function startDuelFowl(opt) {
   const wrap = document.createElement("div"); wrap.className = "arcade";
-  wrap.innerHTML = `<canvas></canvas><button class="btn sm coral x">✕ Exit</button><button class="iconbtn mute">${AUDIO.muted ? "🔇" : "🔊"}</button><button class="btn sm amber" id="dfSkip" style="position:absolute;bottom:18px;right:18px;z-index:2;display:none">Start na ▶</button>`;
+  wrap.innerHTML = `<canvas></canvas><button class="btn sm coral x">✕ Exit</button><button class="iconbtn mute">${AUDIO.muted ? "🔇" : "🔊"}</button><button class="btn sm amber" id="dfSkip" style="position:absolute;bottom:18px;right:18px;z-index:2;display:none">Start now ▶</button>`;
   document.body.appendChild(wrap);
   const cv = wrap.querySelector("canvas"), ctx = cv.getContext("2d"), skipBtn = wrap.querySelector("#dfSkip");
   let W = 0, H2 = 0, alive = true, stream = null, video = null, skip = false;
@@ -1336,7 +1359,7 @@ async function startDuelFowl(opt) {
   skipBtn.onclick = () => skip = true;
   if (opt.control === "camera") {
     try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }); video = document.createElement("video"); video.playsInline = true; video.muted = true; video.srcObject = stream; await video.play(); }
-    catch { toast("Walang camera o hindi pinayagan. Touch mode muna."); opt.control = "touch"; }
+    catch { toast("No camera found or permission denied. Switching to touch mode."); opt.control = "touch"; }
   }
   AUDIO.music("lobby");
   // ---- motion detection ----
@@ -1379,7 +1402,7 @@ async function startDuelFowl(opt) {
   const single = opt.mode === "single";
   const zones = single ? [[0, 1]] : [[0, .5], [.5, 1]];
   const teamA = opt.am.filter(Boolean), teamB = opt.bm.filter(Boolean);
-  const sideNames = single ? [opt.me || "Ikaw", "🤖 AI"] : opt.mode === "duel" ? [opt.p1 || "1P", opt.p2 || "2P"] : [opt.a || "Team Pula", opt.b || "Team Asul"];
+  const sideNames = single ? [opt.me || "Player", "🤖 AI"] : opt.mode === "duel" ? [opt.p1 || "1P", opt.p2 || "2P"] : [opt.a || "Team Red", opt.b || "Team Blue"];
   const playerOf = (r, s) => opt.mode !== "team" ? sideNames[s] : (s ? (teamB.length ? teamB[r % teamB.length] : `${sideNames[1]} #${r + 1}`) : (teamA.length ? teamA[r % teamA.length] : `${sideNames[0]} #${r + 1}`));
   const aiMul = { easy: .6, normal: 1, hard: 1.45 }[opt.diff] || 1;
   const total = [0, 0], wins = [0, 0];
@@ -1402,7 +1425,7 @@ async function startDuelFowl(opt) {
         text(playerOf(0, z), cx, H2 * .28, H2 * .04);
         ctx.fillStyle = "rgba(255,255,255,.25)"; rrect(cx - w * .25, H2 * .86, w * .5, H2 * .03, H2 * .015); ctx.fill();
         ctx.fillStyle = ok ? "#5CFF8A" : "#FFD166"; rrect(cx - w * .25, H2 * .86, w * .5 * ready[z], H2 * .03, H2 * .015); ctx.fill();
-        text(ok ? "READY ✓" : (opt.control === "camera" ? "Kumaway ✋ para READY" : "I-tap para READY"), cx, H2 * .82, H2 * .035, ok ? "#5CFF8A" : "#fff");
+        text(ok ? "READY ✓" : (opt.control === "camera" ? "Wave ✋ to get READY" : "Tap to get READY"), cx, H2 * .82, H2 * .035, ok ? "#5CFF8A" : "#fff");
       });
       if (zones.length === 2) { ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.fillRect(W / 2 - 2, 0, 4, H2); }
       text(title, W / 2, H2 * .07, H2 * .055, "#FFD166");
@@ -1494,11 +1517,11 @@ async function startDuelFowl(opt) {
         const lx = W / 2, ly = H2 * .2; ctx.fillStyle = "#222"; rrect(lx - H2 * .06, ly - H2 * .1, H2 * .12, H2 * .32, H2 * .03); ctx.fill();
         [["red", "#ff3b3b"], ["yellow", "#ffd23b"], ["green", "#3bff6b"]].forEach(([n, c], i) => { ctx.fillStyle = st.light === n ? c : "#444"; ctx.beginPath(); ctx.arc(lx, ly - H2 * .045 + i * H2 * .095, H2 * .038, 0, 7); ctx.fill(); });
         emo("😼", lx, ly - H2 * .15, H2 * .09, 0, st.light === "red" ? 1 : .4);
-        text(st.light === "green" ? "GALAW!" : st.light === "red" ? "STOP!" : "HANDA…", lx, H2 * .48, H2 * .06, st.light === "green" ? "#3bff6b" : st.light === "red" ? "#ff3b3b" : "#ffd23b");
+        text(st.light === "green" ? "MOVE!" : st.light === "red" ? "FREEZE!" : "GET READY…", lx, H2 * .48, H2 * .06, st.light === "green" ? "#3bff6b" : st.light === "red" ? "#ff3b3b" : "#ffd23b");
         zones.forEach(([a, b], z) => {
           const e = energy(a, b);
           if (st.light === "green") { const g = Math.min(1, e * 7) * dt * 32; st.prog[z] += g; sc[z] = Math.floor(st.prog[z]); }
-          else if (st.light === "red" && now > st.grace && e > .045 && now > st.cool[z]) { st.prog[z] = Math.max(0, st.prog[z] - 15); sc[z] = Math.floor(st.prog[z]); st.cool[z] = now + 1200; st.caught[z] = now + 900; AUDIO.sfx("wrong"); pop(zx(z, .5), H2 * .6, "HULI KA! −15", "#ff6b6b"); }
+          else if (st.light === "red" && now > st.grace && e > .045 && now > st.cool[z]) { st.prog[z] = Math.max(0, st.prog[z] - 15); sc[z] = Math.floor(st.prog[z]); st.cool[z] = now + 1200; st.caught[z] = now + 900; AUDIO.sfx("wrong"); pop(zx(z, .5), H2 * .6, "CAUGHT! −15", "#ff6b6b"); }
           const tx = zx(z, .12), tw = zw(z) * .76, ty = H2 * .86, pr = (st.prog[z] % 100) / 100;
           ctx.fillStyle = "rgba(255,255,255,.25)"; rrect(tx, ty, tw, H2 * .03, H2 * .015); ctx.fill();
           ctx.fillStyle = DF_COL[z]; rrect(tx, ty, tw * pr, H2 * .03, H2 * .015); ctx.fill();
@@ -1557,9 +1580,9 @@ async function startDuelFowl(opt) {
     while (alive && performance.now() - t0 < 4200) {
       updateMotion(); drawBG(.78);
       text(`${g.icon} ${g.name} • Round ${r + 1}`, W / 2, H2 * .14, H2 * .045, "#FFD166");
-      text(w < 0 ? "🤝 TABLA!" : `🏆 ${w === 0 ? playerOf(r, 0) : playerOf(r, 1)}!`, W / 2, H2 * .3, H2 * .085);
+      text(w < 0 ? "🤝 TIE!" : `🏆 ${w === 0 ? playerOf(r, 0) : playerOf(r, 1)}!`, W / 2, H2 * .3, H2 * .085);
       badge(s[0], W * .35, H2 * .5, DF_COL[0], playerOf(r, 0)); badge(s[1], W * .65, H2 * .5, single ? "#555" : DF_COL[1], playerOf(r, 1));
-      text("KABUUANG PUNTOS", W / 2, H2 * .7, H2 * .035, "#fff");
+      text("TOTAL POINTS", W / 2, H2 * .7, H2 * .035, "#fff");
       text(`${sideNames[0]}: ${total[0]}   •   ${sideNames[1]}: ${total[1]}`, W / 2, H2 * .78, H2 * .045, "#FFD166");
       drawFx(1 / 60); await frame();
     }
@@ -1567,7 +1590,7 @@ async function startDuelFowl(opt) {
 
   // ---- match ----
   const playlist = shuffle(DF_GAMES);
-  await positionSetup("POSITION SETUP • Pumwesto sa kahon");
+  await positionSetup("POSITION SETUP • Stand inside your box");
   for (let r = 0; r < 5 && alive; r++) {
     const g = playlist[r];
     await intro(r, g); if (!alive) return;
@@ -1577,7 +1600,7 @@ async function startDuelFowl(opt) {
   if (!alive) return;
   AUDIO.stop(); AUDIO.sfx("correct"); confetti();
   const champ = total[0] === total[1] ? -1 : total[0] > total[1] ? 0 : 1;
-  const head = champ < 0 ? "🤝 Tabla ang laban!" : single && champ === 1 ? "🤖 Nanalo ang AI! Subukan ulit!" : `🏆 ${sideNames[champ]} ang CHAMPION!`;
+  const head = champ < 0 ? "🤝 The match is a tie!" : single && champ === 1 ? "🤖 The AI wins! Try again!" : `🏆 ${sideNames[champ]} is the CHAMPION!`;
   const end = document.createElement("div"); end.className = "count";
   end.innerHTML = `<div class="panel" style="text-align:center;max-width:680px"><div style="font-size:70px">🐓⚔️🦆</div><h1>${esc(head)}</h1>
     <div class="row" style="justify-content:center;gap:16px;margin:14px 0"><div class="panel" style="min-width:200px;background:rgba(230,57,70,.35)"><b>${esc(sideNames[0])}</b><div style="font-size:40px;font-weight:900">${total[0]}</div><small>${wins[0]} round wins</small></div>
@@ -1589,10 +1612,18 @@ async function startDuelFowl(opt) {
   end.querySelector("#ahome").onclick = () => { stopAll(); go("home"); };
 }
 
+/* ===================== ANIMATED CURSOR ("Gliter Blue" by oneloneman, CC BY) ===================== */
+(() => {
+  if (!matchMedia("(pointer:fine)").matches) return;
+  const A = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB4ElEQVR4Xu2XwVGEQBBFB8syA8hgvUAO3sxgyWAv4sEMLDPwghczwCTYHOCyZgAZeMH6WA3NOD3DsLhcfFXUUixF9/7+f4YNlFKd2pCrDWv3/DcwUWBXbGMHVP117IrOeN107znXAp6CrutUEODS5RhGAPlRHE3EcXyxDvoGaPb4bNtWVVXVN2HyxNo+GUaAB3+mP/I3TaPCMFRJkgxK1HU9KU73nsvEAwSKoQG9CfD1XK1WHBgbALYm6Ps1EFdCeIEOeEJH8ogL3UOiAqAsy2EUpnFwoBjB/cTPTYgKkBklJeAFDhSh+HKD0rmUHqsCoCgKFUXRbCW4kbkihJ4eqwK0LiCWkhJAVwOYFDFF16kAyPNcvYYP6j06eithUoRjVYBAcXBo7pzp8MU5AkDSPbVvznH4Ym2Az+z++Dj8epsnyA8mX5iY5QEiy7KJB/R03H6MJW5exn0E0F6iG/HaJZm+kCANEqd92DehF5ciCJwm5B0jDYBHUh/HaT+2N2cMTgUkbEpg78BWLinhHUMOqUBKIKJohiuBMfANjO8TgC/LXiYk8ACkgqB3B3yalm29AY7XCMiQvS9YE65x4F1T2hUXK0BISqRpOlHMloRF7/Vz/jfwe6T7FymwJs514K/5BhRYgX6nX2npAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB4ElEQVR4Xu2WMVLDMBBFZYbhBvYN0mDfgCKuqKncUFOFghvg3AHTcAMfgYoU3CCmyQ3kG9CY+YIVQtZKSsYmFLwZjSZxPNr8/burRAgxiCNycsSzFX8ngEX7MxP257lI/j1gSjsMn2n4LfnBKAXm4bsKj+dlVAWvZa9OPFsXIs/zeU//AroPi1bpr5aUcgB5nutFz6betQKm3H3fq7XdbrUCUCOkyCHeYcuw6zqRpqlaRVGMUoHnU8B2QlLBVoLAvw0pEgMbQFmW4qo7d6aDTEolu08gdpq8nbBtW5FlmU6FnY73+2+PoGrAvqlxKkBRVlUlpJRsOuhQ2hEQZ1bOoMFZ0DSN+uc+JXxAEV9z845jvLharZQCPiVcUHqgCCnk6qynvujpBQTgAn3CVaKmSQmurUddSOq61j7YV4kQUQEAsy/cyGWwT8QSFQC8ADNSEHf9Y1AJs0RN7GrweoAajd43t6wfgOkJMp6N7YVgAHgBUWPfCaGrgsNnTBdRKTCjfl4+jDxBxrx4SdnZwREVgIlrbMMbMCZwBeFrz8EAQjPeNCZ4yjbsADM9RQRbMQc6JIG0XL+t9dCy23aS8HfLoAljuER1WD/EOI9lknueeaeke6PrO/tOeXAKpiJowrn5ANYogSnZnc1iAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB9UlEQVR4Xu1WMU4DMRD0IcQPLj8IBc4f0lHTcD+gIRT8gFDQUxAekTTUVOEPMQX8wPcDmqCxtMd68TpnEukaRrIsXXLe8ex4fJUxZmsGxNGAtQP+CQQFxstBbRBM+GuMl9vk89R/93z2UxwYgEy8e8BaW7yrPRQz0ctYiEj8hUhxO1CQBr3svQ8k8BwkNCK5XRcoEisAEs65jgQRyBEh4gVFu3cqLYqdc6au6zBOV8ac3E+i0MTvHPwofzZYth+iJOSLtG0bBooDX3ebaEVrbRgEKlpSHFAVANbrdVDgwp2Zj0tjJpNYBQ6pSF9k7wLvfVDhxb6HebOJVeCQivRFlkDTNB0JagknIdsClBLJtoDuiQezMqPRqDMlGZMgDVrSmqQC0tHYPbWDlIAngFxx2gA3q0SSgHQyFQUJGFKSyGEXQdUDXIX5fN4VRTuIgGbMlDe0K18loKkg24GcSBlTktDyIXsKOOvFYhHt/MpPk0eUJKc5pQaHegpS0TqbzcK7FNGY5enQwkoLqp0t4NJBBYB7QJ6OXFilcJxzcC7XQUIDSORim6P4s5xUeJ0+9VYid08UEyCcv9107Xisr5Nh1acdO6NYAuZEa8iQUIJw2z4njVlV+vdBsQLSF6QEZp6YiF+ckFxxoFiBQ6NYgUNjLwJavpfgG32+Kp9Ox57/AAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB3klEQVR4Xu2WvVHDQBCF1wxDB1IHJuDcAxkxCUpogR6wA3eAm7ATYiLTg+QAOpA7IIF5N7P26rR3q/MPJHwzN9ZJsvZp992eRkT0TX/IxR/G9vwLMDMwXp7XIh0BYTCen1sEXtEPwMf8O172z4X3HDnfC2ARzrljH5rzf+q8Zdu2PhMQ8UtC+mpDETEhpyjPSOuETdNQURR+TCaTTq/CtVOiCgApEXz9FPT6AC+57Xa7G3Vd92I55/yQS/SQ5RrNAFiv174M980NfTxQrxySQ0uT7IRt2/rg4HpFaiYYzkguSQFVVdGcVv6Zr27jS6KVQ6IJSZXG3AsQFCIsT4QgKMSAzwqV1kl6gFksFt4LZVnulqe2RMHXc01Xs+7STa0aMwOA3x6eSGUCwVkEw+diDBIwnU47ImBMFiI9wW8uM6BlQ3IZlRaAgMy8gCfK3RwiuGNaAUNMATATTAQf4PhxM1M1SxE5mAKkg+/en2ifhz6HiBjkAbkapClRFsuYFmYGYkhPhORkIlvA2+2LLwVnIgZEoH3DlKl9IqsE3FIhgpF9ISwHNjALU4Ds42zIsLWGImJ9QsMUEAaT81gmsHdgH0DrRhkYbVMatBcA7gc5aNnTyPmEzr7X+nAdnIFz8QOWWdlEtz3axQAAAABJRU5ErkJggg=="], LK = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACKElEQVR4XrWXzU3DQBCFNwjRgd1BcnF6SE50EDrgQjjQAaIDDoQLHTgdcHJ6cC6hA7sDLkbPMPZ4NLM/UfiklWXvenf85s3ads657pJtXnbR82Hs7G/xizAvsfYvX3eYOo7oiENKdZ3zKoB+ZY74ALi8mIw3TEwLGAsN94v+MYCU/NEkMiifSkaAugKhYLSnlAtoCsn7JiZE72wWZx54XQ6la/JIaNevqBMOxuIIoiiKOPsyeAX4kOP6AOgijm3burqu+yC0Sa2FtLJb7MeyBHQur/fG4TlvmqYDRVEMjcZgHFpMFWgeoHvJrOpGdDweXZZlfVsulxNFv5/rpE0mhLkT+oIA6D8HpJCnazChBF6gBk9I4BGfWWO94n0XVFU1pEJLB4cUkU8YwlQANE1jKgEvcEgR6yVkKeJVAJRl6fI8j1aC4B7xvSW9CtC+4FMCSDVwzj1CqmjqBBUAu93OvWYP7iM/JCuhKcLxKkBgcXDfrExPnEswBYCke2rfg+lIxRsAz9nt4XF4+pjqkL6wiPIAsd1uJx6Q1bHYj8vcvEy3cFSFtkdchySTN2F3tDhtsj4IuTihVUHQhPwmVAPg27RMx2kzhheThqACFj4lhk0o4tM8qICEVCAlUKIIhisR+jri/UkmJDABqoKgbwccYcz1em0qJ0lSgCKHLz5Xb8Nc0hMalipJAZAhaTIrCAn/5tQI/nJpPxuh/wb5nWmNP8sDlyQpBf/BDxEKilo06txPAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACKUlEQVR4XrWXsVHDQBBFzwxDB1IHTpA6IICIEtQBkR3QgU0RJiEmUUQJOKADmcQdSB2QiPlnVizrvb07MG/mRmNJd7fa/3dlOefceIoxb8fgOta12dfmf2LeYu8D+wZL5pGVgdDT4Pw42msFrh8myYWttOF+LMYHneNHKS0FgCOt/2sJoPhMZFs7x6Hr/L6zHLW41hbejj4V34NQA6dUeRUVObQq0STiKdakoOt87pEEqY62JNBSTRmBbKYEbzeDv/nioXZVVZmpTpUkxlHa+773clRVNQ3N0bEqoNK0pFGrYLfbuaIo/Kjr+scD4FoKqVIGy9AKAmiBYFPeCeVvjWAZDsMwja7rjuZicekR2YZDbZmyg6PZiHDDS/UelAN8rDpv2FRpJGYAbdu6siynAKQnsDmBIELSWKgSUIqapnF93wfloE3piIAgi1a+oZKNvgs2m41/cisTFpDGqgjzXYCJi8XCZ8DKhAbJg2xQhjRTnlvR0wQEoIHqkH1CeoIIVUTS23C9Xk8+yM1EjKQAAO8Ld/110Ji5JAUAL8CMFMT98BjNBC9RjqwG0wOAdy23XQb9ALgnyHgS6YVoAJhAPX3v3FQVISxjakT7gATB3G6X/jS9MalPwBv4P4GekUqSBzg8hdKY4Oq1SN3bEw0g1EIJbkzwVG7NAOR60QC0BoKK4DxfrnwgVB0W2SZMAZ7Qe2UaWZ9moQ9Z7W967OsKa2VXwamJeuC/+QTxalE8GZtB2gAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACOklEQVR4XrVXu1HDQBA9MwwdyB04Qe4BR8QkVkIHmA4IsANyAtyE6IDI9GARQAdSByRi9mae2Vvt7Z1seDM39tz33du3K8k55/r/brO6t84YEkgsSI7nXAhnTGjyrO7dV0V/06C5gFxD95wY22jjZ9iQb2wBh34uJ35DNA4vuHPRPTFOGK0AoN2G92lKYVyujcbM8kLfD9ehD7+0nv7zfmXd70bWgXKMNtL6yFOSCEzJiTGjhjchlGXpJ5yqgLwtSNO+bO+QQNu2ngQmxUjkhEAjoFxseFNOgtSgJonw+EppZcxlSDgxnwUy7ZqmcUVR+Dafz4NhGtNg1QekpFZrVAIEiwTGJcYUNCBKYLfbHVTQlABiiuTiLDZxsVi4rusObb/fq1PLsvSNw6qusuKqCkDKuq7ddDrNUuJYRQIFwA5mqarKtW1rKvH9GCqjKWIhIKC5lMJgkbjYhFkCQrlEBiHQnLzdbn0YxoaDyIBgzKxeAWkaaRSYkZS4aS6TxiRACRkiCU8A0stfYL1e+0Mf3NJ35ZDAzWWI+IUJgzSMvRkRgduPjV/05F5NYwLa4fzChGgh0rBarYKUHOOJmAfO1ZMYpClJiRioWMlnRwrRSgjwkFA2EIjEc3GXTNEcJBUApBLX7/euKwr1DHI+J+6zKvLWPcoDAHkBwGOb1wn5bLCQrUAMlidykPSABniB8Hb1EqQkFStpYgtHEeAgL8CYqJhWZdU+gLK+5XK+97Q5qe/Mo0z4lzg5BKfiB/MdtB6qHcIzAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACSUlEQVR4XsVXO1LjQBAdUxQ3sG8AiXwHiPYGcINNtgi4AeYGBJhDiGTjjUzADawN2BtINyAR9UZ+ot10z4ztpXhVU/rN5+n169ZoEkLowzfi6KvXPq3z74ce2XZa99k+fR+S/fDcWCs9SA8gEUwmG/pxAWehkaB8PtnXA9BjMglR4n9XmAYMhnseZDg45iAPcEId5xisDSGc8/r1cmDHxSNkbAEpeSrulHF7/BBjekGHwgnRMOgjtn1fVVWR4bQ/9AI7EeBkbdtGJUDCIiJNeCiBzVyfU4Mk0IFEdDi8LEA/qQT7eVlimrDrutheLwefvN2u6ZfR4HD72VMfj3Q+rgEe+YzP9ZEwzdY0zVY4pBopj+QKln7u1oHVahV+tufh5aIL0+k0zOdzM72bpslWc1krNEYCVieQwOJsHgmghIiF6AFdUHjdtu3oB3hivR68YKGqqth2RVIBoK7rMJvNipSAWU/uhlCVKjJmwVZ5FMCblyjBTOHRU0SXbdOE2g/L5TIqkFNCKqDhKXJsxUyrARUswBPSmJQ/RcTNghwWi8Xog5wSFjwFkp9jmR2sjtoTZ08hmR05mAS4MELB8z/nDyaJ39XfMUVpwF1gEpAe4DmPnhLy27ELkiEguDiyAUiR8IqVTD95bmZBCbzMcIvQZt8ISIWLTChBFVJKpKALUVIBrzpKpJTQkFl10K5YqkAl7qe/Ihl8wj1oQwNFJkwB6Qn8eL6OBG66x2R/S9XsDtj7dcPuhs37gyq4vz8BuZ33SObu7/1r9r/wDrS7+EcEuUdVAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACV0lEQVR4XsVXMVLDMBBUMgw/SH6QFDh/SEdNE35AQ/gDoaCnIJ9wGmqq8IeEIvwg+QGNmdV4nfNFJ0VmGHZGI8s+Sae9vbPtnHPVb9qorDrPr+fmOXDuhpadvt+rT/9v6Hfd2RNfY1SKQQCx596B1AIxcG5sja9bEG0jKKJUrKvKNY22+h7GCLHsaSOEf3QACGWEdEZuRtvQRtyYzzAOzT0RIWZMJhO33W7jtFXO9WpmeS11gWfSRoZoN+s1c4GTEwJFUfhm1Qh5Ms2AZoZjHVaMeywGAMWy3+/dYDBw45Vzl08T/0wzksuAP6lIFrLX56ZSqYfDwbfd7BiFoih8I7gAwOvxqvLXHEsb2snn/p5ViHBisKCZIDQjMsaptIMtbVqFSC5CFhAG4Ptx0xKlZiTEpAXpYLQUr9drz8DN9sqHA9lhIZY18sQa0VIMMYKJt+LT95tNmwUJzYiEPLGumMmXUVmWbjgcNnoAI2QCYWGWaKTqSCPm1NsQHj+71YkT1AZgOQGkHAmGQCsa9DMcOkVjmwNYS6bvWRrQacRN4QQEGaoTFlIOmiKULCwWi2ZThIMOWMLUKUsmQjAdsFjQ4YAWZHZwc+2EXo+IpqFkYblctk5+t58GU5SUsw+xIWFmQai0zudzP5clGr2VouemZTIEkjqwAEgN6OyIFasQLoJ3a1hxoxMWUrkvkf1VTBbep68mEznIdoC4/nhomHgZ3LeyIwfZDkCcZAEAE4B0QkKKOfTpnu2A1gWZQE9xStA+9v/Q+ecy96c29K+RfBv+NbJDYMW3K34AC5t9dtqEDpwAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACLElEQVR4XrWXPVLDMBCFFYbhBvYNQoFzBzpqmrjhCtyAgqTIDcglnIaaKrmDnQJu4NyAxsxTsma9lrRSAt+MJrEj7T7tj+wYY0z312NadSk2zxOQ6GQkiK2PE3CJQ99a3J+cwp8MgjzBahhg31O50hZMK0RPJ3aeZCBAGqFrn3HsHON2cxSJeXSPIiM/+e9EXyBAdoQvf13H1xk7j+7xTznPZoyttQL5AEVRqG3EhUmHUgjNxX0azOdRPd1o27YXERISsTM7B7ZpiJ2T33EbShEuIdyYb4c0JxQBZxs2TWOyLLNjNpsNChe/hUAhfpWn/ozAew6ERABNiAuXuNE5QC13OBz6Udf1yF5RFHbwFvW1K+GKTPAk3G63Ng2PzZ35nJtROjixEZFRCAqoqsq8mHnvRxNxTmqCR3FZlmZlNtbwe7G3KXGlg0Op4YRSoz4L4BQitJqQwCnEgFBXRD0N1+u1rYU8z/v2dLUo+H6tzc1y2Lqh1KgRALT7tm2DkYBzEkHQPR9RAhaLxUAEuoJE8ZqgnfMIuKLBufZKE8AhscpQE3l/DRF0YmoOJaoA6lvUAb4/7ZdOzVxECqoAXsEPu2fzG4cx54iIqgECUeBFibRohamhRsAHrwlJ7LEMkiIAPu7fen/8cOKRILSHE0iKABmECNQDpcNHzHuBGgG+CzIoDctIxOycUAVIZ/zalw4+R3tfiHoWgNRXLVpDhNKhvoJf8u9Z+08ZHYH/4gdQEqHyUrurEgAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACL0lEQVR4XrVXu1HDQBA9MwwdSB04knsgowR1QIIJ6AATkJOYhA5ME6YHO6IDqQMSMe/wE+tlV1p5zJu5Od1Hunfv7Z6klFLqzlnmm27q8+IE9MNPWMy6J07gP5S6SCdgvulSFvoAeW0B8yXYZp13FpUT81ioSNdNV1Gsd3xzhAjmYFFZQMZqs98aR9/ssIsMKdVnjSEfkH12mMJrqwa8eb2Fcte4rqrKDDg5T8rOa9RUR+5cWkWV2HekANA0TSqKIi0Wi9ze7/emDJYCWkE5B9DtXgGdXk3TwOSsBIuecy4FzDRs2zaX3W7Xs8Tuqqrqd0lfpcfoQ+xwTM7B/WizEEcEKCEW0iSunn4sQa3zmhjrt8b/xACx3W5zLLAwJjS8GMFiMpN0m1nnEgCiJIaCdQzuUQzGyAhaoWPi6/E3PgDYhjIVpgLSq+f0nsqyDNkh4Vmj4VpAz1CfSiJijWsBAwg15B+yA9CWsI/WeBlyGfEMBCzgnGB2ME0lZJ/3bgl9D6xWqz4Yx5SQsFTRMAlIuXgts0GT8OS3rNFWDJ4DGsvlss+Gl+IuvZUfg9kBYrTBy4qQBRJQAosDt821e04AVlyELPCwXq/z0M3Hfa4f2tdJMWFlQigLLIBEWxTmmCe3lQmTLaAKgBeYU3CyAoR3RkTehkA4C6wHMhYA+equ6/pIhKGP3bAC2j+5OO3wgHut7wHC/AK2fsMi/wzWfSN9cQJjD7cIBkifj8AYQesX8Bt/9PP40k08zQAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACQElEQVR4Xq1XsVHDQBB8MwwdyB3YAXIHBKYEEuiABCd0gOmAAJPQgdwBkQnowE6gA6kDEjMrvPLpfPd+y94Zja3/k361u/cahRDCuusxKNbJ10ZquxPQxFMJqbrDCaQulKLsWRAYFLgmDtbI2toIByn3TGIqnwYKrNfb6/hfK4NzHhE1QidJsag8sIB1Lsnq+Q0p+STbVHs+c9xSgGPy16vjfXpkAa9+7nr1YwznW0MxZgFUe5sp/pdZwJysAfQ80fKnLEsYXDPM83zHe3qZkgFZQ4t0FhoFJMqyDFmWhdFo1AyvVqtWjVZgON+2wvdtL1kBkwAWAwFNAtBEdBt7lnlo7QNEnuehqqr6WC6XO4tg3kLK4npfMAkAJKBJXDz/2wISmoi36chxTdK0gFgsFo0Vlh0SMWticBUAEEZLid+nti2eIimIKgAURRH6/X6jxNUia+5LOyxoRbjPaEQVYBakEl/XVT0eW5yK6BeXlZGWApolz2ezWa2AVGJfJjRgm9UlLQVkgWTPHHiZsKBz4rWoawEvwO90Ot0hgSyAmBXIFIuIaAYka9kN9+U4vPc/6zFkQm9Wlvwe9naBxGQyae0Lh2TC64pzi5nXMuwKD1BCvsBioLqmBV5g0A0k0SWYgG5FUwEJTw0Q0LhZXdaZ8LZl2Vl8yIMyQCALBF/b3CcQUE9BKiDn9+6EMXyMX3e6w5JZ4qC3YQxSBYBKvGQPUQU0jlJAgqF8rN5c3tZHDRD7aEiaO+ZTrVMIT4mTWdAVf/eVqExWRGT8AAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB2klEQVR4Xu2WP1KDQBTGN47jDeAGabLcwEIqaytuYEUKbxA8BDbWNpxCCm8AVW6w3MAG51t967rsPxwwFvnNMEzCkP3yve+93Q1jbGQn5OKEa0v+j4Bt87MS5ue12JwzoFs7jp9l+Cv7waQE+uLHAo/XZdIFb/kgV7x6zBjnfN3Vv4Dv47aR/stLCDECzrm66NnSd+WAbvcwDPLquk45ADdCjvwmO8427PueJUkiryzLJqXA8yVwTkJywXSCwL8NORKDU0Ce5+yu31nLQSGllp0jxCyTdxI2TcPSNFWlMMvxfvjOCLoGzC2N1QFSWRQFE0I4y0GL0h2CXGF1BTS4F9R1Lf+5zwkfcMQ33LzbMV4sy1I64HPCBpUHjpBDtsl66VNPL0CADcwJW4vqISVcYz3qQFJVlcrBXCdCRAkA+ly4FzfBORFLlABkAWEkEQ/DU9AJvUV1zG7wZoAGjbq3e2cegJ4JCp6JmYWgALwA1bgfGVNd4cIXTBvBOWACMbftXn5NmxXNCWQD5wnMjFiiMqBj27aRDSwOrl+T2LUlQQGhPV4PJnhOW68A8/eCAmwDBB2h87I7SCHUHT5mhzAGZMI+K+NY5Jynnynp3Gj7zjxTzu6CpQlmYG0+AN21aMK50rDNAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB00lEQVR4Xu2WPVLDMBCFNwzDDewbhALlDnTUNHHDFbgDSZEbkEskDTVVuIOdAm7g3IAG5mlmnbUsaaX8kIZvRhP/Rfv0dlf2iIh+6IJcXTC25V+A6sB4dd4S6Qlwg/H5uUVgiXYAPubf8Wp4zX3myPO9ABZhjDl20pz/U2+VbdtaJyDij4QM1boiQkJOkZ6RbydsmoaKorBjMpn09ircOyVeASAmgu+fgsE+wC232+26Udf1IJYxxg7Zooe0a9ABsNlsbBoemzv6nNIgHZJDUxPdCdu2tcHB7Zq8TjDsSC5RAVVV0YLWds43s7Up8aVD4hMSS436LkBQiNBqwgVBIQZ8Vci0n2gNMMvl0tZCWZZde/paFHy/1HQz77durGtUBwCvHjURcwLBWQTD10IkCZjNZj0RKEwWImuCVy4d8LkhuQ5Kc0BAZlGgJsruHCJ4x9QCuqgCUEwoItQBjp+2c69mKSIHVYCs4IePZ9r7MOQQEUk1ILtBFiXSohWmhupACFkTLjnbcpYD4P3+tYsnW1I6waS8nLIc4AkhAvXA6QgR2wEZ1QG5Cp7Qndh1ImXlyQLcYPI8lA75jPa9kPQuALwf5OBzz0fOJ3T2s9qHa7ID5+IXP0nKEblWDtoAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB4ElEQVR4Xu2XQVKDQBBFB8vyBnCDuEnukKy8QbyBG+PCG1jewIW48QZ4A1fJHcgm3gBu4Abroz007fQMk2Cy8VVRoYCiP79/MyQxxjTmhJydsHbLv4CeA5PiNHFA1V/bpGicx13XHnIs4VPQNI1JEhw6HrYFsB/FIWI6nR5NQSuAeo/fuq5NWZatCFcmxs6JbQFu/HH9bX9VVSZNUzObzawT2+22V5yuPZReBggUgwApAnw+lKMVB04BwCeCzo+B+iZEFmhDJiRaRkLIDKkOgPV6bVvhagcHjhE8T3zfheoAhVFzAlngwBEaXx5Q2temx+sAKIrCZFk22AkeZO4IIafH6wC9FzCWmhNAugFcjrhGN+gAyPPcPKW35jXbRDvhcoTjdYBAcXBTzYPTEUuwBYCsu69fgu2IxSuA9+xqc2ef3pcJyoMrFy4GZYBYrVa9DMjpuHzrSlw8dusIoLVEBvE8ZJl8kWAaNHbLtBUhi2sjCIIh5IoxDYCPpGzHbtnJG9KGoAMaPifsa/lnefcRdEBCLpATGFGI4U6EPlr4+agQErgBpoKgbwf8IpiLxcL71JwoB0g5cvE+f7b3kZlwobkSJUCubJoICf/mdLHXd/2Q/w38Gu36vTIwJlEt+Au+AC4pgt1JDo8tAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB4ElEQVR4Xu2WMU4DMRBFJwhxg80NQoFzh3TUNOwNaAh3IBT0FOQSSUNNFe4QU8ANnBvQBH1Ls9iDx8kQ0DY8yVppYXe+/3zPZkBEW+qRox5rR/4FRAdGi15jEEP4bY0W2+L90v8eeO+rOOhBTL574Jwz7+oAxyh7GC9iET8RYm4HCvLih0MIUQTuQ4QmpLZrgyO5AxDhve9EsICaEBZuKNo9M9BGsfeemqaJ63RJdHI3zoYm/p6SHuX3Fq/dj2wSpi/ZbDZxoTj4uF1nb3TOxcVwUUtxoDoAVqtVdODCn9HbJdF4nLuQIh3Zl+q3IIQQXXhyr/G6XucupEhH9qUqoG3bTgS3JBUh2wKsQqot4O/EPS1pOBx2oeRgMjKgltYUHZCJxu65HewEMgFqxXkDaVglRQEyyVwUIhBIKaLGLoFqBlIXZrNZVxTtYAFaMEvZ0D75qgDNBdkOzIlSMKUIbT5UT0Gqej6fZzu/CpPiEWXL+VpyI0U9BaXROp1O47M8onGVp0MbVtqg2tmC1Dq4ANIMyNNRG1YljmsJrs11iNCwjGXzz3J24XnyqDphwSyAOX+56drx0Fxnp8OCWQDCyS4AOAFSERbMAmQu2AlcOZwWdn6M/hqzA7/NQQK0+W7hE0XyGIp1wreNAAAAAElFTkSuQmCC"], root = document.documentElement; let i = 0, j = 0;
+  const set = () => { root.style.setProperty("--cur", `url(${A[i]}) 2 5, auto`); root.style.setProperty("--curp", `url(${LK[j]}) 2 5, pointer`); };
+  set(); setInterval(() => { i = (i + 1) % A.length; j = (j + 1) % LK.length; set(); }, 170);
+})();
+
 
 /* ===================== START ===================== */
 (async () => {
-  try { await initDB(); } catch (e) { app.innerHTML = `<div class="panel status"><h2>Hindi maka-connect sa database</h2><p class="note">${esc(e.message)}</p></div>`; return; }
+  try { await initDB(); } catch (e) { app.innerHTML = `<div class="panel status"><h2>Could not connect to the database</h2><p class="note">${esc(e.message)}</p></div>`; return; }
   const pin = new URLSearchParams(location.search).get("join");
   if (pin && /^\d{6}$/.test(pin)) playerJoin(pin); else go("home");
 })();
