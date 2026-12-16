@@ -455,6 +455,234 @@ body.xmas #app{padding-top:34px}
 .scale5 button{aspect-ratio:1;border:0;border-radius:16px;font-family:"Titan One",sans-serif;font-size:28px;color:#fff;background:linear-gradient(#9b87ff,#7B61FF);box-shadow:inset 0 -5px 0 rgba(0,0,0,.25);cursor:pointer}
 .scale5 button:nth-child(1){background:#E21B3C}.scale5 button:nth-child(2){background:#FF8A00}.scale5 button:nth-child(3){background:#D89E00}.scale5 button:nth-child(4){background:#5FB31F}.scale5 button:nth-child(5){background:#26890C}
 @media(max-width:600px){.jmbars{gap:8px}.jmbl{font-size:13px}.tool-hero{flex-direction:column;text-align:center}}
+/* ===== Teacher Tools centered ===== */
+.grid.tools{display:flex;flex-wrap:wrap;justify-content:center}
+.grid.tools>.card{flex:1 1 240px;max-width:330px}
+@media(max-width:600px){.grid.tools>.card{max-width:none}}
+/* ===== FRIZIE ===== */
+.fzcard .fzthumb{height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.fzthumb span{width:44px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:18px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.fzbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0}
+.fzbar>input{flex:1 1 200px;width:auto;padding:9px 12px;font-size:16px;font-weight:800}
+.fzbar select{padding:9px 10px;border-radius:11px;border:0;font-weight:800;font-size:14px}
+.fzedit{display:grid;grid-template-columns:190px 1fr 300px;gap:10px;height:calc(100vh - 130px);min-height:480px}
+.fzlist{background:rgba(30,10,90,.55);border-radius:16px;padding:10px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.fzli{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:10px;padding:6px;cursor:pointer;font-size:13px}
+.fzli.on{outline:3px solid var(--amber)}
+.fzli>span{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:900;flex:none}
+.fzli em{flex:1;font-style:normal;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fzli button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:6px;width:22px;height:22px;cursor:pointer;flex:none}
+.fzview{position:relative;overflow:hidden;border-radius:18px;touch-action:none;box-shadow:0 7px 0 rgba(20,0,60,.3)}
+.fzworld{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.fzpath{position:absolute;pointer-events:none}
+.fzf{position:absolute;background:#fff;color:#2b2140;border-radius:34px;box-shadow:0 18px 0 rgba(0,0,0,.25),0 0 0 14px var(--fc);display:flex;overflow:hidden;cursor:grab;touch-action:none}
+.fzf.circle{border-radius:50%}
+.fzf.sel{box-shadow:0 18px 0 rgba(0,0,0,.25),0 0 0 14px var(--fc),0 0 0 30px #FFD166}
+.fzn{position:absolute;top:14px;left:18px;background:var(--fc);color:#fff;font-weight:900;border-radius:999px;padding:4px 16px;font-size:26px}
+.fzf.circle .fzn{left:50%;transform:translateX(-50%)}
+.fzin{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9% 8%;gap:.3em;min-width:0}
+.fzin h3{font-family:"Titan One","Nunito",sans-serif;font-weight:400;font-size:1.7em;line-height:1.1;color:var(--fc);filter:brightness(.8);overflow-wrap:anywhere}
+.fzin .fze{font-size:2.4em;line-height:1}
+.fzin ul{text-align:left;font-weight:700;font-size:.9em;line-height:1.35;padding-left:1.1em;max-width:100%}
+.fzin img{max-width:100%;max-height:60%;object-fit:contain;border-radius:.4em;flex:1 1 auto;min-height:0}
+.fzf.hasimg:not(:has(h3)) .fzin{padding:4%}
+.fzf.hasimg:not(:has(h3)) .fzin img{max-height:100%}
+.fzzoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
+.fztip{position:absolute;left:12px;bottom:10px;font-size:12px;opacity:.75;max-width:60%;pointer-events:none;text-shadow:0 1px 3px #000}
+.fzprops{overflow:auto;padding:16px!important}
+.fzprops h2{font-size:22px;margin-bottom:8px}
+.fzprops input,.fzprops textarea{font-size:15px;padding:10px 12px}
+.fzemo button{width:36px;height:36px;border-radius:9px;border:0;background:rgba(255,255,255,.15);font-size:18px;cursor:pointer}
+.fzemo button.on,.sw.on{outline:3px solid #FFD166}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;cursor:pointer}
+@media(max-width:900px){.fzedit{grid-template-columns:1fr;height:auto}.fzview{height:60vh}.fzlist{max-height:180px}}
+.fzpresent{position:fixed;inset:0;z-index:60;overflow:hidden}
+.fzpresent .fzf{cursor:pointer;transition:opacity .6s,filter .6s}
+.fzpresent .fzf:not(.cur){opacity:.85}
+.fzctl{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.4);padding:8px 12px;border-radius:16px;z-index:3;flex-wrap:wrap;justify-content:center;max-width:96vw}
+.fzcam{position:absolute;right:24px;bottom:90px;width:clamp(140px,20vw,280px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:scaleX(-1);display:none;z-index:2;touch-action:none;cursor:move}
+.fzcam.on{display:block}
+.fzstars{position:absolute;inset:0;pointer-events:none}
+.fzstars i{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:twk 3s infinite}
+@keyframes twk{50%{opacity:.2}}
+/* ===== LAROLAB ===== */
+.ltgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ltc{display:flex;gap:12px;align-items:flex-start;background:#fff;color:#2b2140;border-radius:16px;padding:12px;cursor:pointer;box-shadow:0 5px 0 rgba(20,0,60,.3);transition:transform .15s}
+.ltc:hover{transform:translateY(-3px)}
+.ltc b{font-family:"Titan One","Nunito",sans-serif;font-weight:400;font-size:17px;display:block}
+.ltc small{color:#6b6080;font-weight:700;font-size:12.5px;line-height:1.35;display:block;margin-top:2px}
+.lti{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:26px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.lrows{display:flex;flex-direction:column;gap:8px}
+.lrow{display:flex;gap:8px;align-items:center}
+.lrow input{padding:10px 12px;font-size:15px;min-width:0}
+.lnum{width:30px;height:30px;flex:none;border-radius:50%;background:#FFD166;color:#3a2600;display:grid;place-items:center;font-weight:900;font-size:14px}
+.limg{width:44px;height:44px;flex:none;border-radius:10px;background:rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer;overflow:hidden;font-size:20px}
+.limg img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.lrow{flex-wrap:wrap}.lrow input{flex:1 1 40%}}
+.lgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ldiag{position:relative;display:inline-block;max-width:100%;margin:10px 0;cursor:crosshair}
+.ldiag img{max-width:100%;max-height:60vh;display:block;border-radius:12px}
+.lpin{position:absolute;transform:translate(-50%,-50%);background:#F25C54;color:#fff;font-weight:900;border-radius:999px;min-width:30px;height:30px;display:grid;place-items:center;padding:0 8px;border:3px solid #fff;font-size:14px;white-space:nowrap}
+.ldiag.play{display:block;width:max-content;margin:0 auto;cursor:default}
+.lpin.drop{background:rgba(43,33,64,.85);min-height:34px}.lpin.drop.full{background:#7B61FF}
+.lshell{position:fixed;inset:0;z-index:55;background:linear-gradient(160deg,#5b2bd8,#3a1499);display:flex;flex-direction:column;overflow:hidden}
+body.xmas .lshell{background:linear-gradient(160deg,#1f7a4d,#0f5132)}
+.ltop{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(0,0,0,.18);flex-wrap:wrap}
+.ltop .lti{width:42px;height:42px;font-size:22px}
+.lname{flex:1;min-width:120px}.lname b{font-family:"Titan One","Nunito",sans-serif;font-weight:400;font-size:20px;display:block;line-height:1.1}.lname small{opacity:.8;font-weight:700}
+.lstage{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:16px;position:relative}
+.lstage>*{width:100%;max-width:1100px;margin-left:auto;margin-right:auto}
+.lq{background:#fff;color:#2b2140;border-radius:20px;padding:20px;text-align:center;box-shadow:0 7px 0 rgba(20,0,60,.3);animation:rise .35s both}
+.lq h2{font-size:clamp(20px,3vw,34px);overflow-wrap:anywhere}
+.lqimg{max-height:30vh;max-width:100%;border-radius:12px;margin-bottom:8px}
+.lch{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lch.two .ans{min-height:110px;justify-content:center}
+@media(max-width:600px){.lch{grid-template-columns:1fr}.lch.two{grid-template-columns:1fr 1fr}}
+.lans{text-align:center;font-size:20px;font-weight:800}
+.lpop{position:fixed;z-index:80;font-weight:900;font-size:30px;pointer-events:none;transform:translate(-50%,-50%);animation:lpop .9s forwards;text-shadow:0 2px 0 #fff}
+@keyframes lpop{to{transform:translate(-50%,-160%);opacity:0}}
+.lend{text-align:center;background:#fff;color:#2b2140;border-radius:24px;padding:24px;max-width:640px!important;box-shadow:0 8px 0 rgba(20,0,60,.3);animation:pop .5s}
+.lend h1{color:#5a2bd8}.lend .sub{color:#6b6080}
+.lstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.lstats div{background:#f2ecff;border-radius:14px;padding:10px}.lstats b{font-size:26px;display:block;font-family:"Titan One","Nunito",sans-serif;font-weight:400;color:#5a2bd8}.lstats small{font-weight:800;color:#6b6080}
+.lend .brow{background:#f2ecff;font-size:16px;padding:8px 12px}
+.good{box-shadow:0 0 0 4px #26890C!important;background:#d8f5d0!important;color:#13233F!important}
+.nope{box-shadow:0 0 0 4px #E21B3C!important;background:#ffd9df!important;color:#13233F!important}
+.nope2{box-shadow:0 0 0 4px #E21B3C!important}
+.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.lmatch{display:flex;flex-direction:column;gap:10px}
+.lmr{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:10px;align-items:stretch}
+.lslot{border:3px dashed rgba(255,255,255,.6);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;font-weight:800;min-height:54px;text-align:center;transition:background .15s}
+.lslot.full{border-style:solid;background:#FFD166;color:#3a2600;border-color:#FFD166}
+.lslot.hot,.lgbox.hot,.lpin.hot{background:rgba(255,255,255,.35)!important}
+.lslot.inl{display:inline-flex;min-height:0;padding:2px 12px;margin:2px;min-width:90px;border-width:2px}
+.ldef{background:#fff;color:#2b2140;border-radius:14px;padding:12px 16px;font-weight:700;display:flex;align-items:center;gap:10px}.ldef img{height:48px;border-radius:8px}
+.submit{display:flex;margin:6px auto 0!important;width:auto!important}
+.lslots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;border-radius:16px;padding:6px}
+.ltile{width:clamp(40px,7vw,62px);height:clamp(44px,7.5vw,66px);border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:clamp(20px,3.4vw,32px);font-weight:900;color:#fff;border:0;font-family:inherit}
+.ltile.on{background:#FFD166;color:#3a2600}.ltile i{opacity:.35;font-style:normal}
+.ltile.pick{background:#fff;color:#2b2140;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.ltile.pick:disabled{opacity:.2}
+.lsent{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:64px;background:rgba(0,0,0,.15);border-radius:16px;padding:10px}
+.lword{border:0;border-radius:12px;padding:12px 16px;font-size:18px;font-weight:800;background:#fff;color:#2b2140;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);font-family:inherit}
+.lword.on{background:#FFD166;color:#3a2600}
+.lgsort{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.lgbox{background:rgba(255,255,255,.14);border:3px dashed rgba(255,255,255,.5);border-radius:18px;padding:12px;min-height:130px;display:flex!important;flex-direction:column;gap:8px;align-items:stretch}
+.lgbox>b{font-family:"Titan One","Nunito",sans-serif;font-weight:400;font-size:20px;text-align:center}
+.lgbox>div{display:flex;flex-wrap:wrap;gap:6px}.lgbox .dchip{font-size:14px;padding:8px 12px;cursor:default}
+.lflip{perspective:1200px;height:min(46vh,360px);cursor:pointer;position:relative}
+.lflip>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;box-shadow:0 8px 0 rgba(20,0,60,.3)}
+.lfront{background:#fff;color:#2b2140}.lback{background:#FFD166;color:#3a2600;transform:rotateY(180deg)}
+.lflip.flipped .lfront{transform:rotateY(180deg)}.lflip.flipped .lback{transform:rotateY(360deg)}
+.lflip h2{overflow-wrap:anywhere}.lflip img{max-height:55%;max-width:100%;border-radius:10px}
+.lftiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.lflip.sm{height:150px}.lflip.sm>div{padding:10px;font-size:15px}.lflip.sm img{max-height:60%}
+.lcardd{background:#fff;color:#2b2140;border-radius:22px;padding:26px;text-align:center;box-shadow:0 8px 0 rgba(20,0,60,.3);max-width:640px!important;position:relative}
+.lcardd>span{position:absolute;top:10px;left:14px;font-size:26px;opacity:.4}.lcardd h2{overflow-wrap:anywhere}
+.lcloze{background:#fff;color:#2b2140;border-radius:20px;padding:20px;font-size:clamp(17px,2.4vw,24px);line-height:2.1;font-weight:700}
+.lcloze .lslot{border-color:#b9a8ef;color:#7a6aa8}
+.ltiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.ltl{border:0;border-radius:14px;padding:16px 10px;min-height:76px;font-size:16px;font-weight:800;background:#fff;color:#2b2140;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25);font-family:inherit;overflow-wrap:anywhere}
+.ltl.gone{visibility:hidden}.ltl.sel{background:#FFD166}
+.lmem{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;max-width:820px!important}
+.lmc{aspect-ratio:4/3;border:0;border-radius:14px;position:relative;perspective:600px;background:none;cursor:pointer;padding:0;font-family:inherit}
+.lmc span{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .4s;font-weight:800;font-size:clamp(11px,1.6vw,16px);padding:6px;overflow:hidden;overflow-wrap:anywhere}
+.lmc .b{background:#FFB703;color:#3a2600;font-size:34px;font-family:"Titan One",sans-serif;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2)}
+.lmc .f{background:#fff;color:#2b2140;transform:rotateY(180deg)}.lmc .f img{max-height:55%;max-width:100%}
+.lmc.up .b{transform:rotateY(180deg)}.lmc.up .f{transform:rotateY(0)}
+.lmc.done .f{background:#d8f5d0}
+.lws{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.lwg{display:grid;grid-template-columns:repeat(var(--n),1fr);background:#fff;border-radius:16px;padding:8px;width:min(92vw,560px);touch-action:none;user-select:none;-webkit-user-select:none}
+.lwg span{aspect-ratio:1;display:grid;place-items:center;font-weight:900;color:#2b2140;font-size:clamp(12px,2.4vw,22px);border-radius:6px;cursor:pointer}
+.lwg span.sel{background:#FFD166}.lwg span.got{background:#8de07a}
+.lwl{display:flex;flex-direction:column;gap:6px;min-width:160px}
+.lwl span{background:rgba(255,255,255,.16);border-radius:10px;padding:8px 12px;font-weight:900;letter-spacing:1px}.lwl span.got{text-decoration:line-through;opacity:.5}
+.lhang{text-align:center}.lgal{font-size:26px;margin-bottom:10px;letter-spacing:4px}
+.lkeys{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;max-width:700px!important}
+.lkeys button{height:48px;border:0;border-radius:10px;font-size:20px;font-weight:900;background:#fff;color:#2b2140;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.lkeys button.hit{background:#8de07a}.lkeys button.miss{background:#ff9aa8}.lkeys button:disabled{opacity:.5}
+.lcw{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.lcg{display:grid;gap:2px;width:min(94vw,560px)}
+.lcc{position:relative;aspect-ratio:1;background:#fff;border-radius:4px}
+.lcc i{position:absolute;top:1px;left:3px;font-size:10px;font-style:normal;color:#5a2bd8;font-weight:900;z-index:1}
+.lcc input{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:4px;padding:0;text-align:center;font-weight:900;font-size:clamp(12px,2.2vw,20px);text-transform:uppercase}
+.lclues{background:#fff;color:#2b2140;border-radius:16px;padding:14px;max-width:360px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.ltf{margin-top:10px;font-size:clamp(22px,3.4vw,36px);font-weight:900;color:#5a2bd8}
+.ltbar{height:10px;background:rgba(255,255,255,.2);border-radius:10px;overflow:hidden}.ltbar i{display:block;height:100%;width:100%;background:#FFD166}
+.larena{position:relative;flex:1;min-height:60vh;display:flex;flex-direction:column;max-width:none!important}
+.larena canvas{flex:1;width:100%;min-height:50vh;background:rgba(0,0,0,.12);border-radius:18px;touch-action:none}
+.lprompt{background:#fff;color:#2b2140;border-radius:16px;padding:12px 16px;font-size:clamp(18px,2.6vw,28px);font-weight:900;text-align:center;margin-bottom:10px}
+.llives{position:absolute;right:12px;bottom:12px;font-size:22px}
+.lgs{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lclock{width:64px;height:64px;border-radius:50%;background:#fff;color:#5a2bd8;font-family:"Titan One",sans-serif;font-size:30px;display:grid;place-items:center;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.lboxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.lbox{aspect-ratio:1;border:0;border-radius:18px;background:linear-gradient(135deg,#FFD166,#FB8500);font-family:"Titan One",sans-serif;font-size:34px;color:#fff;cursor:pointer;box-shadow:inset 0 -8px 0 rgba(0,0,0,.2),0 5px 0 rgba(20,0,60,.3);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.lbox.open{background:rgba(255,255,255,.2);box-shadow:none}
+.lmodal{position:fixed;inset:0;z-index:70;max-width:none!important;margin:0!important;background:rgba(20,0,60,.6);display:grid;place-items:center;padding:16px;z-index:5}
+.lmodal .lq{max-width:640px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.lwheel{position:relative;width:min(80vw,52vh);aspect-ratio:1;margin:0 auto!important}
+.lwheel canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 8px #fff,0 10px 0 8px rgba(20,0,60,.3)}
+.lwheel .pointer{position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:18px solid transparent;border-bottom:18px solid transparent;border-right:36px solid #FFD166}
+.lrank{display:flex;flex-direction:column;gap:8px;max-width:700px!important}
+.lrk{display:flex;align-items:center;gap:10px;background:#fff;color:#2b2140;border-radius:14px;padding:10px 12px;font-size:18px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.lrk b{flex:1}.lrk.sel{outline:4px solid #FFD166}
+.lrk button{border:0;background:#efe7ff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
+.lpair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.limq{display:flex;flex-direction:column;gap:12px}
+.limgq{position:relative;max-width:640px;margin:0 auto;border-radius:16px;overflow:hidden;background:#fff;min-height:200px;width:100%}
+.limgq img{display:block;width:100%;max-height:50vh;object-fit:contain}
+.limt{display:grid;place-items:center;height:260px;font-size:clamp(22px,3.4vw,36px);font-weight:900;color:#2b2140;padding:20px;text-align:center}
+.lcover{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.lcover i{background:linear-gradient(135deg,#7B61FF,#5a2bd8);border:2px solid rgba(255,255,255,.3);transition:opacity .5s}.lcover i.off{opacity:0}
+.lholes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:620px!important}
+.lhole{aspect-ratio:1.2;background:radial-gradient(ellipse at 50% 80%,#3a2010 35%,#6b4020 36%,#8a5a2c 60%,transparent 61%);position:relative;overflow:hidden;cursor:pointer;border-radius:20px}
+.mole{position:absolute;left:50%;bottom:-100%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:bottom .2s}
+.mole b{background:#fff;color:#2b2140;border-radius:8px;padding:2px 8px;font-size:13px;white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.lhole.up .mole{bottom:6%}.lhole.bonk .mole{filter:brightness(2)}
+.lball{position:relative;min-height:340px}
+.lbal{position:relative;display:inline-flex;flex-direction:column;align-items:center;font-size:64px;cursor:pointer;width:160px;transition:top .6s}
+.lbal b{font-size:16px;background:#fff;color:#2b2140;border-radius:10px;padding:4px 10px;max-width:160px;overflow-wrap:anywhere;text-align:center}
+.lbal.drop{animation:ldrop .8s forwards}@keyframes ldrop{to{margin-top:120px;opacity:.3}}
+.lcarts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.lcart{background:#fff;color:#2b2140;border-radius:14px;padding:10px;min-height:90px;font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}.lcart img{max-height:50px}
+@media(max-width:600px){.lcarts{grid-template-columns:1fr 1fr}}
+.lspeed{height:200px;position:relative;overflow:hidden}
+.lfall{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#fff;color:#2b2140;font-weight:900;font-size:22px;border-radius:14px;padding:12px 20px;box-shadow:0 5px 0 rgba(0,0,0,.25);white-space:nowrap}
+@keyframes lfall{to{top:150px}}
+.lfridge{background:linear-gradient(#e9eef3,#cfd8e0);border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;min-height:160px}
+.lmag{border:0;background:#fff;color:#2b2140;font-weight:800;font-size:20px;padding:10px 14px;border-radius:4px;box-shadow:2px 3px 0 rgba(0,0,0,.3);cursor:pointer;font-family:"Courier New",monospace}
+.lmag.sel{background:#FFD166}
+/* results */
+.lres{color:#fff}
+.lrhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.lrhead h1{margin:4px 0 8px}
+.lrhead a{color:#ffe08a;font-weight:800}
+.lrqr{display:flex;gap:12px;align-items:center;background:#fff;color:#2b2140;border-radius:16px;padding:10px 14px}
+.lrqr #rq{width:110px;height:110px}.lrqr #rq svg{width:100%;height:100%}.lrqr .pin{font-size:34px}
+.lrcard{background:#fff;color:#2b2140;border-radius:16px;padding:18px;margin-top:14px;box-shadow:0 6px 0 rgba(20,0,60,.3)}
+.lrcard h3{font-size:20px;margin-bottom:10px}.lrcard .note{opacity:.7}
+.lrsum{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #e3e0ea;border-radius:12px;overflow:hidden}
+.lrsum>div{padding:14px;border-right:1px solid #e3e0ea}.lrsum>div:last-child{border:0}
+.lrsum small{display:block;font-weight:900;color:#8a82a0;font-size:12px;letter-spacing:.5px}
+.lrsum b{font-size:34px;display:block;font-weight:900}.lrsum b span{font-size:16px;color:#8a82a0}
+.lrsum em{font-style:normal;color:#6b6080;font-weight:700;font-size:13px}
+@media(max-width:700px){.lrsum{grid-template-columns:1fr 1fr}.lrsum>div{border-bottom:1px solid #e3e0ea}}
+.lrcharts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:16px}
+.lrcharts h4{font-size:15px;margin-bottom:8px}
+.lrbars{display:flex;align-items:flex-end;gap:6px;height:170px;border-bottom:2px solid #e3e0ea;border-left:2px solid #e3e0ea;padding:0 6px;overflow-x:auto}
+.lrb{flex:1 0 22px;max-width:60px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.lrb .stk{width:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.lrb .stk i{display:block;width:100%}.lrb .c{background:#26890C;border-radius:4px 4px 0 0}.lrb .w{background:#E21B3C}
+.lrb .stk i.w+i.c{border-radius:0}.lrb .stk i.w{border-radius:4px 4px 0 0}
+.lrb small{font-size:11px;font-weight:800;color:#6b6080;padding-top:2px}
+.lrleg{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:800;margin-top:6px;color:#6b6080}.lrleg span{width:12px;height:12px;border-radius:3px;display:inline-block}.lrleg .c{background:#26890C}.lrleg .w{background:#E21B3C;margin-left:8px}
+.lrtable{overflow-x:auto}
+.lrtable table{width:100%;border-collapse:collapse;font-size:15px}
+.lrtable th{text-align:left;color:#8a82a0;font-size:12px;letter-spacing:.5px;text-transform:uppercase;padding:8px;border-bottom:2px solid #e3e0ea}
+.lrtable td{padding:8px;border-bottom:1px solid #f0edf5;vertical-align:middle}
+.lrtable td .cubby{vertical-align:middle}
+.btn.ghost.dk{background:#efe7ff;color:#5a2bd8}
+body.xmas .ltop{padding-top:28px}
+body.xmas .fzctl{bottom:16px}
+body.xmas .fzbar{padding-top:24px}
 </style>
 </head>
 <body>
@@ -479,7 +707,7 @@ const FIREBASE_CONFIG = {
 const SCHOOL = "Las Piñas City National Senior High School – Doña Josefa Campus";
 const CREDIT = "Created and Modified by Sir Mesa :)";
 const MAINT_MSG = "System Maintenance. Will update soon.";
-const SOUNDS = { correct: "sounds/correct.mp3", wrong: "sounds/wrong.mp3", lobby: "sounds/lobby.mp3", question: "sounds/question.mp3", home: "sounds/home.mp3", bell: "sounds/bell.mp3" };
+const SOUNDS = { correct: "sounds/correct.mp3", wrong: "sounds/wrong.mp3", lobby: "sounds/lobby.mp3", question: "sounds/question.mp3", home: "sounds/home.mp3", bell: "sounds/bell.mp3", drumroll: "sounds/drumroll.mp3", magic: "sounds/magic.mp3" };
 
 /* ===================== CURRICULUM ===================== */
 const TRACKS = {
@@ -852,9 +1080,9 @@ function prep(item) {
 /* ===================== AUDIO ===================== */
 const AUDIO = (() => {
   const el = {}; let current = null, muted = localStorage.getItem("djc_mute") === "1", unlocked = false, vol = +(localStorage.getItem("djc_vol") ?? 80);
-  const BASE = { home: .6, lobby: .7, question: .7, correct: 1, wrong: 1, bell: 1 };
+  const BASE = { home: .6, lobby: .7, question: .7, correct: 1, wrong: 1, bell: 1, drumroll: .9, magic: .9 };
   const applyVol = a => { a.volume = Math.max(0, Math.min(1, (BASE[a._n] ?? 1) * vol / 100)); };
-  const get = n => { if (!el[n]) { const a = new Audio(SOUNDS[n]); a.preload = "auto"; a._n = n; if (n === "lobby" || n === "question" || n === "home") a.loop = true; applyVol(a); el[n] = a; } return el[n]; };
+  const get = n => { if (!el[n]) { const a = new Audio(SOUNDS[n]); a.preload = "auto"; a._n = n; if (n === "lobby" || n === "question" || n === "home" || n === "drumroll") a.loop = true; applyVol(a); el[n] = a; } return el[n]; };
   const unlock = () => { if (current && el[current] && el[current].paused) el[current].play().catch(() => {}); if (unlocked) return; unlocked = true; ["correct", "wrong"].forEach(n => { const a = get(n); a.muted = true; a.play().then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; }); }); };
   window.addEventListener("pointerdown", unlock, { once: false, capture: true });
   return {
@@ -958,6 +1186,8 @@ function go(where) {
   if (where === "timer") return viewTimer();
   if (where === "board") return viewBoardSetup();
   if (where === "meter") return viewMeterHome();
+  if (where === "frizie") return viewFrizieHome();
+  if (where === "laro") return viewLaroHome();
   if (where === "track") return viewClusters();
   if (where === "cluster") return viewGrades();
   if (where === "grade") return viewSubjects();
@@ -997,11 +1227,11 @@ function viewHome() {
     <small>${Object.values(t.clusters).map(c => c.short).join(" • ")}</small></div>`).join("")}</div>
   <div class="sec-title">🧰 Teacher Tools</div>
   <div class="grid tools">
-    <div class="card" data-tool="board"><span class="tag">NEW • QR</span>${cubby("owl", 64, "cardmascot")}<b>PadBoard</b><small>A live class board. Learners post text, photos and drawings, alone or by team.</small></div>
-    <div class="card" data-tool="meter"><span class="tag">NEW • QR</span>${cubby("tarsier", 64, "cardmascot")}<b>JosefianMeter</b><small>Live word clouds, polls, open-ended answers and rating scales.</small></div>
+    <div class="card" data-tool="meter"><span class="tag">QR • LIVE</span>${cubby("tarsier", 64, "cardmascot")}<b>JosefianMeter</b><small>Live word clouds, polls, open-ended answers and rating scales.</small></div>
+    <div class="card" data-tool="frizie"><span class="tag">NEW • ZOOM</span>${cubby("unicorn", 64, "cardmascot")}<b>Frizie</b><small>Zoom-in storytelling on one big canvas. Upload a PowerPoint or PDF and turn it into a moving visual journey.</small></div>
+    <div class="card" data-tool="board"><span class="tag">QR • LIVE</span>${cubby("owl", 64, "cardmascot")}<b>PadBoard</b><small>A live class board. Learners post text, photos and drawings, alone or by team.</small></div>
+    <div class="card" data-tool="laro"><span class="tag">NEW • 34 GAMES</span>${cubby("monkey", 64, "cardmascot")}<b>LaroLab</b><small>Make quizzes, match-ups, crosswords and more. Play on the TV or assign with a QR, then see the results.</small></div>
     <div class="card soon" data-tool="kit"><span class="tag">AVAILABLE SOON</span>${cubby("robot", 64, "cardmascot")}<b>DJCKit</b><small>Class spaces with their own QR codes, plus ClassPoints for learners who raise their hands.</small></div>
-    <div class="card" data-go="timer">${cubby("bunny", 64, "cardmascot")}<b>Timer</b><small>Countdown and stopwatch for exams, reports and activities.</small></div>
-    <div class="card" data-go="picker">${cubby("fox", 64, "cardmascot")}<b>Name Picker</b><small>Spin Wheel, Scratch Card, Claw Machine, Magic Hat and Raffle Draw.</small></div>
   </div>
   <div class="sec-title">🕹️ Arcade Games (Camera)</div>
   <div class="card" id="dfCard" style="min-height:0;margin-bottom:16px"><span class="tag">CAMERA • LIVE</span>
@@ -1015,7 +1245,7 @@ function viewHome() {
   bindGo();
   app.querySelectorAll("[data-track]").forEach(el => el.onclick = () => { nav.track = el.dataset.track; go("track"); });
   app.querySelectorAll("[data-arcade]").forEach(el => el.onclick = () => viewArcadeSetup(el.dataset.arcade));
-  app.querySelectorAll("[data-tool]").forEach(el => el.onclick = () => { const t = el.dataset.tool; if (t === "board") viewBoardSetup(); else if (t === "meter") viewMeterHome(); else kitSoon(); });
+  app.querySelectorAll("[data-tool]").forEach(el => el.onclick = () => { const t = el.dataset.tool; if (t === "board") viewBoardSetup(); else if (t === "meter") viewMeterHome(); else if (t === "frizie") viewFrizieHome(); else if (t === "laro") viewLaroHome(); else kitSoon(); });
   $("#dfCard").onclick = viewDuelFowlSetup;
   $("#joinBtn").onclick = () => { const p = $("#pinIn").value.trim(); if (/^\d{6}$/.test(p)) playerJoin(p); else toast("The Game PIN has 6 digits"); };
   $("#pinIn").onkeydown = e => e.key === "Enter" && $("#joinBtn").click();
@@ -1268,7 +1498,7 @@ async function playerJoin(pin) {
   cleanup(); AUDIO.stop(); document.body.classList.remove("home");
   const meta = await DB.get("rooms/" + pin + "/meta");
   if (!meta) { app.innerHTML = header() + `<div class="panel status"><div class="big">🔍</div><h2>No game found for PIN ${esc(pin)}</h2><p class="note">Check the PIN or scan the QR code again.</p><br><button class="btn" data-go="home">Home</button></div>`; return bindGo(); }
-  if (meta.kind === "board" || meta.kind === "meter") return toolJoin(pin, meta);
+  if (meta.kind === "board" || meta.kind === "meter" || meta.kind === "laro") return toolJoin(pin, meta);
   const saved = sessionStorage.getItem("djcq_pid_" + pin);
   if (saved && await DB.get(`rooms/${pin}/players/${saved}`)) { P = { pin, pid: saved }; return playerLoop(); }
   let av = localStorage.getItem("djc_av") || randCubby();
@@ -1291,11 +1521,11 @@ async function playerJoin(pin) {
 }
 async function toolJoin(pin, meta) {
   const key = "djc_tool_" + pin; let me = null; try { me = JSON.parse(sessionStorage.getItem(key) || "null"); } catch {}
-  const enter = () => meta.kind === "board" ? boardView(pin, me) : meterPlay(pin, me);
+  const enter = () => meta.kind === "board" ? boardView(pin, me) : meta.kind === "laro" ? laroPlayAssigned(pin, me, meta) : meterPlay(pin, me);
   if (me) return enter();
   let av = localStorage.getItem("djc_av") || randCubby(), col = -1;
   const teams = meta.kind === "board" && (meta.who === "team" || meta.layout === "columns") ? (meta.cols || []) : [];
-  app.innerHTML = `<div class="pwrap"><div class="status" style="padding:20px 10px"><div id="avbig">${cubby(av, 110)}</div><h2>${esc(meta.title)}</h2><p class="note">${meta.kind === "board" ? "PadBoard" : "JosefianMeter"} • PIN ${esc(pin)}</p></div>
+  app.innerHTML = `<div class="pwrap"><div class="status" style="padding:20px 10px"><div id="avbig">${cubby(av, 110)}</div><h2>${esc(meta.title)}</h2><p class="note">${meta.kind === "board" ? "PadBoard" : meta.kind === "laro" ? "LaroLab" : "JosefianMeter"} • PIN ${esc(pin)}</p></div>
   <div class="panel"><input id="nm" maxlength="20" placeholder="${meta.kind === "meter" ? "Your name (optional)" : "Your name (e.g., Juan D.)"}" autocomplete="off" value="${esc(localStorage.getItem("djc_name") || "")}">
   ${teams.length ? `<p class="note" style="margin:12px 0 6px;font-weight:800">${meta.layout === "columns" && meta.who !== "team" ? "Choose a column:" : "Choose your team:"}</p><div class="row">${teams.map((t, i) => `<button class="btn sm ghost" data-col="${i}">${esc(t)}</button>`).join("")}</div>` : ""}
   <p class="note" style="margin:12px 0 6px;font-weight:800">Pick your character:</p>${avatarPicker(av)}<button class="btn amber big" id="go" style="width:100%;margin-top:12px">Join ▶</button></div></div>`;
@@ -1303,7 +1533,7 @@ async function toolJoin(pin, meta) {
   app.querySelectorAll("[data-col]").forEach(b => b.onclick = () => { col = +b.dataset.col; app.querySelectorAll("[data-col]").forEach(x => x.className = "btn sm " + (x === b ? "amber" : "ghost")); });
   $("#go").onclick = async () => {
     let name = $("#nm").value.trim().replace(/\s+/g, " ");
-    if (meta.kind === "board" && name.length < 2) return toast("Please enter your name");
+    if ((meta.kind === "board" || meta.kind === "laro") && name.length < 2) return toast("Please enter your name");
     if (teams.length && col < 0) return toast("Choose your team first");
     if (!name) name = "Anonymous";
     localStorage.setItem("djc_av", av); if (name !== "Anonymous") localStorage.setItem("djc_name", name);
@@ -1851,7 +2081,7 @@ const PK = {
     api.onChange = () => { if (!spinning) draw(); };
     $("#spin").onclick = () => {
       if (spinning || !needNames(api)) return;
-      spinning = true; const names = api.names.slice();
+      spinning = true; const names = api.names.slice(); AUDIO.music("drumroll");
       const n = names.length, seg = Math.PI * 2 / n, pick = Math.floor(Math.random() * n), TAU = Math.PI * 2;
       const target = -(pick * seg + seg / 2) + (Math.random() - .5) * seg * .6, start = angle, base = start - (start % TAU);
       const end = base + TAU * (6 + Math.floor(Math.random() * 3)) + ((target % TAU) + TAU) % TAU, dur = 5200, t0 = performance.now(); let lastSeg = -1;
@@ -1859,7 +2089,7 @@ const PK = {
         if (!alive) return;
         const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 4); angle = start + (end - start) * e; draw();
         const sNow = Math.floor((((-angle) % TAU) + TAU) % TAU / seg); if (sNow !== lastSeg) { lastSeg = sNow; beep("tick"); }
-        if (t < 1) requestAnimationFrame(step); else { spinning = false; api.pick(names[pick], "🎡"); draw(); }
+        if (t < 1) requestAnimationFrame(step); else { spinning = false; AUDIO.stop(); api.pick(names[pick], "🎡"); draw(); setTimeout(() => alive && !spinning && AUDIO.music("home"), 2500); }
       };
       requestAnimationFrame(step);
     };
@@ -1982,13 +2212,13 @@ const PK = {
       if (busy || !needNames(api, 1)) return; busy = true;
       bun.classList.remove("up"); await new Promise(r => setTimeout(r, 350));
       const names = api.names, win = names[Math.random() * names.length | 0];
-      wand.classList.add("wave"); hat.classList.add("shake");
+      wand.classList.add("wave"); hat.classList.add("shake"); AUDIO.music("magic");
       [523, 659, 784, 1046, 1318].forEach((f, i) => setTimeout(() => chime(f), i * 140));
       const iv = setInterval(() => { spark(); slip.textContent = names[Math.random() * names.length | 0]; }, 90);
-      await new Promise(r => setTimeout(r, 1900)); clearInterval(iv); if (!alive) return;
+      await new Promise(r => setTimeout(r, 4300)); clearInterval(iv); if (!alive) return;
       hat.classList.remove("shake"); wand.classList.remove("wave");
       slip.textContent = win; bun.classList.add("up"); for (let k = 0; k < 14; k++) setTimeout(spark, k * 40);
-      setTimeout(() => { busy = false; api.pick(win, "🐰"); }, 1100);
+      setTimeout(() => { busy = false; api.pick(win, "🐰"); setTimeout(() => alive && !busy && AUDIO.music("home"), 2500); }, 1100);
     };
     return () => alive = false;
   },
@@ -2045,7 +2275,7 @@ const PK = {
     loop();
     $("#draw").onclick = async () => {
       if (busy) return; const left = pool(); if (!left.length) return toast(api.names.length ? "Everyone already won! Reset the raffle 🎉" : "Add some names first ➜");
-      busy = true; $("#tk").classList.remove("show"); out = null;
+      busy = true; $("#tk").classList.remove("show"); out = null; AUDIO.music("drumroll");
       const prize = $("#prize").value.trim() || `Prize #${wins.length + 1}`, win = left[Math.random() * left.length | 0];
       const t0 = performance.now(); let lastT = 0;
       while (alive && performance.now() - t0 < 3000) { const k = (performance.now() - t0) / 3000; spin = .004 + Math.sin(k * Math.PI) * .09; if (performance.now() - lastT > 90 - k * 40) { lastT = performance.now(); beep("tick"); } await new Promise(r => requestAnimationFrame(r)); }
@@ -2057,7 +2287,7 @@ const PK = {
       for (let k = 0; k < 22 && alive; k++) { tkn.textContent = left[Math.random() * left.length | 0]; beep("tick"); await new Promise(r => setTimeout(r, d)); d *= 1.12; }
       if (!alive) return;
       tkn.textContent = win; tkn.classList.add("pop"); setTimeout(() => tkn.classList.remove("pop"), 900);
-      AUDIO.sfx("bell"); confetti(160);
+      AUDIO.stop(); AUDIO.sfx("bell"); confetti(160); setTimeout(() => alive && !busy && AUDIO.music("home"), 3500);
       wins.push({ name: win, prize, no: api.names.indexOf(win) + 1 }); sessionStorage.setItem("djc_raffle", JSON.stringify(wins)); drawList();
       api.pick(win, "🎟️", true); busy = false;
     };
@@ -2150,6 +2380,824 @@ function viewTimer() {
   const key = e => { if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return; if (e.key === " ") { e.preventDefault(); toggle(); } else if (e.key === "r" || e.key === "R") reset(); else if (e.key === "f" || e.key === "F") $("#tfull").click(); };
   window.addEventListener("keydown", key);
   unsubs.push(() => { alive = false; window.removeEventListener("keydown", key); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); setTimeout(renderChip, 50); });
+}
+
+/* ===================== FRIZIE (zoomable canvas presentations) ===================== */
+const FZ_THEMES = {
+  galaxy: { name: "Galaxy", bg: "radial-gradient(circle at 30% 20%,#3b2a8f 0%,#1a0f4a 40%,#07051c 100%)", line: "rgba(255,255,255,.35)", stars: true },
+  ocean: { name: "Ocean", bg: "radial-gradient(circle at 50% 0%,#3ed0e8 0%,#0b6fa4 45%,#06294d 100%)", line: "rgba(255,255,255,.4)" },
+  chalk: { name: "Chalkboard", bg: "radial-gradient(circle at 50% 40%,#2f5d47 0%,#1c3b2c 70%,#122a1f 100%)", line: "rgba(255,255,255,.45)" },
+  paper: { name: "Paper", bg: "radial-gradient(circle at 50% 30%,#fffdf6 0%,#f2ead8 100%)", line: "rgba(80,60,30,.3)" },
+  sunset: { name: "Sunset", bg: "linear-gradient(160deg,#ff9a62 0%,#e0457b 45%,#5b247a 100%)", line: "rgba(255,255,255,.4)" },
+  xmas: { name: "Christmas", bg: "radial-gradient(circle at 50% 20%,#2a8a5a 0%,#0f5132 50%,#06261a 100%)", line: "rgba(255,255,255,.4)", stars: true },
+};
+const FZ_COLORS = ["#7B61FF", "#00B4D8", "#FFB703", "#F25C54", "#26890C", "#E07A5F", "#3A86FF", "#FF8FAB"];
+const FZ_EMOJI = ["💡", "📌", "🚀", "🎯", "🧠", "📚", "🌏", "⭐", "🔬", "💬", "🧩", "🏆", "✏️", "📈", "🎨", "🔑"];
+/* tiny IndexedDB store (pictures are too big for localStorage) */
+const FZDB = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open("djc_frizie", 1); r.onupgradeneeded = () => r.result.createObjectStore("pres", { keyPath: "id" }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction("pres", mode), st = t.objectStore("pres"), q = fn(st); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  return { all: () => tx("readonly", s => s.getAll()), put: p => tx("readwrite", s => s.put(p)), del: id => tx("readwrite", s => s.delete(id)) };
+})();
+function loadScript(src) { return new Promise((res, rej) => { if ([...document.scripts].some(s => s.src === src)) return res(); const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("Could not load " + src)); document.head.appendChild(s); }); }
+const FZ_LIB = { jszip: "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js", pdf: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", pdfw: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js" };
+const fzFrame = (o = {}) => ({ id: rid(6), x: 0, y: 0, s: 1, shape: "rect", color: FZ_COLORS[0], title: "New idea", body: "", img: null, emoji: "", ...o });
+
+/* ---------- layouts ---------- */
+const FZ_LAYOUTS = {
+  mindmap: { name: "Mind Map", icon: "🧠", fn(F) { const n = F.length - 1; F.forEach((f, i) => { if (!i) { Object.assign(f, { x: 0, y: 0, s: 1.7, shape: "circle" }); return; } const a = (i - 1) / Math.max(1, n) * Math.PI * 2 - Math.PI / 2, R = Math.max(1500, n * 330); Object.assign(f, { x: Math.cos(a) * R, y: Math.sin(a) * R * .72, s: 1, shape: f.shape === "circle" ? "rect" : f.shape }); }); } },
+  journey: { name: "Journey", icon: "🛤️", fn(F) { F.forEach((f, i) => Object.assign(f, { x: i * 1050, y: Math.sin(i * 1.1) * 520, s: i ? 1 : 1.3 })); } },
+  spiral: { name: "Spiral", icon: "🌀", fn(F) { F.forEach((f, i) => { const a = i * 1.05, r = i ? 650 + i * 320 : 0; Object.assign(f, { x: Math.cos(a) * r, y: Math.sin(a) * r, s: i ? Math.max(.75, 1.25 - i * .04) : 1.5 }); }); } },
+  grid: { name: "Grid", icon: "🔲", fn(F) { const c = Math.ceil(Math.sqrt(F.length)); F.forEach((f, i) => Object.assign(f, { x: (i % c) * 1000, y: Math.floor(i / c) * 720, s: 1 })); } },
+  stairs: { name: "Staircase", icon: "📶", fn(F) { F.forEach((f, i) => Object.assign(f, { x: i * 900, y: -i * 420, s: 1 })); } },
+};
+function fzBounds(F) { if (!F.length) return { x: -500, y: -300, w: 1000, h: 600 }; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; F.forEach(f => { const [w, h] = fzSize(f); x0 = Math.min(x0, f.x - w / 2); x1 = Math.max(x1, f.x + w / 2); y0 = Math.min(y0, f.y - h / 2); y1 = Math.max(y1, f.y + h / 2); }); return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; }
+function fzSize(f) { return f.shape === "circle" ? [620 * f.s, 620 * f.s] : [820 * f.s, 520 * f.s]; }
+function fzFrameHTML(f, i) {
+  const [w, h] = fzSize(f), lines = (f.body || "").split("\n").map(x => x.replace(/^\s*[-•*]\s*/, "").trim()).filter(Boolean);
+  return `<div class="fzf ${f.shape} ${f.img ? "hasimg" : ""}" data-id="${f.id}" style="left:${f.x - w / 2}px;top:${f.y - h / 2}px;width:${w}px;height:${h}px;--fc:${f.color}">
+    <span class="fzn">${i + 1}</span><div class="fzin" style="font-size:${30 * f.s}px">
+    ${f.emoji ? `<div class="fze">${f.emoji}</div>` : ""}${f.title ? `<h3>${esc(f.title)}</h3>` : ""}
+    ${f.img ? `<img src="${f.img}" alt="">` : ""}${lines.length ? `<ul>${lines.slice(0, 7).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div></div>`;
+}
+function fzWorldHTML(p) {
+  const F = p.frames, T = FZ_THEMES[p.theme] || FZ_THEMES.galaxy, b = fzBounds(F);
+  const path = F.length > 1 ? `<svg class="fzpath" style="left:${b.x - 2000}px;top:${b.y - 2000}px" width="${b.w + 4000}" height="${b.h + 4000}"><path d="${F.map((f, i) => (i ? "L" : "M") + (f.x - b.x + 2000) + " " + (f.y - b.y + 2000)).join(" ")}" stroke="${T.line}" stroke-width="14" stroke-dasharray="10 34" stroke-linecap="round" fill="none"/></svg>` : "";
+  return path + F.map(fzFrameHTML).join("");
+}
+function fzFit(view, rect, pad = .12) { const W = view.clientWidth, H = view.clientHeight, z = Math.min(W / (rect.w * (1 + pad * 2)), H / (rect.h * (1 + pad * 2))); return { x: rect.x + rect.w / 2, y: rect.y + rect.h / 2, z }; }
+function fzApply(world, view, cam) { world.style.transform = `translate(${view.clientWidth / 2}px,${view.clientHeight / 2}px) scale(${cam.z}) translate(${-cam.x}px,${-cam.y}px)`; }
+const fzStars = () => `<div class="fzstars">${Array.from({ length: 70 }, () => `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${Math.random() * 3}s;transform:scale(${.4 + Math.random()})"></i>`).join("")}</div>`;
+
+/* ---------- home ---------- */
+async function viewFrizieHome() {
+  cleanup(); AUDIO.music("home"); document.body.classList.remove("home");
+  let list = []; try { list = (await FZDB.all()).sort((a, b) => b.t - a.t); } catch { toast("This browser cannot save Frizie presentations"); }
+  app.innerHTML = header(["Frizie"]) + `
+  <div class="tool-hero">${cubby("unicorn", 96)}<div><h1>Frizie</h1><p class="sub" style="margin:0">Zoom-in storytelling on one big canvas. Upload a PowerPoint, PDF or pictures and Frizie turns them into a moving visual journey.</p></div></div>
+  <div class="grid">
+    <label class="card" id="fzUp"><input type="file" id="fzFile" accept=".pptx,.pdf,image/*" multiple hidden><span class="tag">MAGIC ✨</span><div class="ic" style="background:linear-gradient(135deg,#ff7bd5,#7B61FF)">📤</div><b>Upload &amp; transform</b><small>PowerPoint (.pptx), PDF or pictures. Every slide becomes a zoomable frame.</small></label>
+    <div class="card" id="fzOutline"><div class="ic" style="background:linear-gradient(135deg,#25d0f0,#0095c7)">📝</div><b>From an outline</b><small>Type your topics and subtopics. Frizie builds the mind map for you.</small></div>
+    <div class="card" id="fzBlank"><div class="ic" style="background:linear-gradient(135deg,#FFD166,#FFB703)">➕</div><b>Blank canvas</b><small>Start from scratch and place frames anywhere.</small></div>
+  </div>
+  ${list.length ? `<div class="sec-title">📁 My Frizies</div><div class="grid">${list.map(p => `<div class="card fzcard" data-open="${p.id}"><div class="fzthumb" style="background:${(FZ_THEMES[p.theme] || FZ_THEMES.galaxy).bg}">${p.frames.slice(0, 3).map(f => `<span style="background:${f.color}">${f.emoji || "▢"}</span>`).join("")}</div><b>${esc(p.title || "Untitled")}</b><small>${p.frames.length} frames • ${new Date(p.t).toLocaleDateString()}</small>
+    <div class="row" style="margin-top:6px"><button class="btn sm amber" data-play="${p.id}">▶ Present</button><button class="btn sm ghost dk" data-del="${p.id}">🗑</button></div></div>`).join("")}</div>` : ""}
+  <div id="fzBusy"></div>${back("home")}`;
+  bindGo();
+  const make = (title, frames, layout = "mindmap") => { const p = { id: rid(8), title, theme: XMAS ? "xmas" : "galaxy", frames, t: Date.now() }; FZ_LAYOUTS[layout].fn(p.frames); return p; };
+  $("#fzBlank").onclick = () => frizieEdit(make("My Frizie", [fzFrame({ title: "My Big Idea", emoji: "💡", color: FZ_COLORS[0] }), fzFrame({ title: "Point 1", color: FZ_COLORS[1] }), fzFrame({ title: "Point 2", color: FZ_COLORS[2] })]));
+  $("#fzOutline").onclick = () => {
+    const m = document.createElement("div"); m.className = "count";
+    m.innerHTML = `<div class="panel" style="width:min(640px,94vw)"><h2>📝 Outline to Frizie</h2><p class="note">First line = main topic. Other lines = frames. Start a line with "-" to add a bullet under the frame above it.</p>
+      <textarea id="fzo" style="min-height:240px">Computer Hardware\nInput Devices\n- Keyboard\n- Mouse\nProcessing\n- CPU is the brain\n- RAM is short-term memory\nStorage\n- HDD and SSD\nOutput Devices\n- Monitor\n- Printer</textarea>
+      <div class="row" style="margin-top:12px">${Object.entries(FZ_LAYOUTS).map(([k, l]) => `<button class="btn sm ${k === "mindmap" ? "amber" : "ghost"}" data-lay="${k}">${l.icon} ${l.name}</button>`).join("")}</div>
+      <div class="row" style="margin-top:12px"><button class="btn amber big" id="fzoGo">✨ Build my Frizie</button><button class="btn ghost" id="fzoX">Cancel</button></div></div>`;
+    document.body.appendChild(m); let lay = "mindmap";
+    m.querySelectorAll("[data-lay]").forEach(b => b.onclick = () => { lay = b.dataset.lay; m.querySelectorAll("[data-lay]").forEach(x => x.className = "btn sm " + (x === b ? "amber" : "ghost")); });
+    m.querySelector("#fzoX").onclick = () => m.remove();
+    m.querySelector("#fzoGo").onclick = () => {
+      const lines = m.querySelector("#fzo").value.split("\n").map(l => l.replace(/\s+$/, "")).filter(l => l.trim());
+      if (!lines.length) return toast("Type at least one line");
+      const F = [];
+      lines.forEach(l => { const sub = /^\s*[-•*]|^\s{2,}/.test(l); if (sub && F.length) F[F.length - 1].body += (F[F.length - 1].body ? "\n" : "") + l.replace(/^\s*[-•*]?\s*/, ""); else F.push(fzFrame({ title: l.trim(), color: FZ_COLORS[F.length % FZ_COLORS.length], emoji: F.length ? FZ_EMOJI[(F.length - 1) % FZ_EMOJI.length] : "🌟" })); });
+      m.remove(); frizieEdit(make(F[0].title, F, lay));
+    };
+  };
+  $("#fzFile").onchange = async e => {
+    const files = [...e.target.files]; if (!files.length) return;
+    const busy = $("#fzBusy"); busy.innerHTML = `<div class="count"><div class="panel" style="text-align:center">${cubby("unicorn", 100)}<h2>✨ Transforming your file…</h2><p class="note" id="fzMsg">Reading slides</p></div></div>`;
+    try {
+      let F = [], title = files[0].name.replace(/\.[^.]+$/, "");
+      for (const f of files) {
+        if (/\.pptx$/i.test(f.name)) F.push(...await fzFromPPTX(f, m => $("#fzMsg") && ($("#fzMsg").textContent = m)));
+        else if (/\.pdf$/i.test(f.name)) F.push(...await fzFromPDF(f, m => $("#fzMsg") && ($("#fzMsg").textContent = m)));
+        else if (f.type.startsWith("image/")) F.push(fzFrame({ title: "", img: await shrink(f, 1200) }));
+      }
+      if (!F.length) throw new Error("No slides or pictures found");
+      if (F[0].title) title = F[0].title;
+      F.forEach((fr, i) => { fr.color = FZ_COLORS[i % FZ_COLORS.length]; if (!fr.img && !fr.emoji) fr.emoji = i ? FZ_EMOJI[(i - 1) % FZ_EMOJI.length] : "🌟"; });
+      busy.innerHTML = ""; frizieEdit(make(title, F, F.length > 9 ? "journey" : "mindmap"));
+    } catch (err) { busy.innerHTML = ""; toast("Sorry, could not read that file: " + err.message); }
+  };
+  app.querySelectorAll("[data-open]").forEach(c => c.onclick = e => { if (e.target.closest("button")) return; frizieEdit(list.find(p => p.id === c.dataset.open)); });
+  app.querySelectorAll("[data-play]").forEach(b => b.onclick = () => friziePresent(list.find(p => p.id === b.dataset.play)));
+  app.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if (confirm("Delete this Frizie?")) { await FZDB.del(b.dataset.del); viewFrizieHome(); } });
+}
+async function fzFromPPTX(file, msg) {
+  await loadScript(FZ_LIB.jszip);
+  const zip = await JSZip.loadAsync(file), names = Object.keys(zip.files).filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a, b) => +a.match(/\d+/)[0] - +b.match(/\d+/)[0]);
+  const out = [], P = new DOMParser(), A = "http://schemas.openxmlformats.org/drawingml/2006/main", PP = "http://schemas.openxmlformats.org/presentationml/2006/main";
+  for (let k = 0; k < names.length; k++) {
+    msg(`Reading slide ${k + 1} of ${names.length}`);
+    const doc = P.parseFromString(await zip.file(names[k]).async("text"), "application/xml");
+    let title = "", body = [];
+    [...doc.getElementsByTagNameNS(PP, "sp")].forEach(sp => {
+      const ph = sp.getElementsByTagNameNS(PP, "ph")[0], type = ph && ph.getAttribute("type");
+      const paras = [...sp.getElementsByTagNameNS(A, "p")].map(p => [...p.getElementsByTagNameNS(A, "t")].map(t => t.textContent).join("").trim()).filter(Boolean);
+      if (!paras.length) return;
+      if (!title && (type === "title" || type === "ctrTitle")) title = paras.join(" "); else body.push(...paras);
+    });
+    if (!title && body.length) title = body.shift();
+    let img = null;
+    const rels = zip.file(names[k].replace("slides/", "slides/_rels/") + ".rels");
+    if (rels) {
+      const rd = P.parseFromString(await rels.async("text"), "application/xml");
+      const r = [...rd.getElementsByTagName("Relationship")].find(x => /\/image$/.test(x.getAttribute("Type")));
+      if (r) { const path = "ppt/" + r.getAttribute("Target").replace(/^\.\.\//, ""), fz = zip.file(path); if (fz && /\.(png|jpe?g|gif|bmp|webp)$/i.test(path)) { const b64 = await fz.async("base64"), ext = path.split(".").pop().toLowerCase(); img = await shrinkURL(`data:image/${ext === "jpg" ? "jpeg" : ext};base64,${b64}`, 1000); } }
+    }
+    out.push(fzFrame({ title: title.slice(0, 90), body: body.slice(0, 7).join("\n"), img }));
+  }
+  return out;
+}
+async function fzFromPDF(file, msg) {
+  await loadScript(FZ_LIB.pdf); pdfjsLib.GlobalWorkerOptions.workerSrc = FZ_LIB.pdfw;
+  const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise, out = [];
+  for (let i = 1; i <= Math.min(pdf.numPages, 40); i++) {
+    msg(`Reading page ${i} of ${pdf.numPages}`);
+    const pg = await pdf.getPage(i), vp0 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: 1100 / vp0.width }), c = document.createElement("canvas");
+    c.width = vp.width; c.height = vp.height; await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    out.push(fzFrame({ title: "", img: c.toDataURL("image/jpeg", .78) }));
+  }
+  return out;
+}
+function shrinkURL(url, max) { return new Promise(res => { const im = new Image(); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = im.width * k; c.height = im.height * k; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", .8)); }; im.onerror = () => res(null); im.src = url; }); }
+
+/* ---------- editor ---------- */
+function frizieEdit(p) {
+  cleanup(); AUDIO.music("home"); document.body.classList.remove("home");
+  let sel = null, cam = null;
+  app.innerHTML = `<div class="fzbar"><button class="btn sm ghost" id="fzBack">← Back</button><input id="fzT" value="${esc(p.title)}" placeholder="Presentation title">
+    <select id="fzTheme">${Object.entries(FZ_THEMES).map(([k, t]) => `<option value="${k}" ${p.theme === k ? "selected" : ""}>🎨 ${t.name}</option>`).join("")}</select>
+    <div class="row" style="gap:6px">${Object.entries(FZ_LAYOUTS).map(([k, l]) => `<button class="btn sm ghost" data-lay="${k}" title="${l.name}">${l.icon} ${l.name}</button>`).join("")}</div>
+    <button class="btn sm teal" id="fzAdd">＋ Frame</button><button class="btn sm violet" id="fzSave">💾 Save</button><button class="btn sm amber" id="fzPlay">▶ Present</button></div>
+    <div class="fzedit"><div class="fzlist" id="fzList"></div><div class="fzview" id="fzView" style="background:${FZ_THEMES[p.theme].bg}"><div class="fzworld" id="fzW"></div>
+      <div class="fzzoom"><button class="iconbtn" id="zIn">＋</button><button class="iconbtn" id="zOut">－</button><button class="iconbtn" id="zFit">⤢</button></div><p class="fztip">Drag empty space to move around • scroll or ＋/－ to zoom • drag a frame to move it • click a frame to edit</p></div>
+    <div class="fzprops panel" id="fzProps"></div></div>`;
+  const view = $("#fzView"), world = $("#fzW");
+  const save = async (quiet) => { p.title = $("#fzT").value.trim() || "Untitled"; p.t = Date.now(); try { await FZDB.put(p); if (!quiet) toast("Saved 💾"); } catch { toast("Could not save (storage full?)"); } };
+  const render = () => {
+    world.innerHTML = fzWorldHTML(p);
+    world.querySelectorAll(".fzf").forEach(el => { el.classList.toggle("sel", el.dataset.id === sel); el.onpointerdown = e => drag(e, el); });
+    $("#fzList").innerHTML = `<b>Path</b>` + p.frames.map((f, i) => `<div class="fzli ${f.id === sel ? "on" : ""}" data-pick="${f.id}"><span style="background:${f.color}">${i + 1}</span><em>${esc(f.title || (f.img ? "Picture" : "Frame"))}</em><button data-mv="-1" data-i="${i}">↑</button><button data-mv="1" data-i="${i}">↓</button></div>`).join("");
+    $("#fzList").querySelectorAll("[data-pick]").forEach(d => d.onclick = e => { if (e.target.dataset.mv) return; sel = d.dataset.pick; flyTo(p.frames.find(f => f.id === sel)); render(); props(); });
+    $("#fzList").querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { const i = +b.dataset.i, j = i + +b.dataset.mv; if (j < 0 || j >= p.frames.length) return; [p.frames[i], p.frames[j]] = [p.frames[j], p.frames[i]]; render(); });
+  };
+  const props = () => {
+    const f = p.frames.find(x => x.id === sel), el = $("#fzProps");
+    if (!f) { el.innerHTML = `<h2>✨ Tips</h2><p class="note">Click a frame to edit it. Use the layout buttons to rearrange everything in one click. The numbers show the path the presentation will follow.</p>`; return; }
+    el.innerHTML = `<h2>Frame ${p.frames.indexOf(f) + 1}</h2><input id="pT" value="${esc(f.title)}" placeholder="Title"><textarea id="pB" placeholder="Bullets (one per line)" style="min-height:110px;margin-top:8px">${esc(f.body)}</textarea>
+      <p class="note" style="margin:8px 0 4px">Icon</p><div class="row fzemo">${["", ...FZ_EMOJI].map(e => `<button data-emo="${e}" class="${f.emoji === e ? "on" : ""}">${e || "∅"}</button>`).join("")}</div>
+      <p class="note" style="margin:8px 0 4px">Color</p><div class="row">${FZ_COLORS.map(c => `<button class="sw ${f.color === c ? "on" : ""}" data-col="${c}" style="background:${c}"></button>`).join("")}</div>
+      <p class="note" style="margin:8px 0 4px">Shape & size</p><div class="row"><button class="btn sm ${f.shape === "rect" ? "amber" : "ghost"}" data-sh="rect">▭ Card</button><button class="btn sm ${f.shape === "circle" ? "amber" : "ghost"}" data-sh="circle">◯ Circle</button><input type="range" id="pS" min="0.5" max="2.5" step="0.1" value="${f.s}" style="width:120px;padding:0"></div>
+      <div class="row" style="margin-top:10px"><label class="btn sm teal">🖼 Picture<input type="file" id="pI" accept="image/*" hidden></label>${f.img ? `<button class="btn sm ghost" id="pIx">Remove picture</button>` : ""}<button class="btn sm coral" id="pDel">🗑 Delete frame</button></div>`;
+    const up = () => { render(); };
+    $("#pT").oninput = e => { f.title = e.target.value; up(); }; $("#pB").oninput = e => { f.body = e.target.value; up(); };
+    $("#pS").oninput = e => { f.s = +e.target.value; up(); };
+    el.querySelectorAll("[data-emo]").forEach(b => b.onclick = () => { f.emoji = b.dataset.emo; up(); props(); });
+    el.querySelectorAll("[data-col]").forEach(b => b.onclick = () => { f.color = b.dataset.col; up(); props(); });
+    el.querySelectorAll("[data-sh]").forEach(b => b.onclick = () => { f.shape = b.dataset.sh; up(); props(); });
+    $("#pI").onchange = async e => { const file = e.target.files[0]; if (file) { f.img = await shrink(file, 1200); up(); props(); } };
+    if ($("#pIx")) $("#pIx").onclick = () => { f.img = null; up(); props(); };
+    $("#pDel").onclick = () => { if (p.frames.length < 2) return toast("Keep at least one frame"); p.frames = p.frames.filter(x => x !== f); sel = null; up(); props(); };
+  };
+  const setCam = c => { cam = c; fzApply(world, view, cam); };
+  let anim = null;
+  const flyTo = f => { const [w, h] = fzSize(f); const t = fzFit(view, { x: f.x - w / 2, y: f.y - h / 2, w, h }, .25), s = { ...cam }, t0 = performance.now(); cancelAnimationFrame(anim); const step = now => { const k = Math.min(1, (now - t0) / 500), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; setCam({ x: s.x + (t.x - s.x) * e, y: s.y + (t.y - s.y) * e, z: Math.exp(Math.log(s.z) + (Math.log(t.z) - Math.log(s.z)) * e) }); if (k < 1) anim = requestAnimationFrame(step); }; anim = requestAnimationFrame(step); };
+  const fit = () => setCam(fzFit(view, fzBounds(p.frames)));
+  // pan & zoom
+  let pan = null;
+  view.onpointerdown = e => { if (e.target.closest(".fzf") || e.target.closest(".fzzoom")) return; pan = { x: e.clientX, y: e.clientY, c: { ...cam } }; view.setPointerCapture(e.pointerId); if (sel) { sel = null; render(); props(); } };
+  view.onpointermove = e => { if (!pan) return; setCam({ ...pan.c, x: pan.c.x - (e.clientX - pan.x) / cam.z, y: pan.c.y - (e.clientY - pan.y) / cam.z }); };
+  view.onpointerup = () => pan = null;
+  view.onwheel = e => { e.preventDefault(); const k = Math.exp(-e.deltaY * .0015), r = view.getBoundingClientRect(), mx = (e.clientX - r.left - r.width / 2) / cam.z + cam.x, my = (e.clientY - r.top - r.height / 2) / cam.z + cam.y, z = Math.max(.02, Math.min(3, cam.z * k)); setCam({ z, x: mx - (mx - cam.x) * cam.z / z, y: my - (my - cam.y) * cam.z / z }); };
+  const drag = (e, el) => {
+    e.stopPropagation(); const f = p.frames.find(x => x.id === el.dataset.id), sx = e.clientX, sy = e.clientY, ox = f.x, oy = f.y; let moved = false;
+    el.setPointerCapture(e.pointerId);
+    el.onpointermove = ev => { const dx = (ev.clientX - sx) / cam.z, dy = (ev.clientY - sy) / cam.z; if (Math.abs(dx) + Math.abs(dy) > 4 / cam.z) moved = true; if (moved) { f.x = ox + dx; f.y = oy + dy; const [w, h] = fzSize(f); el.style.left = f.x - w / 2 + "px"; el.style.top = f.y - h / 2 + "px"; } };
+    el.onpointerup = () => { el.onpointermove = null; el.onpointerup = null; if (moved) render(); else { sel = f.id; render(); props(); } };
+  };
+  $("#zIn").onclick = () => setCam({ ...cam, z: Math.min(3, cam.z * 1.3) }); $("#zOut").onclick = () => setCam({ ...cam, z: Math.max(.02, cam.z / 1.3) }); $("#zFit").onclick = fit;
+  app.querySelectorAll("[data-lay]").forEach(b => b.onclick = () => { FZ_LAYOUTS[b.dataset.lay].fn(p.frames); render(); fit(); beep("go"); });
+  $("#fzTheme").onchange = e => { p.theme = e.target.value; view.style.background = FZ_THEMES[p.theme].bg; render(); };
+  $("#fzAdd").onclick = () => { const f = fzFrame({ x: cam.x, y: cam.y, color: FZ_COLORS[p.frames.length % FZ_COLORS.length], title: "New idea", emoji: FZ_EMOJI[p.frames.length % FZ_EMOJI.length] }); p.frames.push(f); sel = f.id; render(); props(); };
+  $("#fzSave").onclick = () => save();
+  $("#fzPlay").onclick = async () => { await save(true); friziePresent(p, () => frizieEdit(p)); };
+  $("#fzBack").onclick = async () => { await save(true); viewFrizieHome(); };
+  render(); props(); requestAnimationFrame(fit);
+  const ro = new ResizeObserver(() => cam && fzApply(world, view, cam)); ro.observe(view); unsubs.push(() => ro.disconnect());
+  save(true);
+}
+
+/* ---------- present ---------- */
+function friziePresent(p, onExit) {
+  const T = FZ_THEMES[p.theme] || FZ_THEMES.galaxy;
+  const wrap = document.createElement("div"); wrap.className = "fzpresent"; wrap.style.background = T.bg;
+  wrap.innerHTML = `${T.stars ? fzStars() : ""}<div class="fzworld" id="pW">${fzWorldHTML(p)}</div>
+    <div class="fzctl"><button class="iconbtn" id="pPrev">◀</button><span class="pill" id="pStep"></span><button class="iconbtn" id="pNext">▶</button><button class="iconbtn" id="pHome" title="Overview">🗺</button><button class="iconbtn" id="pCam" title="Frizie Video: show your camera">🎥</button><button class="iconbtn" id="pFull" title="Full screen">⛶</button>${muteBtn()}<button class="btn sm coral" id="pX">✕ Exit</button></div>
+    <video id="pVid" class="fzcam" playsinline muted></video>`;
+  document.body.appendChild(wrap); bindMute(wrap); AUDIO.stop();
+  const world = wrap.querySelector("#pW"), steps = [null, ...p.frames, null]; let i = 0, cam = null, anim = null, stream = null;
+  const target = s => s ? (() => { const [w, h] = fzSize(s); return fzFit(wrap, { x: s.x - w / 2, y: s.y - h / 2, w, h: h * 1.12 }, .08); })() : fzFit(wrap, fzBounds(p.frames), .1);
+  const setCam = c => { cam = c; fzApply(world, wrap, cam); };
+  const fly = (to, dur = 1300) => {
+    cancelAnimationFrame(anim); const from = { ...cam }, t0 = performance.now(), d = Math.hypot(to.x - from.x, to.y - from.y), zmid = Math.min(from.z, to.z), dip = Math.min(1.6, Math.log(1 + d * zmid / (wrap.clientWidth || 1000)));
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, lz = Math.log(from.z) + (Math.log(to.z) - Math.log(from.z)) * e - dip * Math.sin(Math.PI * e);
+      setCam({ x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, z: Math.exp(lz) }); if (k < 1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step);
+  };
+  const show = () => { wrap.querySelector("#pStep").textContent = i === 0 ? "Overview" : i === steps.length - 1 ? "The End 🎉" : `${i} / ${p.frames.length}`; world.querySelectorAll(".fzf").forEach(el => el.classList.toggle("cur", steps[i] && el.dataset.id === steps[i].id)); fly(target(steps[i])); };
+  const nav = d => { const n = Math.max(0, Math.min(steps.length - 1, i + d)); if (n !== i) { i = n; beep("tick"); show(); } };
+  setCam(target(null)); setTimeout(show, 50);
+  const key = e => { if (["ArrowRight", " ", "PageDown", "Enter"].includes(e.key)) { e.preventDefault(); nav(1); } else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); nav(-1); } else if (e.key === "Escape") exit(); else if (e.key === "o" || e.key === "O") { i = 0; show(); } };
+  window.addEventListener("keydown", key);
+  world.querySelectorAll(".fzf").forEach(el => el.onclick = () => { const k = steps.findIndex(s => s && s.id === el.dataset.id); if (k > 0) { i = k; show(); } });
+  wrap.querySelector("#pPrev").onclick = () => nav(-1); wrap.querySelector("#pNext").onclick = () => nav(1); wrap.querySelector("#pHome").onclick = () => { i = 0; show(); };
+  wrap.querySelector("#pFull").onclick = () => document.fullscreenElement ? document.exitFullscreen() : wrap.requestFullscreen && wrap.requestFullscreen().catch(() => {});
+  wrap.querySelector("#pCam").onclick = async () => {
+    const v = wrap.querySelector("#pVid");
+    if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; v.classList.remove("on"); return; }
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false }); v.srcObject = stream; await v.play(); v.classList.add("on"); } catch { toast("No camera found or permission denied"); }
+  };
+  const v = wrap.querySelector("#pVid"); v.onpointerdown = e => { const r = v.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top; v.setPointerCapture(e.pointerId); v.onpointermove = ev => { v.style.left = ev.clientX - ox + "px"; v.style.top = ev.clientY - oy + "px"; v.style.right = "auto"; v.style.bottom = "auto"; }; v.onpointerup = () => v.onpointermove = null; };
+  const rs = () => cam && setCam(target(steps[i])); window.addEventListener("resize", rs);
+  const exit = () => { cancelAnimationFrame(anim); window.removeEventListener("keydown", key); window.removeEventListener("resize", rs); stream && stream.getTracks().forEach(t => t.stop()); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); wrap.remove(); onExit ? onExit() : viewFrizieHome(); };
+  wrap.querySelector("#pX").onclick = exit;
+}
+
+/* ===================== LAROLAB (activity maker, Wordwall-style) ===================== */
+const LK = { // content kinds: column labels for the editor
+  qa: { cols: ["Question", "Correct answer", "Wrong answers (separate with ;)"], img: true },
+  pairs: { cols: ["Keyword", "Matching definition"], img: true },
+  words: { cols: ["Clue or hint", "Word (letters only)"] },
+  sentences: { cols: ["Sentence (in correct order)"] },
+  list: { cols: ["Item (type them in the CORRECT order)"] },
+  groups: {}, cloze: {}, diagram: {}, math: {},
+};
+const LT = {}; // templates, filled below
+const LT_ORDER = ["quiz", "gameshow", "match", "anagram", "wheel", "openbox", "unjumble", "groupsort", "flash", "speaking", "complete", "findmatch", "type", "pairs", "spell", "diagram", "wordsearch", "fliptiles", "hangman", "crossword", "truefalse", "maze", "fruit", "balloon", "rank", "pairnopair", "whack", "airplane", "imagequiz", "speedsort", "winlose", "memorize", "math", "magnets"];
+const LL_SAMPLE = {
+  qa: [["What does CPU stand for?", "Central Processing Unit", "Computer Personal Unit;Central Power Unit"], ["Which device shows output on a screen?", "Monitor", "Keyboard;Scanner"], ["Which memory is temporary?", "RAM", "ROM;SSD"], ["Which tool prevents ESD?", "Wrist strap", "Pliers;Crimper"], ["Which connector is used on LAN cables?", "RJ45", "VGA;HDMI"], ["Main board of a computer?", "Motherboard", "Keyboard;Breadboard"]],
+  pairs: [["CPU", "Processes instructions"], ["RAM", "Temporary memory"], ["SSD", "Fast storage"], ["GPU", "Graphics processing"], ["PSU", "Supplies power"], ["NIC", "Network connection"]],
+  words: [["Brain of the computer", "PROCESSOR"], ["Shows the output", "MONITOR"], ["Used to type", "KEYBOARD"], ["Pointing device", "MOUSE"], ["Prints on paper", "PRINTER"], ["Stores files", "STORAGE"]],
+  sentences: [["Always unplug the computer before opening it."], ["The CPU is the brain of the computer."], ["RAM loses its data when the power is off."]],
+  list: [["Plan"], ["Gather materials"], ["Assemble"], ["Test"], ["Present"]],
+};
+function laroBlank(kind) {
+  if (kind === "groups") return { groups: [{ name: "Input devices", items: "Keyboard\nMouse\nScanner\nMicrophone" }, { name: "Output devices", items: "Monitor\nPrinter\nSpeaker\nProjector" }] };
+  if (kind === "cloze") return { text: "The *CPU* is the brain of the computer. *RAM* is temporary memory, while the *SSD* stores files even when the power is *off*." };
+  if (kind === "diagram") return { img: null, pins: [] };
+  if (kind === "math") return { op: "+", min: 1, max: 20, count: 10 };
+  return { items: (LL_SAMPLE[kind] || LL_SAMPLE.qa).map(r => ({ q: kind === "sentences" || kind === "list" ? "" : r[0], a: kind === "sentences" || kind === "list" ? r[0] : r[1], w: r[2] || "", img: null })) };
+}
+const llLoad = () => { try { return JSON.parse(localStorage.getItem("djc_laro") || "[]"); } catch { return []; } };
+const llSave = l => { try { localStorage.setItem("djc_laro", JSON.stringify(l)); } catch { toast("Storage is full. Remove some pictures or activities."); } };
+const norm = s => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+
+/* ---------- home: template gallery + my activities ---------- */
+function viewLaroHome() {
+  cleanup(); AUDIO.music("home"); document.body.classList.remove("home");
+  const mine = llLoad();
+  app.innerHTML = header(["LaroLab"]) + `
+  <div class="tool-hero">${cubby("monkey", 96)}<div><h1>LaroLab</h1><p class="sub" style="margin:0">Make an activity in minutes, then play it on the big screen or assign it with a QR code. LaroLab keeps a full results summary for every class.</p></div></div>
+  ${mine.length ? `<div class="sec-title">📁 My activities</div><div class="grid">${mine.map(a => `<div class="card" data-open="${a.id}"><span class="tag">${LT[a.tpl].icon} ${LT[a.tpl].name}</span><div class="ic" style="background:${LT[a.tpl].c}">${LT[a.tpl].icon}</div><b>${esc(a.title || "Untitled")}</b><small>${a.items ? a.items.length + " items" : ""}</small>
+    <div class="row" style="margin-top:6px"><button class="btn sm amber" data-play="${a.id}">▶ Play</button><button class="btn sm teal" data-assign="${a.id}">📲 Assign</button>${a.room ? `<button class="btn sm violet" data-res="${a.id}">📊 Results</button>` : ""}<button class="btn sm ghost dk" data-del="${a.id}">🗑</button></div></div>`).join("")}</div>` : ""}
+  <div class="sec-title">✨ Choose a template</div>
+  <div class="ltgrid">${LT_ORDER.map(k => `<div class="ltc" data-tpl="${k}"><div class="lti" style="background:${LT[k].c}">${LT[k].icon}</div><div><b>${LT[k].name}</b><small>${LT[k].desc}</small></div></div>`).join("")}</div>${back("home")}`;
+  bindGo();
+  app.querySelectorAll("[data-tpl]").forEach(c => c.onclick = () => { const k = c.dataset.tpl; laroEdit({ id: rid(8), title: "", tpl: k, kind: LT[k].kind, ...laroBlank(LT[k].kind) }); });
+  const get = id => mine.find(a => a.id === id);
+  app.querySelectorAll("[data-open]").forEach(c => c.onclick = e => { if (!e.target.closest("button")) laroEdit(get(c.dataset.open)); });
+  app.querySelectorAll("[data-play]").forEach(b => b.onclick = () => laroRun(get(b.dataset.play), { onExit: viewLaroHome }));
+  app.querySelectorAll("[data-assign]").forEach(b => b.onclick = () => laroAssign(get(b.dataset.assign)));
+  app.querySelectorAll("[data-res]").forEach(b => b.onclick = () => laroResults(get(b.dataset.res)));
+  app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { if (confirm("Delete this activity?")) { llSave(llLoad().filter(a => a.id !== b.dataset.del)); viewLaroHome(); } });
+}
+
+/* ---------- editor ---------- */
+function laroEdit(A) {
+  cleanup(); document.body.classList.remove("home");
+  const T = LT[A.tpl], K = LK[A.kind];
+  const save = () => { const l = llLoad().filter(x => x.id !== A.id); l.unshift(A); llSave(l); };
+  const render = () => {
+    let body = "";
+    if (A.items) body = `<div class="lrows">${A.items.map((it, i) => `<div class="lrow"><span class="lnum">${i + 1}</span>
+      ${K.cols.length > 1 ? `<input data-f="q" data-i="${i}" value="${esc(it.q)}" placeholder="${K.cols[0]}">` : ""}
+      <input data-f="a" data-i="${i}" value="${esc(it.a)}" placeholder="${K.cols.length > 1 ? K.cols[1] : K.cols[0]}">
+      ${K.cols[2] ? `<input data-f="w" data-i="${i}" value="${esc(it.w || "")}" placeholder="${K.cols[2]}">` : ""}
+      ${K.img ? `<label class="limg" title="Add picture">${it.img ? `<img src="${it.img}">` : "🖼"}<input type="file" accept="image/*" data-img="${i}" hidden></label>` : ""}
+      <button class="btn sm ghost" data-rm="${i}">✕</button></div>`).join("")}</div><button class="btn sm teal" id="lAdd" style="margin-top:10px">＋ Add item</button>`;
+    else if (A.kind === "groups") body = `<div class="lgroups">${A.groups.map((g, i) => `<div class="panel"><div class="row" style="flex-wrap:nowrap"><input data-gn="${i}" value="${esc(g.name)}" placeholder="Group name"><button class="btn sm ghost" data-grm="${i}">✕</button></div><textarea data-gi="${i}" placeholder="One item per line" style="min-height:120px;margin-top:8px">${esc(g.items)}</textarea></div>`).join("")}</div>${A.groups.length < 5 ? `<button class="btn sm teal" id="lgAdd" style="margin-top:10px">＋ Add group</button>` : ""}`;
+    else if (A.kind === "cloze") body = `<p class="note">Write your text and put <b>*stars*</b> around each missing word.</p><textarea id="lcz" style="min-height:180px">${esc(A.text)}</textarea>`;
+    else if (A.kind === "math") body = `<div class="row"><span>Operation:</span>${["+", "−", "×", "÷", "mix"].map(o => `<button class="btn sm ${A.op === o ? "amber" : "ghost"}" data-op="${o}">${o === "mix" ? "🎲 Mix" : o}</button>`).join("")}</div>
+      <div class="row" style="margin-top:12px"><span>Numbers from</span><input type="number" id="mMin" value="${A.min}" class="tnum"><span>to</span><input type="number" id="mMax" value="${A.max}" class="tnum"><span>Questions:</span><input type="number" id="mCnt" value="${A.count}" min="3" max="40" class="tnum"></div>`;
+    else if (A.kind === "diagram") body = `<p class="note">Upload a picture, then click on it to drop a pin and type its label.</p><label class="btn sm teal">🖼 ${A.img ? "Change picture" : "Upload picture"}<input type="file" id="dImg" accept="image/*" hidden></label>
+      ${A.img ? `<div class="ldiag" id="dBox"><img src="${A.img}">${A.pins.map((p, i) => `<span class="lpin" style="left:${p.x * 100}%;top:${p.y * 100}%">${i + 1}</span>`).join("")}</div><div class="lrows">${A.pins.map((p, i) => `<div class="lrow"><span class="lnum">${i + 1}</span><input data-pin="${i}" value="${esc(p.label)}" placeholder="Label"><button class="btn sm ghost" data-prm="${i}">✕</button></div>`).join("")}</div>` : ""}`;
+    app.innerHTML = header(["LaroLab", T.name]) + `<div class="panel"><div class="row" style="flex-wrap:nowrap"><div class="lti" style="background:${T.c}">${T.icon}</div><input id="lT" value="${esc(A.title)}" placeholder="Activity title" style="font-weight:900;font-size:22px"></div>
+      <p class="note" style="margin:8px 0 14px">${T.name}: ${T.desc}</p>${body}
+      <div class="row" style="margin-top:18px"><button class="btn amber big" id="lPlay">▶ Play</button><button class="btn teal" id="lAssign">📲 Assign with QR</button><button class="btn violet" id="lSave">💾 Save</button><button class="btn ghost" id="lBack">← Back</button></div></div>
+      ${A.items ? `<div class="panel" style="margin-top:14px"><b>🔁 Switch template</b><p class="note">The same content works with these games too:</p><div class="row" style="margin-top:8px">${LT_ORDER.filter(k => LT[k].kind !== "groups" && LT[k].kind !== "cloze" && LT[k].kind !== "diagram" && LT[k].kind !== "math" && k !== A.tpl).map(k => `<button class="btn sm ghost" data-sw="${k}">${LT[k].icon} ${LT[k].name}</button>`).join("")}</div></div>` : ""}`;
+    bindGo();
+    const read = () => {
+      A.title = $("#lT").value.trim();
+      app.querySelectorAll("[data-f]").forEach(e => A.items[+e.dataset.i][e.dataset.f] = e.value);
+      app.querySelectorAll("[data-gn]").forEach(e => A.groups[+e.dataset.gn].name = e.value);
+      app.querySelectorAll("[data-gi]").forEach(e => A.groups[+e.dataset.gi].items = e.value);
+      if ($("#lcz")) A.text = $("#lcz").value;
+      if ($("#mMin")) { A.min = +$("#mMin").value; A.max = +$("#mMax").value; A.count = Math.max(3, Math.min(40, +$("#mCnt").value || 10)); }
+      app.querySelectorAll("[data-pin]").forEach(e => A.pins[+e.dataset.pin].label = e.value);
+    };
+    const act = (sel, fn) => app.querySelectorAll(sel).forEach(b => b.onclick = e => { read(); fn(b, e); render(); });
+    if ($("#lAdd")) $("#lAdd").onclick = () => { read(); A.items.push({ q: "", a: "", w: "", img: null }); render(); };
+    act("[data-rm]", b => A.items.splice(+b.dataset.rm, 1));
+    if ($("#lgAdd")) $("#lgAdd").onclick = () => { read(); A.groups.push({ name: "New group", items: "" }); render(); };
+    act("[data-grm]", b => A.groups.length > 2 ? A.groups.splice(+b.dataset.grm, 1) : toast("Keep at least 2 groups"));
+    act("[data-op]", b => A.op = b.dataset.op);
+    act("[data-prm]", b => A.pins.splice(+b.dataset.prm, 1));
+    act("[data-sw]", b => { A.tpl = b.dataset.sw; });
+    app.querySelectorAll("[data-img]").forEach(inp => inp.onchange = async e => { read(); const f = e.target.files[0]; if (f) { A.items[+inp.dataset.img].img = await shrink(f, 500); render(); } });
+    if ($("#dImg")) $("#dImg").onchange = async e => { read(); const f = e.target.files[0]; if (f) { A.img = await shrink(f, 1000); A.pins = []; render(); } };
+    if ($("#dBox")) $("#dBox").onclick = e => { read(); const r = e.currentTarget.getBoundingClientRect(); A.pins.push({ x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, label: "" }); render(); setTimeout(() => { const ins = app.querySelectorAll("[data-pin]"); ins[ins.length - 1]?.focus(); }, 30); };
+    const ok = () => { read(); const p = laroPrep(A); if (p.err) { toast(p.err); return false; } save(); return true; };
+    $("#lSave").onclick = () => { if (ok()) toast("Saved 💾"); };
+    $("#lPlay").onclick = () => { if (ok()) laroRun(A, { onExit: () => laroEdit(A) }); };
+    $("#lAssign").onclick = () => { if (ok()) laroAssign(A); };
+    $("#lBack").onclick = () => { read(); viewLaroHome(); };
+  };
+  render();
+}
+/* turn activity content into playable data */
+function laroPrep(A) {
+  const D = { title: A.title || LT[A.tpl].name };
+  if (A.items) {
+    D.items = A.items.map(it => ({ q: (it.q || "").trim(), a: (it.a || "").trim(), w: String(it.w || "").split(";").map(x => x.trim()).filter(Boolean), img: it.img || null })).filter(it => it.a);
+    const need = LT[A.tpl].min || 2; if (D.items.length < need) return { err: `Add at least ${need} items with an answer` };
+    if (A.kind === "words") D.items.forEach(it => it.a = it.a.toUpperCase().replace(/[^A-ZÑ]/g, ""));
+    if (A.kind === "words" && D.items.some(it => it.a.length < 2)) return { err: "Each word needs at least 2 letters" };
+  }
+  if (A.kind === "groups") { D.groups = A.groups.map(g => ({ name: g.name.trim(), items: g.items.split("\n").map(x => x.trim()).filter(Boolean) })).filter(g => g.name && g.items.length); if (D.groups.length < 2) return { err: "Add at least 2 groups with items" }; }
+  if (A.kind === "cloze") { D.text = A.text; if (!/\*[^*]+\*/.test(A.text)) return { err: "Put *stars* around at least one missing word" }; }
+  if (A.kind === "diagram") { if (!A.img || A.pins.filter(p => p.label.trim()).length < 2) return { err: "Upload a picture and add at least 2 labelled pins" }; D.img = A.img; D.pins = A.pins.filter(p => p.label.trim()); }
+  if (A.kind === "math") {
+    const ops = A.op === "mix" ? ["+", "−", "×", "÷"] : [A.op], lo = Math.min(A.min, A.max), hi = Math.max(A.min, A.max), R = () => lo + Math.floor(Math.random() * (hi - lo + 1));
+    D.items = Array.from({ length: A.count }, () => { const o = ops[Math.random() * ops.length | 0]; let x = R(), y = R(), ans; if (o === "+") ans = x + y; else if (o === "−") { if (y > x) [x, y] = [y, x]; ans = x - y; } else if (o === "×") ans = x * y; else { y = Math.max(1, y); ans = x; x = x * y; } return { q: `${x} ${o} ${y} = ?`, a: String(ans), w: [ans + 1, ans - 1, ans + 2, ans + 10].filter(v => v >= 0 && v !== ans).map(String).slice(0, 3), img: null }; });
+  }
+  return { data: D };
+}
+
+/* ---------- player shell ---------- */
+function wrongs(items, i, n = 3) { const it = items[i], pool = [...new Set([...(it.w || []), ...shuffle(items.filter((_, k) => k !== i).map(x => x.a))])].filter(x => norm(x) !== norm(it.a)); return pool.slice(0, n); }
+function choicesFor(items, i, n = 4) { return shuffle([items[i].a, ...wrongs(items, i, n - 1)]); }
+function laroRun(A, ctx = {}) {
+  const P = laroPrep(A); if (P.err) return toast(P.err);
+  const T = LT[A.tpl], D = P.data;
+  cleanup(); document.body.classList.remove("home"); AUDIO.music("question");
+  const shell = document.createElement("div"); shell.className = "lshell";
+  shell.innerHTML = `<div class="ltop"><div class="lti" style="background:${T.c}">${T.icon}</div><div class="lname"><b>${esc(D.title)}</b><small>${T.name}</small></div>
+    <span class="pill" id="lPr"></span>${T.scored === false ? "" : `<span class="pill" id="lSc">⭐ 0</span>`}<span class="pill" id="lTm">⏱ 0:00</span>${muteBtn()}<button class="btn sm coral" id="lX">✕</button></div><div class="lstage" id="lSt"></div>`;
+  document.body.appendChild(shell); bindMute(shell);
+  const G = {
+    D, T, el: shell.querySelector("#lSt"), score: 0, right: 0, wrong: 0, per: {}, t0: performance.now(), alive: true, timers: [], total: D.items ? D.items.length : 0,
+    ok(i, pts = 10, x, y) { if (!this.alive) return; this.score += pts; this.right++; if (i != null && this.per[i] == null) this.per[i] = 1; AUDIO.sfx("correct"); this.hud(); if (x != null) this.pop(`+${pts}`, x, y, "#26890C"); },
+    bad(i, pts = 0, x, y) { if (!this.alive) return; this.score = Math.max(0, this.score - pts); this.wrong++; if (i != null && this.per[i] == null) this.per[i] = 0; AUDIO.sfx("wrong"); this.hud(); if (x != null) this.pop(pts ? `−${pts}` : "✕", x, y, "#E21B3C"); },
+    prog(k, n) { const e = shell.querySelector("#lPr"); e.textContent = n ? `${Math.min(k, n)} / ${n}` : ""; e.style.display = n ? "" : "none"; },
+    hud() { const s = shell.querySelector("#lSc"); if (s) s.textContent = "⭐ " + this.score; },
+    pop(t, x, y, c) { const p = document.createElement("div"); p.className = "lpop"; p.textContent = t; p.style.cssText = `left:${x}px;top:${y}px;color:${c}`; document.body.appendChild(p); setTimeout(() => p.remove(), 900); },
+    after(ms, fn) { const t = setTimeout(() => this.alive && fn(), ms); this.timers.push(t); return t; },
+    every(ms, fn) { const t = setInterval(() => this.alive && fn(), ms); this.timers.push(t); return t; },
+    loop(fn) { let last = performance.now(); const f = now => { if (!this.alive) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (fn(dt, now) !== false) requestAnimationFrame(f); }; requestAnimationFrame(f); },
+    get secs() { return (performance.now() - this.t0) / 1000; },
+    finish(extra) {
+      if (!this.alive) return; this.alive = false; this.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); AUDIO.stop(); AUDIO.sfx("bell"); confetti(120);
+      const secs = Math.round(this.secs * 10) / 10, tm = `${Math.floor(secs / 60)}:${String(Math.floor(secs % 60)).padStart(2, "0")}`;
+      const n = this.total || (this.right + this.wrong), pct = n ? Math.round(this.right / n * 100) : 0;
+      this.el.innerHTML = `<div class="lend">${cubby(pct >= 80 ? "unicorn" : pct >= 50 ? "chick" : "panda", 120)}<h1>${T.scored === false ? "All done! 🎉" : pct >= 80 ? "Amazing! 🏆" : pct >= 50 ? "Nice work! 👍" : "Good try! 💪"}</h1>
+        ${T.scored === false ? `<p class="sub">Time: ${tm}</p>` : `<div class="lstats"><div><b>${this.score}</b><small>Score</small></div><div><b>${this.right}</b><small>Correct</small></div><div><b>${this.wrong}</b><small>Incorrect</small></div><div><b>${tm}</b><small>Time</small></div></div>`}
+        <div id="lSub"></div><div class="row center" style="margin-top:14px"><button class="btn amber big" id="lAgain">🔁 Play again</button><button class="btn ghost" id="lDone">Done</button></div></div>`;
+      shell.querySelector("#lAgain").onclick = () => { shell.remove(); laroRun(A, ctx); };
+      shell.querySelector("#lDone").onclick = () => close();
+      if (ctx.submit) ctx.submit({ score: this.score, right: this.right, wrong: this.wrong, time: secs, per: this.per }, shell.querySelector("#lSub"));
+    },
+  };
+  const close = () => { G.alive = false; G.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); shell.remove(); AUDIO.stop(); (ctx.onExit || viewLaroHome)(); };
+  shell.querySelector("#lX").onclick = () => { if (!G.alive || confirm("Quit this game?")) close(); };
+  G.every(500, () => { const s = G.secs; shell.querySelector("#lTm").textContent = `⏱ ${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`; });
+  G.prog(0, G.total);
+  T.play(G);
+}
+/* shared bits */
+const qCard = (it, extra = "") => `<div class="lq">${it.img ? `<img src="${it.img}" class="lqimg">` : ""}${it.q ? `<h2>${esc(it.q)}</h2>` : ""}${extra}</div>`;
+const nextSeq = (G, render) => { let i = 0; const ord = shuffle(G.D.items.map((_, k) => k)); const go = () => { if (i >= ord.length) return G.finish(); G.prog(i + 1, ord.length); render(ord[i], () => { i++; G.after(700, go); }); }; go(); };
+function choiceUI(G, idx, opts, onPick) {
+  const it = G.D.items[idx];
+  G.el.innerHTML = qCard(it) + `<div class="lch ${opts.length > 4 ? "many" : ""}">${opts.map((o, k) => `<button class="ans c${k % 4}" data-k="${k}"><span class="shape">${SHAPES[k % 4]}</span>${esc(o)}</button>`).join("")}</div>`;
+  G.el.querySelectorAll("[data-k]").forEach(b => b.onclick = e => { G.el.querySelectorAll("[data-k]").forEach(x => x.disabled = true); const o = opts[+b.dataset.k], good = norm(o) === norm(it.a); G.el.querySelectorAll("[data-k]").forEach(x => { if (norm(opts[+x.dataset.k]) === norm(it.a)) x.classList.add("win"); else x.classList.add("dim"); }); onPick(good, e.clientX, e.clientY); });
+}
+function lDnD(root, onDrop) { // drag [data-chip] onto [data-slot]; or tap a chip then tap a slot
+  let picked = null;
+  dnd(root, (ci, si) => onDrop(root.querySelector(`[data-chip="${ci}"]`), root.querySelector(`[data-slot="${si}"]`)), ci => { const ch = root.querySelector(`[data-chip="${ci}"]`); root.querySelectorAll("[data-chip]").forEach(x => x !== ch && x.classList.remove("sel")); picked = ch.classList.toggle("sel") ? ch : null; beep("tick"); });
+  root.querySelectorAll("[data-slot]").forEach(s => s.addEventListener("click", () => { if (picked) { const c = picked; picked = null; onDrop(c, s); } }));
+}
+
+/* ===================== TEMPLATES ===================== */
+const tpl = (id, name, icon, c, kind, desc, play, extra = {}) => LT[id] = { id, name, icon, c, kind, desc, play, ...extra };
+const C1 = "linear-gradient(135deg,#25d0f0,#0095c7)", C2 = "linear-gradient(135deg,#ff7b6e,#E21B3C)", C3 = "linear-gradient(135deg,#FFD166,#FFB703)", C4 = "linear-gradient(135deg,#9b87ff,#7B61FF)", C5 = "linear-gradient(135deg,#25c3ad,#0E9F8E)", C6 = "linear-gradient(135deg,#ff9ad5,#e0457b)";
+
+tpl("quiz", "Quiz", "❓", C1, "qa", "A series of multiple choice questions. Tap the correct answer to proceed.", G => nextSeq(G, (i, next) => choiceUI(G, i, choicesFor(G.D.items, i), (ok, x, y) => { ok ? G.ok(i, 10, x, y) : G.bad(i, 0, x, y); next(); })));
+
+tpl("gameshow", "Gameshow Quiz", "🎤", C6, "qa", "Multiple choice with time pressure, lifelines and a bonus round.", G => {
+  const L = { half: 1, time: 1, dbl: 1 }; let dbl = false;
+  const ord = shuffle(G.D.items.map((_, k) => k)), bonus = ord.slice(0, Math.min(3, ord.length)); let i = 0, inBonus = false;
+  const ask = () => {
+    const list = inBonus ? bonus : ord; if (i >= list.length) { if (!inBonus && bonus.length) { inBonus = true; i = 0; G.el.innerHTML = `<div class="lend"><h1>⭐ BONUS ROUND ⭐</h1><p class="sub">Double points and only 8 seconds each!</p></div>`; return G.after(1800, ask); } return G.finish(); }
+    const idx = list[i]; G.prog(i + 1, list.length); let left = inBonus ? 8 : 20, done = false; const opts = choicesFor(G.D.items, idx);
+    choiceUI(G, idx, opts, (ok, x, y) => { done = true; const pts = Math.round((50 + left * 5) * (dbl ? 2 : 1) * (inBonus ? 2 : 1)); dbl = false; ok ? G.ok(inBonus ? null : idx, pts, x, y) : G.bad(inBonus ? null : idx, 0, x, y); i++; G.after(900, ask); });
+    G.el.insertAdjacentHTML("afterbegin", `<div class="lgs"><div class="lclock" id="gc">${left}</div><div class="row">${!inBonus ? `<button class="btn sm violet" data-ll="half" ${L.half ? "" : "disabled"}>✂️ 50:50</button><button class="btn sm teal" data-ll="time" ${L.time ? "" : "disabled"}>⏳ +10s</button><button class="btn sm amber" data-ll="dbl" ${L.dbl ? "" : "disabled"}>✖️2 Double</button>` : ""}</div></div>`);
+    G.el.querySelectorAll("[data-ll]").forEach(b => b.onclick = () => { const k = b.dataset.ll; L[k] = 0; b.disabled = true; if (k === "time") left += 10; if (k === "dbl") dbl = true; if (k === "half") { let n = 0; G.el.querySelectorAll("[data-k]").forEach(x => { if (n < 2 && norm(opts[+x.dataset.k]) !== norm(G.D.items[idx].a)) { x.style.visibility = "hidden"; n++; } }); } });
+    const t = G.every(1000, () => { if (done) return clearInterval(t); left--; const c = G.el.querySelector("#gc"); if (c) c.textContent = left; if (left <= 0) { clearInterval(t); done = true; G.bad(inBonus ? null : idx); i++; G.after(600, ask); } });
+  };
+  ask();
+});
+
+tpl("match", "Match Up", "🔗", C4, "pairs", "Drag and drop each keyword next to its definition.", G => {
+  const pages = []; const ord = shuffle(G.D.items.map((_, k) => k)); for (let k = 0; k < ord.length; k += 5) pages.push(ord.slice(k, k + 5)); let pg = 0;
+  const page = () => {
+    if (pg >= pages.length) return G.finish(); const ids = pages[pg], place = {}; G.prog(pg + 1, pages.length);
+    const draw = () => {
+      G.el.innerHTML = `<div class="lmatch">${ids.map((id, r) => `<div class="lmr"><div class="lslot ${place[r] != null ? "full" : ""}" data-slot="${r}">${place[r] != null ? esc(G.D.items[place[r]].q) : "Drop here"}</div><div class="ldef">${G.D.items[id].img ? `<img src="${G.D.items[id].img}">` : ""}${esc(G.D.items[id].a)}</div></div>`).join("")}</div>
+        <div class="bank">${shuffle(ids).filter(id => !Object.values(place).includes(id)).map(id => `<span class="dchip c${id % 4}" data-chip="${id}">${esc(G.D.items[id].q)}</span>`).join("")}</div>
+        <button class="btn amber big submit" id="chk" ${Object.keys(place).length === ids.length ? "" : "disabled"}>Submit ✔</button>`;
+      lDnD(G.el, (c, s) => { const id = +c.dataset.chip, r = +s.dataset.slot; for (const k in place) if (place[k] === id) delete place[k]; place[r] = id; draw(); });
+      G.el.querySelectorAll(".lslot.full").forEach(s => s.ondblclick = () => { delete place[+s.dataset.slot]; draw(); });
+      G.el.querySelector("#chk").onclick = () => { ids.forEach((id, r) => { const ok = place[r] === id; ok ? G.ok(id) : G.bad(id); const s = G.el.querySelector(`[data-slot="${r}"]`); s.classList.add(ok ? "good" : "nope"); if (!ok) s.innerHTML += ` <small>→ ${esc(G.D.items[id].q)}</small>`; }); G.el.querySelector("#chk").disabled = true; pg++; G.after(2200, page); };
+    };
+    draw();
+  };
+  page();
+}, { min: 3 });
+
+tpl("anagram", "Anagram", "🔤", C3, "words", "Drag the letters into their correct positions to unscramble the word.", G => nextSeq(G, (i, next) => {
+  const w = G.D.items[i].a; let letters = shuffle(w.split("").map((ch, k) => ({ ch, k }))); if (letters.map(l => l.ch).join("") === w && w.length > 1) letters.reverse(); const got = [];
+  const draw = () => {
+    G.el.innerHTML = qCard({ q: G.D.items[i].q ? "Hint: " + G.D.items[i].q : "Unscramble the word!" }) + `<div class="lslots">${w.split("").map((_, k) => `<span class="ltile ${got[k] ? "on" : ""}" data-back="${k}">${got[k] ? got[k].ch : ""}</span>`).join("")}</div>
+      <div class="lslots">${letters.map((l, k) => `<button class="ltile pick" data-l="${k}" ${got.includes(l) ? "disabled" : ""}>${l.ch}</button>`).join("")}</div>`;
+    G.el.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { got.push(letters[+b.dataset.l]); beep("tick"); if (got.length === w.length) { const ok = got.map(g => g.ch).join("") === w; ok ? G.ok(i) : G.bad(i); draw(); G.el.querySelector(".lslots").classList.add(ok ? "good" : "nope"); if (!ok) G.el.insertAdjacentHTML("beforeend", `<p class="lans">Answer: <b>${w}</b></p>`); return next(); } draw(); });
+    G.el.querySelectorAll("[data-back]").forEach(b => b.onclick = () => { const k = +b.dataset.back; if (got[k]) { got.splice(k); draw(); } });
+  };
+  draw();
+}));
+
+tpl("wheel", "Spin the Wheel", "🎡", C2, "qa", "Spin the wheel to see which item comes up next.", G => {
+  let left = G.D.items.map((_, k) => k), ang = 0, busy = false;
+  G.el.innerHTML = `<div class="lwheel"><canvas id="lw" width="700" height="700"></canvas><div class="pointer"></div></div><div id="lwr" class="lq" style="min-height:90px"><h2>Press SPIN!</h2></div><div class="row center"><button class="btn amber big" id="lsp">🎡 SPIN</button><label class="chk"><input type="checkbox" id="lrm" checked> Remove item after it comes up</label><button class="btn ghost" id="lfin">Finish</button></div>`;
+  const cv = G.el.querySelector("#lw"), ctx = cv.getContext("2d"), cols = ["#E21B3C", "#1368CE", "#D89E00", "#26890C", "#00B4D8", "#7B61FF"];
+  const draw = () => { const n = left.length, seg = Math.PI * 2 / Math.max(1, n); ctx.clearRect(0, 0, 700, 700); left.forEach((id, k) => { ctx.beginPath(); ctx.moveTo(350, 350); ctx.arc(350, 350, 340, ang + k * seg, ang + (k + 1) * seg); ctx.fillStyle = cols[k % cols.length]; ctx.fill(); ctx.save(); ctx.translate(350, 350); ctx.rotate(ang + (k + .5) * seg); ctx.fillStyle = "#fff"; ctx.font = `bold ${Math.max(14, Math.min(30, 420 / n))}px Nunito,Arial`; ctx.textAlign = "right"; const t = G.D.items[id].q || G.D.items[id].a; ctx.fillText(t.length > 20 ? t.slice(0, 19) + "…" : t, 320, 8); ctx.restore(); }); ctx.beginPath(); ctx.arc(350, 350, 40, 0, 7); ctx.fillStyle = "#fff"; ctx.fill(); };
+  draw(); G.prog(G.D.items.length - left.length, G.D.items.length);
+  G.el.querySelector("#lfin").onclick = () => G.finish();
+  G.el.querySelector("#lsp").onclick = () => {
+    if (busy || !left.length) return; busy = true; AUDIO.music("drumroll"); const n = left.length, seg = Math.PI * 2 / n, pick = Math.random() * n | 0, start = ang, end = start + Math.PI * 2 * 5 + (((-(pick + .5) * seg - start) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2), t0 = performance.now();
+    G.loop((dt, now) => { const k = Math.min(1, (now - t0) / 4000); ang = start + (end - start) * (1 - Math.pow(1 - k, 4)); draw(); if (k >= 1) { busy = false; AUDIO.music("question"); const it = G.D.items[left[pick]]; G.el.querySelector("#lwr").innerHTML = `${it.img ? `<img src="${it.img}" class="lqimg">` : ""}<h2>${esc(it.q || it.a)}</h2>${it.q ? `<button class="btn sm ghost" id="rv">👀 Show answer</button><p class="lans" id="ra" hidden>${esc(it.a)}</p>` : ""}`; const rv = G.el.querySelector("#rv"); if (rv) rv.onclick = () => { G.el.querySelector("#ra").hidden = false; rv.remove(); }; AUDIO.sfx("correct"); if (G.el.querySelector("#lrm").checked) { left.splice(pick, 1); G.prog(G.D.items.length - left.length, G.D.items.length); } if (!left.length) G.after(2500, () => G.finish()); return false; } });
+  };
+}, { scored: false });
+
+tpl("openbox", "Open the Box", "🎁", C5, "qa", "Tap each box in turn to open it and reveal the item inside.", G => {
+  const opened = new Set(), ord = shuffle(G.D.items.map((_, k) => k));
+  const draw = () => { G.el.innerHTML = `<div class="lboxes">${ord.map((id, k) => `<button class="lbox ${opened.has(k) ? "open" : ""}" data-b="${k}">${opened.has(k) ? "✓" : k + 1}</button>`).join("")}</div>`; G.el.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { const k = +b.dataset.b; if (opened.has(k)) return; opened.add(k); G.prog(opened.size, ord.length); const it = G.D.items[ord[k]]; AUDIO.sfx("correct"); const m = document.createElement("div"); m.className = "lmodal"; m.innerHTML = `<div class="lq pop">${it.img ? `<img src="${it.img}" class="lqimg">` : ""}<h2>${esc(it.q || it.a)}</h2>${it.q ? `<p class="lans" hidden>${esc(it.a)}</p><button class="btn ghost" id="rv">👀 Show answer</button>` : ""}<button class="btn amber" id="cl">Close</button></div>`; G.el.appendChild(m); const rv = m.querySelector("#rv"); if (rv) rv.onclick = () => { m.querySelector(".lans").hidden = false; rv.remove(); }; m.querySelector("#cl").onclick = () => { m.remove(); if (opened.size === ord.length) G.finish(); else draw(); }; }); };
+  draw();
+}, { scored: false });
+
+tpl("unjumble", "Unjumble", "🔀", C4, "sentences", "Drag and drop words to rearrange each sentence into its correct order.", G => nextSeq(G, (i, next) => {
+  const words = G.D.items[i].a.split(/\s+/), bag = shuffle(words.map((w, k) => ({ w, k }))), got = [];
+  const draw = () => { G.el.innerHTML = qCard({ q: "Put the words in order" }) + `<div class="lsent">${got.map((g, k) => `<button class="lword on" data-back="${k}">${esc(g.w)}</button>`).join("") || '<span class="note">Tap the words below</span>'}</div><div class="lsent">${bag.map((b, k) => got.includes(b) ? "" : `<button class="lword" data-w="${k}">${esc(b.w)}</button>`).join("")}</div>`;
+    G.el.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { got.push(bag[+b.dataset.w]); if (got.length === words.length) { const ok = got.map(g => g.w).join(" ") === words.join(" "); ok ? G.ok(i) : G.bad(i); draw(); G.el.querySelector(".lsent").classList.add(ok ? "good" : "nope"); if (!ok) G.el.insertAdjacentHTML("beforeend", `<p class="lans">${esc(G.D.items[i].a)}</p>`); return next(); } draw(); });
+    G.el.querySelectorAll("[data-back]").forEach(b => b.onclick = () => { got.splice(+b.dataset.back, 1); draw(); }); };
+  draw();
+}), { min: 1 });
+
+tpl("groupsort", "Group Sort", "🗂️", C5, "groups", "Drag and drop each item into its correct group.", G => {
+  const all = shuffle(G.D.groups.flatMap((g, gi) => g.items.map(t => ({ t, gi })))); G.total = all.length; const place = new Map();
+  const draw = () => {
+    G.el.innerHTML = `<div class="lgsort">${G.D.groups.map((g, gi) => `<div class="lgbox" data-slot="${gi}"><b>${esc(g.name)}</b><div>${all.filter(x => place.get(x) === gi).map(x => `<span class="dchip c${gi % 4}">${esc(x.t)}</span>`).join("")}</div></div>`).join("")}</div>
+      <div class="bank">${all.map((x, k) => place.has(x) ? "" : `<span class="dchip c${k % 4}" data-chip="${k}">${esc(x.t)}</span>`).join("")}</div>${place.size === all.length ? `<button class="btn amber big submit" id="chk">Submit ✔</button>` : ""}`;
+    lDnD(G.el, (c, s) => { place.set(all[+c.dataset.chip], +s.dataset.slot); draw(); });
+    const ck = G.el.querySelector("#chk"); if (ck) ck.onclick = () => { all.forEach(x => place.get(x) === x.gi ? G.ok(null) : G.bad(null)); G.el.querySelectorAll(".lgbox span").forEach((s, k) => { }); G.finish(); };
+    G.prog(place.size, all.length);
+  };
+  draw();
+});
+
+tpl("flash", "Flash Cards", "🃏", C3, "qa", "Test yourself using cards with prompts on the front and answers on the back.", G => nextSeq(G, (i, next) => {
+  const it = G.D.items[i];
+  G.el.innerHTML = `<div class="lflip" id="fc"><div class="lfront">${it.img ? `<img src="${it.img}" class="lqimg">` : ""}<h2>${esc(it.q || it.a)}</h2><small>Tap to flip</small></div><div class="lback"><h2>${esc(it.a)}</h2></div></div><div class="row center" id="fb" style="visibility:hidden"><button class="btn teal big" id="y">😀 I knew it</button><button class="btn coral big" id="n">🤔 Still learning</button></div>`;
+  G.el.querySelector("#fc").onclick = () => { G.el.querySelector("#fc").classList.toggle("flipped"); G.el.querySelector("#fb").style.visibility = "visible"; };
+  G.el.querySelector("#y").onclick = () => { G.ok(i); next(); }; G.el.querySelector("#n").onclick = () => { G.bad(i); next(); };
+}));
+
+tpl("speaking", "Speaking Cards", "🗣️", C2, "qa", "Deal out cards at random from a shuffled deck.", G => {
+  const deck = shuffle(G.D.items.map((_, k) => k)); let k = 0;
+  const deal = () => { if (k >= deck.length) return G.finish(); const it = G.D.items[deck[k]]; G.prog(k + 1, deck.length); G.el.innerHTML = `<div class="lcardd" style="animation:pop .5s"><span>🂠</span>${it.img ? `<img src="${it.img}" class="lqimg">` : ""}<h2>${esc(it.q || it.a)}</h2>${it.q ? `<p class="note">${esc(it.a)}</p>` : ""}</div><div class="row center"><button class="btn amber big" id="dl">🃏 Deal next card</button></div>`; G.el.querySelector("#dl").onclick = () => { k++; beep("tick"); deal(); }; };
+  deal();
+}, { scored: false, min: 1 });
+
+tpl("complete", "Complete the Sentence", "✍️", C1, "cloze", "A cloze activity: drag and drop words into the blanks of a text.", G => {
+  const parts = G.D.text.split(/(\*[^*]+\*)/), blanks = parts.filter(p => /^\*.*\*$/.test(p)).map(p => p.slice(1, -1)); G.total = blanks.length; const place = {};
+  const words = shuffle(blanks.map((w, k) => ({ w, k })));
+  const draw = () => { let b = 0; G.el.innerHTML = `<div class="lcloze">${parts.map(p => /^\*.*\*$/.test(p) ? (k => `<span class="lslot inl ${place[k] ? "full" : ""}" data-slot="${k}">${place[k] ? esc(place[k].w) : "____"}</span>`)(b++) : esc(p)).join("")}</div>
+    <div class="bank">${words.map((x, k) => Object.values(place).includes(x) ? "" : `<span class="dchip c${k % 4}" data-chip="${k}">${esc(x.w)}</span>`).join("")}</div>${Object.keys(place).length === blanks.length ? `<button class="btn amber big submit" id="chk">Submit ✔</button>` : ""}`;
+    lDnD(G.el, (c, s) => { const x = words[+c.dataset.chip]; for (const k in place) if (place[k] === x) delete place[k]; place[+s.dataset.slot] = x; draw(); });
+    G.el.querySelectorAll(".lslot.full").forEach(s => s.ondblclick = () => { delete place[+s.dataset.slot]; draw(); });
+    const ck = G.el.querySelector("#chk"); if (ck) ck.onclick = () => { blanks.forEach((w, k) => { const ok = norm(place[k].w) === norm(w); ok ? G.ok(k) : G.bad(k); G.el.querySelector(`[data-slot="${k}"]`).classList.add(ok ? "good" : "nope"); }); ck.remove(); G.after(2000, () => G.finish()); }; };
+  draw();
+});
+
+tpl("findmatch", "Find the Match", "🎯", C6, "pairs", "Tap the matching answer to eliminate it. Repeat until all answers are gone.", G => {
+  const ord = shuffle(G.D.items.map((_, k) => k)), gone = new Set(); let i = 0, tiles = shuffle(ord.slice());
+  const draw = () => { if (i >= ord.length) return G.finish(); G.prog(i + 1, ord.length); const it = G.D.items[ord[i]];
+    G.el.innerHTML = qCard({ q: it.q, img: it.img }) + `<div class="ltiles">${tiles.map(id => `<button class="ltl ${gone.has(id) ? "gone" : ""}" data-t="${id}">${esc(G.D.items[id].a)}</button>`).join("")}</div>`;
+    G.el.querySelectorAll("[data-t]").forEach(b => b.onclick = e => { const id = +b.dataset.t; if (gone.has(id)) return; if (id === ord[i]) { G.ok(ord[i], 10, e.clientX, e.clientY); gone.add(id); i++; G.after(300, draw); } else { G.bad(ord[i], 5, e.clientX, e.clientY); b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 400); } }); };
+  draw();
+});
+
+tpl("type", "Type the Answer", "⌨️", C4, "qa", "Type the correct answer for each prompt or question.", G => nextSeq(G, (i, next) => {
+  const it = G.D.items[i];
+  G.el.innerHTML = qCard(it) + `<div class="row center" style="flex-wrap:nowrap;max-width:600px;margin:0 auto"><input id="ta" placeholder="Type your answer" autocomplete="off"><button class="btn amber" id="tg">Enter</button></div><p class="lans" id="tr"></p>`;
+  const inp = G.el.querySelector("#ta"); inp.focus();
+  const go = () => { const ok = norm(inp.value) === norm(it.a); inp.disabled = true; G.el.querySelector("#tg").disabled = true; ok ? G.ok(i) : G.bad(i); G.el.querySelector("#tr").innerHTML = ok ? "✅ Correct!" : `❌ Answer: <b>${esc(it.a)}</b>`; G.after(ok ? 300 : 900, next); };
+  G.el.querySelector("#tg").onclick = go; inp.onkeydown = e => e.key === "Enter" && go();
+}));
+
+tpl("pairs", "Matching Pairs", "🧩", C5, "pairs", "Tap a pair of tiles at a time to reveal if they are a match.", G => {
+  const ids = shuffle(G.D.items.map((_, k) => k)).slice(0, 8); G.total = ids.length;
+  const cards = shuffle(ids.flatMap(id => [{ id, t: G.D.items[id].q, img: G.D.items[id].img }, { id, t: G.D.items[id].a }])); let open = [], done = new Set(), lock = false, moves = 0;
+  G.el.innerHTML = `<div class="lmem" style="--n:${Math.ceil(Math.sqrt(cards.length))}">${cards.map((c, k) => `<button class="lmc" data-c="${k}"><span class="b">?</span><span class="f">${c.img ? `<img src="${c.img}">` : ""}${esc(c.t)}</span></button>`).join("")}</div>`;
+  G.el.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
+    const k = +b.dataset.c; if (lock || done.has(k) || open.includes(k)) return; b.classList.add("up"); open.push(k); beep("tick");
+    if (open.length === 2) { moves++; lock = true; const [a, c] = open;
+      if (cards[a].id === cards[c].id) { done.add(a); done.add(c); G.ok(cards[a].id); G.el.querySelectorAll(`[data-c="${a}"],[data-c="${c}"]`).forEach(x => x.classList.add("done")); open = []; lock = false; G.prog(done.size / 2, ids.length); if (done.size === cards.length) G.after(700, () => G.finish()); }
+      else G.after(900, () => { G.wrong++; G.el.querySelectorAll(`[data-c="${a}"],[data-c="${c}"]`).forEach(x => x.classList.remove("up")); open = []; lock = false; }); }
+  });
+}, { min: 3 });
+
+tpl("spell", "Spell the Word", "🐝", C3, "words", "Drag or type the letters into their correct positions to spell the answer.", G => nextSeq(G, (i, next) => {
+  const w = G.D.items[i].a, ABC = "ABCDEFGHIJKLMNOPRSTUVWY"; const extra = Array.from({ length: Math.min(4, Math.ceil(w.length / 2)) }, () => ABC[Math.random() * ABC.length | 0]);
+  const tiles = shuffle([...w.split(""), ...extra]); const got = []; const used = new Set();
+  const draw = () => { G.el.innerHTML = qCard({ q: G.D.items[i].q || "Spell the word", img: G.D.items[i].img }) + `<div class="lslots">${w.split("").map((c, k) => `<span class="ltile ${got[k] != null ? "on" : ""}">${got[k] != null ? tiles[got[k]] : k === 0 ? `<i>${c}</i>` : ""}</span>`).join("")}</div><div class="lslots">${tiles.map((t, k) => `<button class="ltile pick" data-l="${k}" ${used.has(k) ? "disabled" : ""}>${t}</button>`).join("")}</div><div class="row center"><button class="btn sm ghost" id="un">⌫ Undo</button></div>`;
+    G.el.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const k = +b.dataset.l; got.push(k); used.add(k); beep("tick"); if (got.length === w.length) { const ok = got.map(g => tiles[g]).join("") === w; ok ? G.ok(i) : G.bad(i); draw(); G.el.querySelector(".lslots").classList.add(ok ? "good" : "nope"); if (!ok) G.el.insertAdjacentHTML("beforeend", `<p class="lans">${w}</p>`); return next(); } draw(); });
+    G.el.querySelector("#un").onclick = () => { const k = got.pop(); if (k != null) used.delete(k); draw(); }; };
+  draw();
+}));
+
+tpl("diagram", "Labelled Diagram", "🗺️", C1, "diagram", "Drag and drop the labels to their correct place on the picture.", G => {
+  const pins = G.D.pins; G.total = pins.length; const place = {}; const labels = shuffle(pins.map((p, k) => k));
+  const draw = () => { G.el.innerHTML = `<div class="ldiag play"><img src="${G.D.img}">${pins.map((p, k) => `<span class="lpin drop ${place[k] != null ? "full" : ""}" data-slot="${k}" style="left:${p.x * 100}%;top:${p.y * 100}%">${place[k] != null ? esc(pins[place[k]].label) : k + 1}</span>`).join("")}</div>
+    <div class="bank">${labels.map(k => Object.values(place).includes(k) ? "" : `<span class="dchip c${k % 4}" data-chip="${k}">${esc(pins[k].label)}</span>`).join("")}</div>${Object.keys(place).length === pins.length ? `<button class="btn amber big submit" id="chk">Submit ✔</button>` : ""}`;
+    lDnD(G.el, (c, s) => { const id = +c.dataset.chip; for (const k in place) if (place[k] === id) delete place[k]; place[+s.dataset.slot] = id; draw(); });
+    const ck = G.el.querySelector("#chk"); if (ck) ck.onclick = () => { pins.forEach((p, k) => { const ok = place[k] === k; ok ? G.ok(k) : G.bad(k); G.el.querySelector(`[data-slot="${k}"]`).classList.add(ok ? "good" : "nope"); }); ck.remove(); G.after(2200, () => G.finish()); }; };
+  draw();
+});
+
+tpl("wordsearch", "Wordsearch", "🔎", C5, "words", "Words are hidden in a letter grid. Find them as fast as you can.", G => {
+  const words = G.D.items.map(x => x.a).filter(w => w.length <= 12).slice(0, 10); G.total = words.length;
+  const N = Math.max(10, Math.min(14, Math.max(...words.map(w => w.length)) + 3)), grid = Array.from({ length: N }, () => Array(N).fill("")), dirs = [[0, 1], [1, 0], [1, 1], [-1, 1]], pos = {};
+  words.forEach(w => { for (let t = 0; t < 300; t++) { const [dy, dx] = dirs[Math.random() * dirs.length | 0], y0 = Math.random() * N | 0, x0 = Math.random() * N | 0, cells = []; let ok = true; for (let k = 0; k < w.length; k++) { const y = y0 + dy * k, x = x0 + dx * k; if (y < 0 || x < 0 || y >= N || x >= N || (grid[y][x] && grid[y][x] !== w[k])) { ok = false; break; } cells.push([y, x]); } if (ok) { cells.forEach(([y, x], k) => grid[y][x] = w[k]); pos[w] = cells; break; } } });
+  const A = "ABCDEFGHIJKLMNOPRSTUVWY"; grid.forEach(r => r.forEach((c, x) => { if (!c) r[x] = A[Math.random() * A.length | 0]; }));
+  const found = new Set(); let start = null;
+  G.el.innerHTML = `<div class="lws"><div class="lwg" style="--n:${N}">${grid.map((r, y) => r.map((c, x) => `<span data-y="${y}" data-x="${x}">${c}</span>`).join("")).join("")}</div><div class="lwl">${words.map(w => `<span data-w="${w}">${w}</span>`).join("")}<p class="note">Drag from the first letter to the last letter (or tap both).</p></div></div>`;
+  const cell = e => { const t = document.elementFromPoint(e.clientX, e.clientY); return t && t.dataset && t.dataset.y != null ? [+t.dataset.y, +t.dataset.x] : null; };
+  const g = G.el.querySelector(".lwg");
+  const tryEnd = end => { if (!start || !end) return; const hit = words.find(w => !found.has(w) && pos[w] && ((pos[w][0] + "" === start + "" && pos[w].at(-1) + "" === end + "") || (pos[w].at(-1) + "" === start + "" && pos[w][0] + "" === end + ""))); g.querySelectorAll(".sel").forEach(s => s.classList.remove("sel")); if (hit) { found.add(hit); pos[hit].forEach(([y, x]) => g.querySelector(`[data-y="${y}"][data-x="${x}"]`).classList.add("got")); G.el.querySelector(`[data-w="${hit}"]`).classList.add("got"); G.ok(words.indexOf(hit)); G.prog(found.size, words.length); if (found.size === words.length) G.after(800, () => G.finish()); } else if (start + "" !== end + "") beep("tick"); start = null; };
+  g.onpointerdown = e => { const c = cell(e); if (!c) return; if (start && start + "" !== c + "") return tryEnd(c); start = c; g.querySelector(`[data-y="${c[0]}"][data-x="${c[1]}"]`).classList.add("sel"); };
+  g.onpointerup = e => { const c = cell(e); if (c && start && c + "" !== start + "") tryEnd(c); };
+  G.prog(0, words.length);
+}, { min: 3 });
+
+tpl("fliptiles", "Flip Tiles", "🔄", C6, "qa", "Explore a series of two-sided tiles by tapping to zoom and flip.", G => {
+  const seen = new Set();
+  G.el.innerHTML = `<div class="lftiles">${G.D.items.map((it, k) => `<div class="lflip sm" data-f="${k}"><div class="lfront">${it.img ? `<img src="${it.img}">` : ""}<b>${esc(it.q || it.a)}</b></div><div class="lback"><b>${esc(it.a)}</b></div></div>`).join("")}</div><div class="row center"><button class="btn amber" id="fd">Finish</button></div>`;
+  G.el.querySelectorAll("[data-f]").forEach(t => t.onclick = () => { t.classList.toggle("flipped"); seen.add(t.dataset.f); beep("tick"); G.prog(seen.size, G.D.items.length); });
+  G.el.querySelector("#fd").onclick = () => G.finish();
+}, { scored: false });
+
+tpl("hangman", "Hangman", "🪢", C2, "words", "Try to complete the word by picking the correct letters.", G => nextSeq(G, (i, next) => {
+  const w = G.D.items[i].a, tried = new Set(); let miss = 0; const MAX = 6;
+  const draw = () => { const done = w.split("").every(c => tried.has(c)); const parts = ["🙂", "|", "/", "\\", "/", "\\"].slice(0, miss);
+    G.el.innerHTML = qCard({ q: G.D.items[i].q ? "Hint: " + G.D.items[i].q : "Guess the word" }) + `<div class="lhang"><div class="lgal">${"❤️".repeat(MAX - miss)}${"🖤".repeat(miss)}</div><div class="lslots">${w.split("").map(c => `<span class="ltile ${tried.has(c) ? "on" : ""}">${tried.has(c) || miss >= MAX ? c : ""}</span>`).join("")}</div></div>
+    <div class="lkeys">${"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("").map(c => `<button data-c="${c}" ${tried.has(c) || done || miss >= MAX ? "disabled" : ""} class="${tried.has(c) ? (w.includes(c) ? "hit" : "miss") : ""}">${c}</button>`).join("")}</div>`;
+    G.el.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { const c = b.dataset.c; tried.add(c); if (!w.includes(c)) { miss++; beep("tick"); } const won = w.split("").every(x => tried.has(x)); if (won) { G.ok(i); draw(); return next(); } if (miss >= MAX) { G.bad(i); draw(); return next(); } draw(); }); };
+  draw();
+}));
+
+tpl("crossword", "Crossword", "📰", C4, "words", "Use the clues to solve the crossword. Tap a word and type in the answer.", G => {
+  const W = shuffle(G.D.items.filter(x => x.a.length <= 12)).slice(0, 10).sort((a, b) => b.a.length - a.a.length); const placed = [], grid = {};
+  const can = (w, x, y, d) => { for (let k = 0; k < w.length; k++) { const cx = x + (d ? 0 : k), cy = y + (d ? k : 0), c = grid[cx + "," + cy]; if (c && c !== w[k]) return false; if (!c) { const n1 = d ? grid[(cx - 1) + "," + cy] : grid[cx + "," + (cy - 1)], n2 = d ? grid[(cx + 1) + "," + cy] : grid[cx + "," + (cy + 1)]; if (n1 || n2) return false; } } const b = d ? grid[x + "," + (y - 1)] : grid[(x - 1) + "," + y], a = d ? grid[x + "," + (y + w.length)] : grid[(x + w.length) + "," + y]; return !b && !a; };
+  const put = (it, x, y, d) => { for (let k = 0; k < it.a.length; k++) grid[(x + (d ? 0 : k)) + "," + (y + (d ? k : 0))] = it.a[k]; placed.push({ it, x, y, d }); };
+  W.forEach((it, n) => { if (!n) return put(it, 0, 0, 0); let best = null; placed.forEach(p => { for (let a = 0; a < p.it.a.length && !best; a++) for (let b = 0; b < it.a.length && !best; b++) if (p.it.a[a] === it.a[b]) { const d = 1 - p.d, x = p.d ? p.x - b : p.x + a, y = p.d ? p.y + a : p.y - b; if (d === 1 ? can(it.a, p.x + a, p.y - b, 1) : can(it.a, p.x - b, p.y + a, 0)) best = d === 1 ? [p.x + a, p.y - b, 1] : [p.x - b, p.y + a, 0]; } }); if (best) put(it, ...best); });
+  const xs = Object.keys(grid).map(k => +k.split(",")[0]), ys = Object.keys(grid).map(k => +k.split(",")[1]), mx = Math.min(...xs), my = Math.min(...ys), cw = Math.max(...xs) - mx + 1, ch = Math.max(...ys) - my + 1;
+  placed.forEach((p, k) => p.n = k + 1); G.total = placed.length;
+  G.el.innerHTML = `<div class="lcw"><div class="lcg" style="grid-template-columns:repeat(${cw},1fr);aspect-ratio:${cw}/${ch}">${Array.from({ length: ch }, (_, y) => Array.from({ length: cw }, (_, x) => { const key = (x + mx) + "," + (y + my), st = placed.find(p => p.x === x + mx && p.y === y + my); return grid[key] ? `<div class="lcc">${st ? `<i>${st.n}</i>` : ""}<input maxlength="1" data-k="${key}"></div>` : "<div></div>"; }).join("")).join("")}</div>
+    <div class="lclues"><b>Across</b>${placed.filter(p => !p.d).map(p => `<p>${p.n}. ${esc(p.it.q || "?")}</p>`).join("")}<b>Down</b>${placed.filter(p => p.d).map(p => `<p>${p.n}. ${esc(p.it.q || "?")}</p>`).join("")}<button class="btn amber" id="ck">Check ✔</button></div></div>`;
+  const ins = [...G.el.querySelectorAll("[data-k]")];
+  ins.forEach((inp, k) => inp.oninput = () => { inp.value = inp.value.toUpperCase(); if (inp.value && ins[k + 1]) ins[k + 1].focus(); });
+  G.el.querySelector("#ck").onclick = () => { placed.forEach((p, k) => { let ok = true; for (let j = 0; j < p.it.a.length; j++) { const key = (p.x + (p.d ? 0 : j)) + "," + (p.y + (p.d ? j : 0)); if ((G.el.querySelector(`[data-k="${key}"]`).value || "") !== p.it.a[j]) ok = false; } ok ? G.ok(k) : G.bad(k); }); ins.forEach(inp => { inp.classList.add(inp.value === grid[inp.dataset.k] ? "good" : "nope"); inp.value = grid[inp.dataset.k]; }); G.el.querySelector("#ck").remove(); G.after(2500, () => G.finish()); };
+}, { min: 3 });
+
+tpl("truefalse", "True or False", "✅", C1, "qa", "Items fly by at speed. See how many you can get right before the time runs out.", G => nextSeq(G, (i, next) => {
+  const it = G.D.items[i], truth = Math.random() < .5, shown = truth ? it.a : (wrongs(G.D.items, i, 1)[0] || it.a), real = truth || norm(shown) === norm(it.a); let done = false;
+  G.el.innerHTML = qCard(it, `<div class="ltf">${esc(shown)}</div>`) + `<div class="ltbar"><i id="tb"></i></div><div class="lch two"><button class="ans c3" data-v="1"><span class="shape">✔</span>True</button><button class="ans c0" data-v="0"><span class="shape">✖</span>False</button></div>`;
+  const bar = G.el.querySelector("#tb"); bar.style.transition = "width 6s linear"; requestAnimationFrame(() => bar.style.width = "0%");
+  const pick = (v, x, y) => { if (done) return; done = true; (v === real) ? G.ok(i, 10, x, y) : G.bad(i, 0, x, y); next(); };
+  G.el.querySelectorAll("[data-v]").forEach(b => b.onclick = e => pick(b.dataset.v === "1", e.clientX, e.clientY)); G.after(6000, () => pick(null));
+}));
+
+/* arena-style action games (canvas) */
+function arena(G, setup) { G.el.innerHTML = `<div class="larena"><div class="lprompt" id="lpq"></div><canvas id="lac"></canvas><div class="llives" id="llv"></div></div>`; const cv = G.el.querySelector("#lac"), ctx = cv.getContext("2d"); const rs = () => { const r = cv.getBoundingClientRect(); cv.width = r.width; cv.height = r.height; }; rs(); addEventListener("resize", rs); G.timers.push({ c: () => removeEventListener("resize", rs) }); return { cv, ctx, q: t => G.el.querySelector("#lpq").innerHTML = t, lives: n => G.el.querySelector("#llv").textContent = "❤️".repeat(Math.max(0, n)) }; }
+function bubble(ctx, x, y, t, col, r = 14) { ctx.font = "800 18px Nunito,Arial"; const w = Math.min(260, ctx.measureText(t).width + 26); ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y - 22, w, 44, r) : ctx.rect(x - w / 2, y - 22, w, 44); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(t.length > 26 ? t.slice(0, 25) + "…" : t, x, y + 1); return w; }
+const qOrder = G => { const o = shuffle(G.D.items.map((_, k) => k)); let k = 0; return { get cur() { return o[k]; }, next() { k++; G.prog(k + 1, o.length); return k < o.length; }, get k() { return k; } }; };
+
+tpl("fruit", "Flying Fruit", "🍉", C2, "qa", "Answers move across the screen. Tap the correct answer when you see it.", G => {
+  const A = arena(G), Q = qOrder(G), F = ["🍉", "🍎", "🍊", "🍍", "🥭", "🍇"]; let items = [], lives = 3, spawn = 0; G.prog(1, G.D.items.length);
+  const setQ = () => A.q(esc(G.D.items[Q.cur].q || "Tap the correct answer"));
+  setQ(); A.lives(lives);
+  A.cv.onpointerdown = e => { const r = A.cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; const hit = items.find(it => Math.abs(it.x - x) < it.w / 2 && Math.abs(it.y - y) < 40); if (!hit) return; items = items.filter(i => i !== hit); if (hit.good) { G.ok(Q.cur, 10, e.clientX, e.clientY); items = []; if (!Q.next()) return G.finish(); setQ(); } else { G.bad(Q.cur, 5, e.clientX, e.clientY); A.lives(--lives); if (lives <= 0) G.finish(); } };
+  G.loop((dt, now) => { const { cv, ctx } = A; ctx.clearRect(0, 0, cv.width, cv.height); if (now > spawn) { const ops = choicesFor(G.D.items, Q.cur); const t = ops[Math.random() * ops.length | 0]; const dir = Math.random() < .5 ? 1 : -1; items.push({ t, good: norm(t) === norm(G.D.items[Q.cur].a), x: dir > 0 ? -140 : cv.width + 140, y: 60 + Math.random() * (cv.height - 120), v: dir * (90 + Math.random() * 90), e: F[Math.random() * F.length | 0], w: 200 }); spawn = now + 900; }
+    items.forEach(it => { it.x += it.v * dt; ctx.font = "40px serif"; ctx.textAlign = "center"; ctx.fillText(it.e, it.x, it.y - 34); it.w = bubble(ctx, it.x, it.y, it.t, "#7B61FF"); }); items = items.filter(it => it.x > -300 && it.x < cv.width + 300); });
+});
+
+tpl("airplane", "Airplane", "✈️", C1, "qa", "Use touch or the keyboard to fly into the correct answers and avoid the wrong ones.", G => {
+  const A = arena(G), Q = qOrder(G); let py = .5, target = .5, clouds = [], spawn = 0, lives = 3; G.prog(1, G.D.items.length);
+  const setQ = () => A.q(esc(G.D.items[Q.cur].q || "Fly into the correct answer")); setQ(); A.lives(lives);
+  A.cv.onpointermove = A.cv.onpointerdown = e => { const r = A.cv.getBoundingClientRect(); target = (e.clientY - r.top) / r.height; };
+  const key = e => { if (e.key === "ArrowUp") target = Math.max(.08, target - .12); if (e.key === "ArrowDown") target = Math.min(.92, target + .12); }; addEventListener("keydown", key); G.timers.push(setTimeout(() => {}, 0)); const off = () => removeEventListener("keydown", key);
+  G.loop((dt, now) => { const { cv, ctx } = A; if (!G.alive) { off(); return false; } ctx.clearRect(0, 0, cv.width, cv.height); py += (target - py) * Math.min(1, dt * 6);
+    if (now > spawn) { const ops = choicesFor(G.D.items, Q.cur, 3); const lanes = shuffle([.2, .5, .8]); ops.forEach((t, k) => clouds.push({ t, good: norm(t) === norm(G.D.items[Q.cur].a), x: cv.width + 120 + k * 10, y: lanes[k] })); spawn = now + 3800; }
+    const X = 90, Y = py * cv.height; ctx.font = "56px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("🛩️", X, Y);
+    clouds.forEach(c => { c.x -= 160 * dt; ctx.font = "70px serif"; ctx.fillText("☁️", c.x, c.y * cv.height); bubble(ctx, c.x, c.y * cv.height + 34, c.t, c.good ? "#1368CE" : "#1368CE"); });
+    const hit = clouds.find(c => Math.abs(c.x - X) < 60 && Math.abs(c.y * cv.height - Y) < 55);
+    if (hit) { clouds = []; spawn = now + 600; if (hit.good) { G.ok(Q.cur, 10); if (!Q.next()) { off(); G.finish(); return false; } setQ(); } else { G.bad(Q.cur, 5); A.lives(--lives); if (lives <= 0) { off(); G.finish(); return false; } } }
+    clouds = clouds.filter(c => c.x > -150); });
+});
+
+tpl("maze", "Maze Chase", "👾", C4, "qa", "Run to the correct answer zone, while avoiding the enemies.", G => {
+  const A = arena(G), Q = qOrder(G); let p = { x: .5, y: .5 }, dir = { x: 0, y: 0 }, foes = [], zones = [], lives = 3; G.prog(1, G.D.items.length);
+  const setQ = () => { A.q(esc(G.D.items[Q.cur].q || "Run to the correct answer")); const ops = choicesFor(G.D.items, Q.cur); const spots = [[.12, .14], [.88, .14], [.12, .88], [.88, .88]]; zones = ops.map((t, k) => ({ t, good: norm(t) === norm(G.D.items[Q.cur].a), x: spots[k][0], y: spots[k][1] })); p = { x: .5, y: .5 }; foes = Array.from({ length: 2 + Math.min(3, Q.k) }, () => ({ x: Math.random(), y: Math.random() < .5 ? .3 : .7, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 })); };
+  setQ(); A.lives(lives);
+  const key = e => { const m = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (m) { e.preventDefault(); dir = { x: m[0], y: m[1] }; } }; const keyup = () => dir = { x: 0, y: 0 };
+  addEventListener("keydown", key); addEventListener("keyup", keyup); const off = () => { removeEventListener("keydown", key); removeEventListener("keyup", keyup); };
+  let drag = null; A.cv.onpointerdown = e => { drag = e; }; A.cv.onpointermove = e => { if (!drag) return; const r = A.cv.getBoundingClientRect(); const tx = (e.clientX - r.left) / r.width, ty = (e.clientY - r.top) / r.height; const d = Math.hypot(tx - p.x, ty - p.y) || 1; dir = { x: (tx - p.x) / d, y: (ty - p.y) / d }; }; A.cv.onpointerup = () => { drag = null; dir = { x: 0, y: 0 }; };
+  let hurt = 0;
+  G.loop((dt, now) => { const { cv, ctx } = A; if (!G.alive) { off(); return false; } ctx.clearRect(0, 0, cv.width, cv.height); p.x = Math.max(.03, Math.min(.97, p.x + dir.x * .35 * dt)); p.y = Math.max(.05, Math.min(.95, p.y + dir.y * .35 * dt));
+    zones.forEach((z, k) => { ctx.fillStyle = ["#E21B3C", "#1368CE", "#D89E00", "#26890C"][k] + "cc"; ctx.beginPath(); ctx.arc(z.x * cv.width, z.y * cv.height, 60, 0, 7); ctx.fill(); bubble(ctx, z.x * cv.width, z.y * cv.height, z.t, "#2b2140"); });
+    foes.forEach(f => { f.x += f.vx * dt; f.y += f.vy * dt; if (f.x < .05 || f.x > .95) f.vx *= -1; if (f.y < .1 || f.y > .9) f.vy *= -1; f.vx += (p.x - f.x) * .02 * dt; f.vy += (p.y - f.y) * .02 * dt; ctx.font = "40px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("👻", f.x * cv.width, f.y * cv.height); if (now > hurt && Math.hypot((f.x - p.x) * cv.width, (f.y - p.y) * cv.height) < 36) { hurt = now + 1500; A.lives(--lives); AUDIO.sfx("wrong"); if (lives <= 0) { off(); G.finish(); return; } } });
+    ctx.globalAlpha = now < hurt ? .5 : 1; ctx.font = "44px serif"; ctx.fillText("🐥", p.x * cv.width, p.y * cv.height); ctx.globalAlpha = 1;
+    const z = zones.find(z => Math.hypot((z.x - p.x) * cv.width, (z.y - p.y) * cv.height) < 55);
+    if (z) { if (z.good) { G.ok(Q.cur, 10); if (!Q.next()) { off(); G.finish(); return false; } setQ(); } else { G.bad(Q.cur, 5); p = { x: .5, y: .5 }; } } });
+});
+
+tpl("whack", "Whack-a-mole", "🔨", C3, "qa", "Moles appear one at a time. Hit only the correct ones to win.", G => {
+  G.el.innerHTML = `<div class="lprompt" id="wq"></div><div class="lholes">${Array.from({ length: 9 }, (_, k) => `<div class="lhole" data-h="${k}"><span class="mole"></span></div>`).join("")}</div>`;
+  const Q = qOrder(G); G.prog(1, G.D.items.length); let cur = null;
+  const setQ = () => G.el.querySelector("#wq").textContent = G.D.items[Q.cur].q || "Hit the correct answer"; setQ();
+  const pop = () => { if (cur) cur.el.classList.remove("up"); const h = Math.random() * 9 | 0, el = G.el.querySelector(`[data-h="${h}"]`), ops = choicesFor(G.D.items, Q.cur), good = Math.random() < .4, t = good ? G.D.items[Q.cur].a : (ops.find(o => norm(o) !== norm(G.D.items[Q.cur].a)) || ops[0]); el.querySelector(".mole").innerHTML = `${cubby(["frog", "bear", "pig", "dog"][Math.random() * 4 | 0], 64)}<b>${esc(t)}</b>`; el.classList.add("up"); cur = { el, good: norm(t) === norm(G.D.items[Q.cur].a), hit: false }; };
+  G.el.querySelectorAll("[data-h]").forEach(el => el.onclick = e => { if (!cur || cur.el !== el || cur.hit) return; cur.hit = true; el.classList.add("bonk"); setTimeout(() => el.classList.remove("bonk", "up"), 250); if (cur.good) { G.ok(Q.cur, 10, e.clientX, e.clientY); if (!Q.next()) return G.finish(); setQ(); } else G.bad(Q.cur, 5, e.clientX, e.clientY); });
+  G.every(1300, pop); pop();
+});
+
+tpl("balloon", "Balloon Pop", "🎈", C6, "pairs", "Pop the balloons to drop each keyword onto its matching definition.", G => {
+  const ord = shuffle(G.D.items.map((_, k) => k)); let i = 0, bx = 0, v = 1;
+  const draw = () => { if (i >= ord.length) return G.finish(); G.prog(i + 1, ord.length); const id = ord[i], defs = shuffle([id, ...shuffle(ord.filter(x => x !== id)).slice(0, 3)]);
+    G.el.innerHTML = `<div class="lball"><div class="lbal" id="bl">🎈<b>${esc(G.D.items[id].q)}</b></div><p class="note" style="text-align:center">Tap the balloon when it is above the matching definition!</p><div class="lcarts">${defs.map(d => `<div class="lcart" data-d="${d}">${G.D.items[d].img ? `<img src="${G.D.items[d].img}">` : ""}${esc(G.D.items[d].a)}</div>`).join("")}</div></div>`;
+    const bl = G.el.querySelector("#bl"), carts = [...G.el.querySelectorAll("[data-d]")]; bx = 0; v = 1; let busy = false;
+    G.loop(dt => { if (busy) return false; const W = G.el.querySelector(".lball").clientWidth - 160; bx += v * dt * 180; if (bx > W) { bx = W; v = -1; } if (bx < 0) { bx = 0; v = 1; } bl.style.transform = `translateX(${bx}px)`; });
+    bl.onclick = e => { if (busy) return; busy = true; const r = bl.getBoundingClientRect(), cx = r.left + r.width / 2; const cart = carts.find(c => { const q = c.getBoundingClientRect(); return cx >= q.left && cx <= q.right; }); bl.classList.add("drop"); if (cart && +cart.dataset.d === id) { cart.classList.add("good"); G.ok(id, 10, e.clientX, e.clientY); } else { (cart || carts[0]).classList.add("nope"); carts.find(c => +c.dataset.d === id).classList.add("good"); G.bad(id, 0, e.clientX, e.clientY); } i++; G.after(1200, draw); };
+  };
+  draw();
+}, { min: 4 });
+
+tpl("rank", "Rank Order", "🔢", C5, "list", "Drag and drop the items into their correct order.", G => {
+  const right = G.D.items.map(x => x.a); let cur = shuffle(right); if (cur.join() === right.join()) cur.reverse(); G.total = right.length; let sel = null;
+  const draw = () => { G.el.innerHTML = qCard({ q: "Put these in the correct order" }) + `<div class="lrank">${cur.map((t, k) => `<div class="lrk ${sel === k ? "sel" : ""}" data-k="${k}"><span class="lnum">${k + 1}</span><b>${esc(t)}</b><button data-u="${k}">▲</button><button data-d="${k}">▼</button></div>`).join("")}</div><button class="btn amber big submit" id="chk">Submit ✔</button>`;
+    const sw = (a, b) => { if (b < 0 || b >= cur.length) return; [cur[a], cur[b]] = [cur[b], cur[a]]; sel = null; draw(); };
+    G.el.querySelectorAll("[data-u]").forEach(b => b.onclick = e => { e.stopPropagation(); sw(+b.dataset.u, +b.dataset.u - 1); });
+    G.el.querySelectorAll("[data-d]").forEach(b => b.onclick = e => { e.stopPropagation(); sw(+b.dataset.d, +b.dataset.d + 1); });
+    G.el.querySelectorAll(".lrk").forEach(r => r.onclick = () => { const k = +r.dataset.k; if (sel == null) { sel = k; draw(); } else sw(sel, k); });
+    G.el.querySelector("#chk").onclick = () => { cur.forEach((t, k) => { const ok = t === right[k]; ok ? G.ok(k) : G.bad(k); G.el.querySelectorAll(".lrk")[k].classList.add(ok ? "good" : "nope"); }); G.el.querySelector("#chk").remove(); G.after(2200, () => G.finish()); }; };
+  draw();
+}, { min: 3 });
+
+tpl("pairnopair", "Pair or No Pair", "🃏", C3, "pairs", "Decide whether the two cards belong together or not.", G => nextSeq(G, (i, next) => {
+  const it = G.D.items[i], pair = Math.random() < .5, other = pair ? it.a : wrongs(G.D.items, i, 1)[0] || it.a, real = norm(other) === norm(it.a);
+  G.el.innerHTML = `<div class="lpair"><div class="lcardd">${it.img ? `<img src="${it.img}" class="lqimg">` : ""}<h2>${esc(it.q)}</h2></div><div class="lcardd"><h2>${esc(other)}</h2></div></div><div class="lch two"><button class="ans c3" data-v="1"><span class="shape">🤝</span>Pair</button><button class="ans c0" data-v="0"><span class="shape">🙅</span>No pair</button></div>`;
+  G.el.querySelectorAll("[data-v]").forEach(b => b.onclick = e => { G.el.querySelectorAll("[data-v]").forEach(x => x.disabled = true); (b.dataset.v === "1") === real ? G.ok(i, 10, e.clientX, e.clientY) : G.bad(i, 0, e.clientX, e.clientY); next(); });
+}));
+
+tpl("imagequiz", "Image Quiz", "🖼️", C1, "qa", "An image is revealed slowly. Buzz in when you can answer the question.", G => nextSeq(G, (i, next) => {
+  const it = G.D.items[i], N = 20, order = shuffle([...Array(N).keys()]); let shown = 0, buzzed = false;
+  G.el.innerHTML = `<div class="limq"><div class="limgq">${it.img ? `<img src="${it.img}">` : `<div class="limt">${esc(it.q || "?")}</div>`}<div class="lcover">${Array.from({ length: N }, (_, k) => `<i data-c="${k}"></i>`).join("")}</div></div>${it.q && it.img ? `<h2 style="text-align:center">${esc(it.q)}</h2>` : ""}<div class="row center"><button class="btn coral big" id="bz">🔔 BUZZ!</button></div><div id="io"></div></div>`;
+  const t = G.every(700, () => { if (buzzed) return clearInterval(t); if (shown >= N) return; G.el.querySelector(`[data-c="${order[shown++]}"]`).classList.add("off"); if (shown >= N) G.el.querySelector("#bz").click(); });
+  G.el.querySelector("#bz").onclick = () => { if (buzzed) return; buzzed = true; G.el.querySelector("#bz").remove(); const opts = choicesFor(G.D.items, i); G.el.querySelector("#io").innerHTML = `<div class="lch">${opts.map((o, k) => `<button class="ans c${k}" data-k="${k}">${esc(o)}</button>`).join("")}</div>`;
+    G.el.querySelectorAll("[data-k]").forEach(b => b.onclick = e => { G.el.querySelectorAll("[data-k]").forEach(x => x.disabled = true); G.el.querySelectorAll(".lcover i").forEach(x => x.classList.add("off")); const ok = norm(opts[+b.dataset.k]) === norm(it.a); ok ? G.ok(i, 10 + (N - shown) * 2, e.clientX, e.clientY) : G.bad(i, 0, e.clientX, e.clientY); next(); }); };
+}));
+
+tpl("speedsort", "Speed Sorting", "⚡", C2, "groups", "Drag and drop each item into its correct box. As fast as you can!", G => {
+  const all = shuffle(G.D.groups.flatMap((g, gi) => g.items.map(t => ({ t, gi })))); G.total = all.length; let k = 0;
+  const draw = () => { if (k >= all.length) return G.finish(); G.prog(k + 1, all.length); const x = all[k];
+    G.el.innerHTML = `<div class="lspeed"><div class="lfall" id="lf">${esc(x.t)}</div></div><div class="lgsort">${G.D.groups.map((g, gi) => `<button class="lgbox btn" data-g="${gi}"><b>${esc(g.name)}</b></button>`).join("")}</div>`;
+    const f = G.el.querySelector("#lf"); f.style.animation = "lfall 4s linear forwards";
+    const tm = G.after(4000, () => { G.bad(null); k++; draw(); });
+    G.el.querySelectorAll("[data-g]").forEach(b => b.onclick = e => { clearTimeout(tm); (+b.dataset.g === x.gi) ? G.ok(null, 10, e.clientX, e.clientY) : G.bad(null, 0, e.clientX, e.clientY); k++; G.after(250, draw); }); };
+  draw();
+});
+
+tpl("winlose", "Win or Lose Quiz", "🎲", C4, "qa", "A quiz where you choose how many points each question is worth.", G => nextSeq(G, (i, next) => {
+  G.el.innerHTML = qCard(G.D.items[i]) + `<p class="note" style="text-align:center;font-weight:900">How sure are you? Choose your points first!</p><div class="row center">${[10, 20, 50, 100].map(v => `<button class="btn amber big" data-st="${v}">${v}</button>`).join("")}</div>`;
+  G.el.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { const st = +b.dataset.st; choiceUI(G, i, choicesFor(G.D.items, i), (ok, x, y) => { ok ? G.ok(i, st, x, y) : G.bad(i, st, x, y); next(); }); G.el.insertAdjacentHTML("afterbegin", `<div class="pill" style="display:block;width:max-content;margin:0 auto 8px">🎲 Playing for ${st} points</div>`); });
+}));
+
+tpl("memorize", "Watch and Memorize", "👀", C5, "qa", "Watch carefully and remember the items. At the end, tap the ones you saw.", G => {
+  const ids = shuffle(G.D.items.map((_, k) => k)), seen = ids.slice(0, Math.min(6, Math.ceil(ids.length / 2))), test = shuffle(ids.slice(0, Math.min(ids.length, seen.length * 2))); G.total = test.length; let k = 0;
+  const show = () => { if (k >= seen.length) return quiz(); const it = G.D.items[seen[k]]; G.prog(k + 1, seen.length); G.el.innerHTML = `<div class="lcardd pop">${it.img ? `<img src="${it.img}" class="lqimg">` : ""}<h2>${esc(it.a)}</h2><small>Remember me! 🧠</small></div>`; k++; G.after(1800, show); };
+  const quiz = () => { const pick = new Set(); G.prog(0, 0); G.el.innerHTML = qCard({ q: "Tap every item you saw" }) + `<div class="ltiles">${test.map(id => `<button class="ltl" data-t="${id}">${esc(G.D.items[id].a)}</button>`).join("")}</div><button class="btn amber big submit" id="chk">Submit ✔</button>`;
+    G.el.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { const id = +b.dataset.t; pick.has(id) ? pick.delete(id) : pick.add(id); b.classList.toggle("sel"); });
+    G.el.querySelector("#chk").onclick = () => { test.forEach(id => { const ok = pick.has(id) === seen.includes(id); ok ? G.ok(id) : G.bad(id); G.el.querySelector(`[data-t="${id}"]`).classList.add(seen.includes(id) ? "good" : "nope2"); }); G.el.querySelector("#chk").remove(); G.after(2200, () => G.finish()); }; };
+  show();
+}, { min: 4 });
+
+tpl("math", "Maths Generator", "➗", C3, "math", "Choose an operation and number range. LaroLab creates the math questions for you.", G => nextSeq(G, (i, next) => {
+  const it = G.D.items[i]; G.el.innerHTML = qCard(it) + `<div class="row center" style="flex-wrap:nowrap;max-width:420px;margin:0 auto"><input id="ta" inputmode="numeric" placeholder="Answer" autocomplete="off"><button class="btn amber" id="tg">Enter</button></div><p class="lans" id="tr"></p>`;
+  const inp = G.el.querySelector("#ta"); inp.focus(); const go = () => { const ok = inp.value.trim() === it.a; inp.disabled = true; ok ? G.ok(i) : G.bad(i); G.el.querySelector("#tr").innerHTML = ok ? "✅ Correct!" : `❌ Answer: <b>${it.a}</b>`; G.after(ok ? 300 : 900, next); };
+  G.el.querySelector("#tg").onclick = go; inp.onkeydown = e => e.key === "Enter" && go();
+}));
+
+tpl("magnets", "Word Magnets", "🧲", C6, "sentences", "Drag and drop the words to arrange them into sentences.", G => nextSeq(G, (i, next) => {
+  const words = G.D.items[i].a.split(/\s+/); let cur = shuffle(words.slice()); if (cur.join(" ") === words.join(" ") && words.length > 1) cur.reverse(); let sel = null;
+  const draw = () => { G.el.innerHTML = qCard({ q: "Tap two magnets to swap them and build the sentence" }) + `<div class="lfridge">${cur.map((w, k) => `<button class="lmag ${sel === k ? "sel" : ""}" data-k="${k}" style="transform:rotate(${(k * 37 % 7) - 3}deg)">${esc(w)}</button>`).join("")}</div><button class="btn amber big submit" id="chk">Check ✔</button>`;
+    G.el.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = +b.dataset.k; if (sel == null) sel = k; else { [cur[sel], cur[k]] = [cur[k], cur[sel]]; sel = null; beep("tick"); } draw(); });
+    G.el.querySelector("#chk").onclick = () => { const ok = cur.join(" ") === words.join(" "); ok ? G.ok(i) : G.bad(i); G.el.querySelector(".lfridge").classList.add(ok ? "good" : "nope"); if (!ok) G.el.insertAdjacentHTML("beforeend", `<p class="lans">${esc(G.D.items[i].a)}</p>`); G.el.querySelector("#chk").remove(); next(); }; };
+  draw();
+}), { min: 1 });
+
+/* ---------- assign with QR + results summary ---------- */
+async function laroAssign(A) {
+  const P = laroPrep(A); if (P.err) return toast(P.err);
+  let pin = A.room;
+  if (!pin || !(await DB.get("rooms/" + pin + "/meta"))) { for (let i = 0; i < 10; i++) { pin = String(Math.floor(100000 + Math.random() * 900000)); if (!(await DB.get("rooms/" + pin + "/meta"))) break; } }
+  const items = A.items ? P.data.items.map(x => ({ q: x.q, a: x.a })) : null;
+  await DB.set("rooms/" + pin + "/meta", { kind: "laro", title: P.data.title, tpl: A.tpl, act: { ...A, room: null }, qs: items, created: DB.now(), open: true });
+  A.room = pin; const l = llLoad().filter(x => x.id !== A.id); l.unshift(A); llSave(l);
+  laroResults(A);
+}
+function laroResults(A) {
+  cleanup(); document.body.classList.remove("home"); AUDIO.music("home");
+  const pin = A.room, T = LT[A.tpl]; let meta = null, res = {}, sort = "time", mode = "best";
+  app.innerHTML = header(["LaroLab", "Results"]) + `<div class="lres"><div class="lrhead"><div><a class="note" id="rBack" href="#">← My activities</a><h1>${esc(A.title || T.name)}</h1><div class="row"><span class="pill">${T.icon} ${T.name}</span><span class="pill">📲 Assignment • PIN ${pin}</span><span class="pill" id="rOpen"></span></div></div>
+    <div class="lrqr"><div id="rq"></div><div><small>Learners scan to play</small><div class="pin">${pin}</div></div></div></div>
+    <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="rTog"></button><button class="btn sm teal" id="rCsv">⬇ Download CSV</button><button class="btn sm coral" id="rDel">🗑 Delete results</button><span class="note">Show: </span><button class="btn sm" data-m="best">Best</button><button class="btn sm" data-m="first">First</button><button class="btn sm" data-m="all">All</button></div>
+    <div id="rBody"></div></div>`;
+  bindGo();
+  try { const q = qrcode(0, "M"); q.addData(boardJoinURL(pin)); q.make(); $("#rq").innerHTML = q.createSvgTag({ cellSize: 4, margin: 1, scalable: true }); } catch { $("#rq").textContent = "QR"; }
+  $("#rBack").onclick = e => { e.preventDefault(); viewLaroHome(); };
+  $("#rTog").onclick = () => DB.update(`rooms/${pin}/meta`, { open: !meta.open });
+  $("#rDel").onclick = () => { if (confirm("Delete all results for this assignment?")) DB.remove(`rooms/${pin}/res`); };
+  app.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { mode = b.dataset.m; draw(); });
+  const rows = () => { const all = Object.values(res).flatMap(byPlayer => Object.values(byPlayer || {})); if (mode === "all") return all; const g = {}; all.forEach(r => { const k = r.pid; if (!g[k]) g[k] = []; g[k].push(r); }); return Object.values(g).map(list => mode === "first" ? list.sort((a, b) => a.t - b.t)[0] : list.sort((a, b) => b.score - a.score || a.time - b.time)[0]); };
+  const fmtT = s => s >= 60 ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : s.toFixed(1);
+  $("#rCsv").onclick = () => { const R = rows(); const csv = [["Student", "Submitted", "Score", "Correct", "Incorrect", "Time (s)"], ...R.map(r => [r.name, new Date(r.t).toLocaleString(), r.score, r.right, r.wrong, r.time])].map(x => x.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })); a.download = `LaroLab Results ${A.title || T.name}.csv`.replace(/[^\w.\- ]/g, ""); a.click(); };
+  const draw = () => {
+    app.querySelectorAll("[data-m]").forEach(b => b.className = "btn sm " + (b.dataset.m === mode ? "amber" : "ghost"));
+    if (meta) { $("#rOpen").textContent = meta.open ? "🟢 Open for answers" : "🔴 Closed"; $("#rTog").textContent = meta.open ? "🔒 Close assignment" : "🔓 Reopen assignment"; }
+    const R = rows(), B = $("#rBody");
+    if (!R.length) { B.innerHTML = `<div class="panel" style="text-align:center">${cubby("monkey", 100)}<h2>Waiting for learners…</h2><p class="note">Results appear here live as soon as learners finish.</p></div>`; return; }
+    const n = R.length, avg = R.reduce((s, r) => s + r.score, 0) / n, top = Math.max(...R.map(r => r.score)), topN = R.filter(r => r.score === top).length, fast = R.slice().sort((a, b) => a.time - b.time)[0];
+    const qs = (meta && meta.qs) || [], perQ = qs.map((_, i) => ({ c: R.filter(r => r.per && r.per[i] === 1).length, w: R.filter(r => r.per && r.per[i] === 0).length }));
+    const mxQ = Math.max(1, ...perQ.map(p => p.c + p.w + (n - p.c - p.w)));
+    const scores = {}; R.forEach(r => scores[r.score] = (scores[r.score] || 0) + 1); const sk = Object.keys(scores).map(Number).sort((a, b) => a - b), mxS = Math.max(...Object.values(scores));
+    const sorted = R.slice().sort(sort === "name" ? (a, b) => a.name.localeCompare(b.name) : sort === "score" ? (a, b) => b.score - a.score || a.time - b.time : (a, b) => a.t - b.t);
+    B.innerHTML = `<div class="lrcard"><h3>Summary</h3><div class="lrsum"><div><small>NO. STUDENTS</small><b>${n}</b></div><div><small>AVERAGE SCORE</small><b>${Math.round(avg * 10) / 10}</b></div><div><small>TOP SCORE</small><b>${top}</b><em>${topN} student${topN > 1 ? "s" : ""}</em></div><div><small>FASTEST</small><b>${fmtT(fast.time)}<span>s</span></b><em>${esc(fast.name)}</em></div></div>
+      <div class="lrcharts">${qs.length ? `<div><h4>Correct or incorrect by question</h4><div class="lrbars">${perQ.map((p, i) => `<div class="lrb" title="Q${i + 1}: ${p.c} correct, ${p.w} incorrect"><div class="stk"><i class="w" style="height:${p.w / mxQ * 100}%"></i><i class="c" style="height:${p.c / mxQ * 100}%"></i></div><small>Q${i + 1}</small></div>`).join("")}</div><div class="lrleg"><span class="c"></span>Correct <span class="w"></span>Incorrect</div></div>` : ""}
+      <div><h4>Score distribution</h4><div class="lrbars">${sk.map(s => `<div class="lrb" title="${scores[s]} student(s) scored ${s}"><div class="stk"><i class="c" style="height:${scores[s] / mxS * 100}%"></i></div><small>${s}</small></div>`).join("")}</div></div></div></div>
+      <div class="lrcard"><div class="row" style="justify-content:space-between"><h3>Results by student</h3><div class="row"><small class="note">SORT BY</small>${[["time", "Submission"], ["name", "Name"], ["score", "Correct + Time"]].map(([k, l]) => `<button class="btn sm ${sort === k ? "amber" : "ghost dk"}" data-sort="${k}">${l}</button>`).join("")}</div></div>
+      <div class="lrtable"><table><thead><tr><th>Student</th><th>Submitted</th><th>Score</th><th>Correct</th><th>Incorrect</th><th>Time</th></tr></thead><tbody>${sorted.map(r => `<tr><td>${cubby(r.av || "chick", 26)} ${esc(r.name)}</td><td>${new Date(r.t).toLocaleString([], { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })}</td><td><b>${r.score}</b></td><td>${r.right}</td><td>${r.wrong}</td><td>${fmtT(r.time)}</td></tr>`).join("")}</tbody></table></div></div>
+      ${qs.length ? `<div class="lrcard"><h3>Results by question</h3><div class="lrtable"><table><thead><tr><th>#</th><th>Question</th><th>Correct</th><th>Incorrect</th></tr></thead><tbody>${qs.map((q, i) => `<tr><td>${i + 1}</td><td>${esc(q.q || q.a)}</td><td>${perQ[i].c}</td><td>${perQ[i].w}</td></tr>`).join("")}</tbody></table></div></div>` : ""}`;
+    B.querySelectorAll("[data-sort]").forEach(b => b.onclick = () => { sort = b.dataset.sort; draw(); });
+  };
+  unsubs.push(DB.on(`rooms/${pin}/meta`, v => { meta = v; if (!v) { toast("This assignment was deleted"); return; } draw(); }));
+  unsubs.push(DB.on(`rooms/${pin}/res`, v => { res = v || {}; draw(); }));
+}
+function laroPlayAssigned(pin, me, meta) {
+  if (!meta.open) { app.innerHTML = `<div class="pwrap status">${cubby("panda", 110)}<h2>This activity is closed</h2><p class="note">Ask your teacher to reopen it.</p></div>`; return; }
+  const A = meta.act;
+  const start = () => laroRun(A, {
+    onExit: () => { app.innerHTML = `<div class="pwrap status">${cubby(me.av, 110)}<h2>Thanks for playing, ${esc(me.name)}!</h2><button class="btn amber big" id="again">🔁 Play again</button></div>`; $("#again").onclick = start; },
+    submit: async (r, box) => {
+      box.innerHTML = `<p class="note">Sending your score…</p>`;
+      await DB.set(`rooms/${pin}/res/${me.pid}/${newId()}`, { pid: me.pid, name: me.name, av: me.av, score: r.score, right: r.right, wrong: r.wrong, time: r.time, per: r.per, t: DB.now() });
+      const all = Object.values((await DB.get(`rooms/${pin}/res`)) || {}).flatMap(x => Object.values(x)); const best = {}; all.forEach(x => { if (!best[x.pid] || x.score > best[x.pid].score) best[x.pid] = x; });
+      const top = Object.values(best).sort((a, b) => b.score - a.score || a.time - b.time).slice(0, 5);
+      box.innerHTML = `<p class="note" style="margin-top:10px">✅ Score sent to your teacher</p><div class="board" style="margin-top:8px">${top.map((x, k) => `<div class="brow"><span class="rk">${k + 1}</span>${cubby(x.av, 30)}${esc(x.name)}<span class="sc">${x.score}</span></div>`).join("")}</div>`;
+    },
+  });
+  app.innerHTML = `<div class="pwrap status">${cubby(me.av, 110)}<h2>${esc(meta.title)}</h2><p class="note">${LT[meta.tpl].icon} ${LT[meta.tpl].name}</p><button class="btn amber big" id="go">▶ Start</button></div>`;
+  $("#go").onclick = start;
 }
 
 
