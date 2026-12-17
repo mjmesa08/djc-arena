@@ -683,6 +683,28 @@ body.xmas .lshell{background:linear-gradient(160deg,#1f7a4d,#0f5132)}
 body.xmas .ltop{padding-top:28px}
 body.xmas .fzctl{bottom:16px}
 body.xmas .fzbar{padding-top:24px}
+
+/* ===== DJC Christmas Party Raffle ===== */
+.ptab.xr-tab{background:linear-gradient(135deg,#E21B3C,#26890C)!important;color:#fff!important}
+.xr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+.xr-head h1{margin:0}
+.xr-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media(max-width:900px){.xr-wrap{grid-template-columns:1fr}}
+.xr-nums{margin-top:14px}
+.xr-n{display:inline-block;min-width:44px;text-align:center;font-size:24px;font-family:"Titan One","Nunito",sans-serif}
+.xr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:12px}
+.xr-no{height:46px;border:0;border-radius:12px;background:#fff;color:#2b2140;font-weight:900;font-size:18px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);font-family:inherit}
+.xr-no:hover{transform:translateY(-2px)}
+.xr-no.sel{background:#FFD166;color:#3a2600;outline:4px solid #fff;transform:scale(1.08)}
+.xr-no.done{background:#26890C;color:#fff;opacity:.55;text-decoration:line-through;cursor:not-allowed;box-shadow:none}
+.xr-wl{max-height:420px;overflow:auto;margin-top:10px}
+.xr-tbl{width:100%;border-collapse:collapse;background:#fff;color:#2b2140;border-radius:12px;overflow:hidden;font-size:17px}
+.xr-tbl th{background:#E21B3C;color:#fff;text-align:left;padding:10px 12px;font-size:14px}
+.xr-tbl td{padding:9px 12px;border-bottom:1px solid #eee}
+.xr-tbl td b{color:#E21B3C}
+.xr-tbl tr.new td{background:#FFF4D6;animation:slide .5s both}
+.xr-abs{display:inline-flex;align-items:center;gap:6px;margin:3px 2px;font-size:13px}
+.xr-abs button{border:0;background:rgba(255,255,255,.3);border-radius:6px;cursor:pointer;color:inherit}
 </style>
 </head>
 <body>
@@ -2001,20 +2023,21 @@ const PICKERS = [
   { id: "claw", name: "Claw Machine", icon: "🦾" },
   { id: "hat", name: "Magic Hat", icon: "🎩" },
   { id: "raffle", name: "Raffle Draw", icon: "🎟️" },
+  { id: "xmas", name: "DJC Christmas Party Raffle", icon: "🎄", lock: true },
 ];
 const TOYS = ["🧸", "🐻", "🐰", "🐥", "🦊", "🐼", "🐸", "🐵", "🐷", "🐨", "🦄", "🐙", "🐱", "🐶", "🦁", "🐯"];
 function viewPicker(prefill, fromGame, tab) {
   cleanup(); document.body.classList.remove("home");
   if (H && fromGame) AUDIO.stop(); else AUDIO.music("home");
   tab = tab || localStorage.getItem("djc_ptab") || "wheel";
-  if (!PICKERS.some(p => p.id === tab)) tab = "wheel";
+  if (!PICKERS.some(p => p.id === tab && !p.lock)) tab = "wheel";
   let names = []; try { names = JSON.parse(localStorage.getItem("djcq_wheel") || "[]"); } catch {}
   if (prefill && prefill.length) names = [...new Set([...names, ...prefill])];
   const save = () => localStorage.setItem("djcq_wheel", JSON.stringify(names)); save();
   let hist = []; try { hist = JSON.parse(sessionStorage.getItem("djc_phist") || "[]"); } catch {}
   const P = PICKERS.find(p => p.id === tab);
   app.innerHTML = header(["Name Picker", P.name]) + `
-  <div class="ptabs">${PICKERS.map(p => `<button class="ptab ${p.id === tab ? "on" : ""}" data-pt="${p.id}"><span>${p.icon}</span>${p.name}</button>`).join("")}</div>
+  <div class="ptabs">${PICKERS.map(p => `<button class="ptab ${p.id === tab ? "on" : ""} ${p.lock ? "xr-tab" : ""}" data-pt="${p.id}"><span>${p.icon}</span>${p.name}${p.lock ? " 🔒" : ""}</button>`).join("")}</div>
   <div class="pick-wrap"><div class="pstage" id="stage"></div>
   <div class="panel pside"><h2>👥 Names <span class="pill" id="ncount">0</span></h2>
     <textarea id="nl" placeholder="One name per line">${esc(names.join("\n"))}</textarea>
@@ -2047,7 +2070,7 @@ function viewPicker(prefill, fromGame, tab) {
   $("#rmPicked").onchange = e => localStorage.setItem("djc_premove", e.target.checked ? "1" : "0");
   if ($("#addp")) $("#addp").onclick = () => { names = [...new Set([...names, ...Object.values(H.players).map(p => p.name)])]; setList(); toast("Players added"); };
   if ($("#back")) $("#back").onclick = () => { cleanup(); listenPlayers(); if (H.qi < 0) hostLobby(); else hostFinal(); };
-  app.querySelectorAll("[data-pt]").forEach(b => b.onclick = () => { localStorage.setItem("djc_ptab", b.dataset.pt); viewPicker(null, fromGame, b.dataset.pt); });
+  app.querySelectorAll("[data-pt]").forEach(b => b.onclick = () => { if (b.dataset.pt === "xmas") return xrOpen(); localStorage.setItem("djc_ptab", b.dataset.pt); viewPicker(null, fromGame, b.dataset.pt); });
   $("#ncount").textContent = names.length; drawHist();
   const stop = PK[tab](stage, api);
   unsubs.push(() => stop && stop());
@@ -3198,6 +3221,146 @@ function laroPlayAssigned(pin, me, meta) {
   });
   app.innerHTML = `<div class="pwrap status">${cubby(me.av, 110)}<h2>${esc(meta.title)}</h2><p class="note">${LT[meta.tpl].icon} ${LT[meta.tpl].name}</p><button class="btn amber big" id="go">▶ Start</button></div>`;
   $("#go").onclick = start;
+}
+
+/* ===================== DJC CHRISTMAS PARTY RAFFLE (password protected) ===================== */
+const XR_KEY = "djc_xmasraffle", XR_HASH = "4e7fd341b5813a112c19f88a866bf2bbbee72f5d44ba94f17a754b302454f7aa", XR_MAX = 100;
+async function xrHash(s) { try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); } catch { return s.split("").reverse().join("") === "yenaj" ? XR_HASH : ""; } }
+function xrOpen() {
+  if (sessionStorage.getItem("djc_xr_ok") === "1") return viewXmasRaffle();
+  const m = document.createElement("div"); m.className = "count";
+  m.innerHTML = `<div class="panel" style="width:min(420px,92vw);text-align:center">${cubby("chick", 90)}<h2>🎄 DJC Christmas Party Raffle</h2><p class="note">This raffle is locked. Enter the password.</p>
+    <input id="xrpw" type="password" placeholder="Password" autocomplete="off" style="text-align:center;font-size:20px;margin-top:10px">
+    <p id="xrerr" style="color:#ff9aa8;font-weight:800;min-height:22px;margin:6px 0 0"></p>
+    <div class="row center" style="margin-top:8px"><button class="btn amber big" id="xrgo">🔓 Open</button><button class="btn ghost" id="xrx">Cancel</button></div></div>`;
+  document.body.appendChild(m);
+  const inp = m.querySelector("#xrpw"); setTimeout(() => inp.focus(), 50);
+  const go = async () => {
+    if ((await xrHash(inp.value.trim().toLowerCase())) === XR_HASH) { sessionStorage.setItem("djc_xr_ok", "1"); m.remove(); AUDIO.sfx("correct"); viewXmasRaffle(); }
+    else { m.querySelector("#xrerr").textContent = "Wrong password 🔒"; AUDIO.sfx("wrong"); inp.select(); }
+  };
+  m.querySelector("#xrgo").onclick = go; inp.onkeydown = e => e.key === "Enter" && go();
+  m.querySelector("#xrx").onclick = () => m.remove();
+}
+function viewXmasRaffle() {
+  if (sessionStorage.getItem("djc_xr_ok") !== "1") return xrOpen();
+  cleanup(); document.body.classList.remove("home"); AUDIO.music("home");
+  let S = { n: 84, names: [], wins: [], absent: [], sel: null };
+  try { S = { ...S, ...JSON.parse(localStorage.getItem(XR_KEY) || "{}") }; } catch {}
+  const save = () => { try { localStorage.setItem(XR_KEY, JSON.stringify(S)); } catch {} };
+  const used = no => S.wins.find(w => w.no === no);
+  const pool = () => S.names.filter(n => !S.wins.some(w => w.name === n) && !S.absent.includes(n));
+  app.innerHTML = header(["Name Picker", "DJC Christmas Party Raffle"]) + `
+  <div class="xr-head"><div><h1>🎄 DJC Christmas Party Raffle</h1><p class="sub" style="margin:0">Pick a prize number, then draw a name from the tambiolo.</p></div>
+    <div class="row"><button class="btn sm ghost" id="xrBack">← Name Picker</button><button class="btn sm ghost" id="xrLock">🔒 Lock</button></div></div>
+  <div class="xr-wrap">
+    <div>
+      <div class="raffle"><canvas id="rc" width="900" height="560"></canvas>
+        <div class="ticket" id="tk"><div class="tk-top">🎄 DJC CHRISTMAS RAFFLE</div><div class="tk-prize" id="tkp"></div><div class="tk-name" id="tkn"></div><div class="tk-no" id="tkno"></div></div></div>
+      <div class="panel xr-nums">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <h2 style="margin:0">🎁 Prize number <span class="pill" id="xrSelP">none</span></h2>
+          <div class="row" style="align-items:center"><span class="note">Prizes:</span><button class="btn sm coral" id="xrMinus">−1</button><b id="xrN" class="xr-n"></b><button class="btn sm teal" id="xrPlus">+1</button><button class="btn sm violet" id="xrRand">🎲 Random number</button></div>
+        </div>
+        <div class="xr-grid" id="xrGrid"></div>
+        <div class="row center" style="margin-top:12px"><button class="btn amber big" id="draw">🎰 DRAW A NAME!</button></div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">🏆 Winners <span class="pill" id="xrWc"></span></h2>
+          <div class="row"><button class="btn sm ghost" id="xrRedraw">↻ Redraw (winner absent)</button><button class="btn sm ghost" id="xrUndo">↶ Undo last</button><button class="btn sm teal" id="xrCsv">⬇ Download list</button></div></div>
+        <div id="wl" class="xr-wl"></div>
+      </div>
+    </div>
+    <div class="panel pside">
+      <h2>👥 Teachers <span class="pill" id="ncount">0</span></h2>
+      <p class="note" style="margin:0 0 6px">One name per line. These are the names inside the tambiolo.</p>
+      <textarea id="nl" placeholder="One name per line">${esc(S.names.join("\n"))}</textarea>
+      <p class="note" style="margin-top:8px">In the tambiolo now: <b id="xrLeft">0</b></p>
+      <div id="xrAbs"></div>
+      <div class="row" style="margin-top:12px"><button class="btn sm coral" id="xrReset">🗑 Reset winners</button></div>
+    </div>
+  </div>`;
+  bindGo();
+  $("#xrBack").onclick = () => viewPicker();
+  $("#xrLock").onclick = () => { sessionStorage.removeItem("djc_xr_ok"); viewPicker(); };
+  const nl = $("#nl");
+  const drawGrid = () => {
+    $("#xrN").textContent = S.n;
+    $("#xrGrid").innerHTML = Array.from({ length: S.n }, (_, i) => { const no = i + 1, w = used(no); return `<button class="xr-no ${w ? "done" : ""} ${S.sel === no ? "sel" : ""}" data-no="${no}" ${w ? `title="${esc(w.name)}"` : ""}>${no}</button>`; }).join("");
+    $("#xrGrid").querySelectorAll("[data-no]").forEach(b => b.onclick = () => { const no = +b.dataset.no; if (used(no)) return toast(`Prize #${no} already went to ${used(no).name}`); S.sel = S.sel === no ? null : no; beep("tick"); save(); drawGrid(); });
+    $("#xrSelP").textContent = S.sel ? "#" + S.sel : "none";
+  };
+  const drawSide = () => {
+    $("#ncount").textContent = S.names.length; $("#xrLeft").textContent = pool().length;
+    $("#xrAbs").innerHTML = S.absent.length ? `<p class="note" style="margin:10px 0 4px">Absent (not in the tambiolo):</p>` + S.absent.map((n, i) => `<span class="pill xr-abs">${esc(n)} <button data-ab="${i}" title="Put back in the tambiolo">↩</button></span>`).join(" ") : "";
+    $("#xrAbs").querySelectorAll("[data-ab]").forEach(b => b.onclick = () => { S.absent.splice(+b.dataset.ab, 1); save(); drawSide(); fill(); });
+  };
+  const drawList = () => {
+    $("#xrWc").textContent = S.wins.length;
+    $("#wl").innerHTML = S.wins.length ? `<table class="xr-tbl"><thead><tr><th>Prize #</th><th>Winner</th><th>Draw</th></tr></thead><tbody>${S.wins.map((w, i) => `<tr class="${i === S.wins.length - 1 ? "new" : ""}"><td><b>#${w.no}</b></td><td>${esc(w.name)}</td><td class="note">${i + 1}</td></tr>`).join("")}</tbody></table>`
+      : `<p class="note" style="text-align:center">No winners yet. Pick a prize number, then press DRAW A NAME!</p>`;
+    const last = $("#wl").querySelector("tr.new"); last && last.scrollIntoView({ block: "nearest" });
+  };
+  nl.oninput = () => { S.names = [...new Set(nl.value.split("\n").map(s => s.replace(/^\s*\d+[.)\-]?\s+/, "").trim()).filter(Boolean))]; save(); drawSide(); fill(); };
+  $("#xrPlus").onclick = () => { if (S.n >= XR_MAX) return toast(`Maximum is ${XR_MAX} prizes`); S.n++; save(); drawGrid(); };
+  $("#xrMinus").onclick = () => { if (S.n <= 1) return; if (used(S.n)) return toast(`Prize #${S.n} already has a winner`); if (S.sel === S.n) S.sel = null; S.n--; save(); drawGrid(); };
+  $("#xrRand").onclick = () => { const free = Array.from({ length: S.n }, (_, i) => i + 1).filter(no => !used(no)); if (!free.length) return toast("All prize numbers are done 🎉"); S.sel = free[Math.random() * free.length | 0]; save(); drawGrid(); AUDIO.sfx("correct"); };
+  $("#xrUndo").onclick = () => { if (busy || !S.wins.length) return; const w = S.wins[S.wins.length - 1]; if (!confirm(`Undo: Prize #${w.no} – ${w.name}? The name goes back into the tambiolo.`)) return; S.wins.pop(); S.sel = w.no; save(); drawGrid(); drawList(); drawSide(); fill(); };
+  $("#xrRedraw").onclick = () => { if (busy || !S.wins.length) return; const w = S.wins[S.wins.length - 1]; if (!confirm(`${w.name} is absent? Prize #${w.no} will be drawn again, and ${w.name} will not be drawn again.`)) return; S.wins.pop(); S.absent.push(w.name); S.sel = w.no; save(); drawGrid(); drawList(); drawSide(); fill(); $("#tk").classList.remove("show"); };
+  $("#xrReset").onclick = () => { if (busy) return; if (confirm("Reset ALL winners and absent names? The teacher names and the number of prizes stay.")) { S.wins = []; S.absent = []; S.sel = null; save(); drawGrid(); drawList(); drawSide(); fill(); $("#tk").classList.remove("show"); } };
+  $("#xrCsv").onclick = () => { const csv = [["Prize #", "Winner", "Draw order"], ...S.wins.slice().sort((a, b) => a.no - b.no).map((w, i) => [w.no, w.name, S.wins.indexOf(w) + 1])].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" })); a.download = "DJC Christmas Party Raffle Winners.csv"; a.click(); };
+  /* tambiolo */
+  const cv = $("#rc"), ctx = cv.getContext("2d"), CX = 280, CY = 260, R = 165; let alive = true, ang = 0, spin = .004, busy = false, out = null;
+  const cols = ["#E21B3C", "#26890C", "#D89E00", "#1368CE", "#E21B3C", "#26890C", "#FFFFFF", "#0E9F8E"];
+  let balls = [];
+  function fill() { if (busy) return; const n = Math.min(30, Math.max(pool().length ? 6 : 0, pool().length)); balls = Array.from({ length: n }, (_, i) => ({ x: (Math.random() - .5) * 120, y: 60 + Math.random() * 60, vx: 0, vy: 0, c: cols[i % cols.length], n: i + 1 })); }
+  const hex = (r, a, ox = 0, oy = 0) => Array.from({ length: 6 }, (_, k) => [CX + ox + Math.cos(a + k * Math.PI / 3) * r, CY + oy + Math.sin(a + k * Math.PI / 3) * r]);
+  const loop = () => {
+    if (!alive) return;
+    ang += spin; ctx.clearRect(0, 0, 900, 560);
+    ctx.strokeStyle = "#8a5a2b"; ctx.lineWidth = 16; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(CX - 120, 520); ctx.lineTo(CX, CY); ctx.lineTo(CX + 120, 520); ctx.stroke();
+    ctx.fillStyle = "#5c3a1a"; ctx.fillRect(CX - 170, 515, 340, 18);
+    const back = hex(R, ang, 26, -18), front = hex(R, ang);
+    ctx.strokeStyle = "rgba(255,209,102,.45)"; ctx.lineWidth = 5; ctx.beginPath(); back.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.stroke();
+    const g = .35, rr = 17;
+    balls.forEach(b => { b.vy += g; b.vx *= .99; b.vy *= .99; b.x += b.vx; b.y += b.vy; const d = Math.hypot(b.x, b.y), lim = R * .82 - rr; if (d > lim) { const nx = b.x / d, ny = b.y / d; b.x = nx * lim; b.y = ny * lim; const vn = b.vx * nx + b.vy * ny; b.vx -= 1.6 * vn * nx; b.vy -= 1.6 * vn * ny; if (spin > .01) { b.vx += -ny * spin * 140; b.vy += nx * spin * 140; } } });
+    for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) { const a = balls[i], b = balls[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d > 0 && d < rr * 2) { const o = (rr * 2 - d) / 2, nx = dx / d, ny = dy / d; a.x -= nx * o; a.y -= ny * o; b.x += nx * o; b.y += ny * o; } }
+    balls.forEach(b => { ctx.fillStyle = b.c; ctx.beginPath(); ctx.arc(CX + b.x, CY + b.y, rr, 0, 7); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.beginPath(); ctx.arc(CX + b.x - 5, CY + b.y - 6, 5, 0, 7); ctx.fill(); ctx.font = "16px Arial"; ctx.textAlign = "center"; ctx.fillText("🎄", CX + b.x, CY + b.y + 6); });
+    ctx.strokeStyle = "#FFD166"; ctx.lineWidth = 7; ctx.beginPath(); front.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.stroke();
+    ctx.lineWidth = 3; front.forEach((p, i) => { ctx.beginPath(); ctx.moveTo(...p); ctx.lineTo(...back[i]); ctx.stroke(); });
+    ctx.strokeStyle = "rgba(255,209,102,.35)"; ctx.lineWidth = 2; for (let k = 1; k < 4; k++) { const hh = hex(R * k / 4, ang); ctx.beginPath(); hh.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.stroke(); }
+    ctx.fillStyle = "#FFB703"; ctx.beginPath(); ctx.arc(CX, CY, 14, 0, 7); ctx.fill();
+    const hx = CX + 230, hy = CY; ctx.strokeStyle = "#c0c7d0"; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(CX + R, CY); ctx.lineTo(hx, hy); ctx.stroke();
+    const kx = hx + Math.cos(ang * 2) * 50, ky = hy + Math.sin(ang * 2) * 50; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(kx, ky); ctx.stroke(); ctx.fillStyle = "#E21B3C"; ctx.beginPath(); ctx.arc(kx, ky, 14, 0, 7); ctx.fill();
+    ctx.fillStyle = "#2a1a0a"; ctx.fillRect(CX - 60, 455, 120, 26); ctx.fillStyle = "#FFB703"; ctx.font = "900 14px Arial"; ctx.textAlign = "center"; ctx.fillText("WINNER", CX, 473);
+    if (out) { out.vy += .5; out.y = Math.min(440, out.y + out.vy); ctx.fillStyle = out.c; ctx.beginPath(); ctx.arc(CX, out.y, 22, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "bold 16px Arial"; ctx.fillText("★", CX, out.y + 6); }
+    ctx.font = "900 30px Arial"; ctx.textAlign = "left"; ctx.fillStyle = "#FFD166"; ctx.fillText("🎄 TAMBIOLO", 24, 44); ctx.font = "bold 16px Arial"; ctx.fillStyle = "#fff"; ctx.fillText(`${pool().length} names inside`, 24, 70);
+    if (S.sel) { ctx.font = "900 26px Arial"; ctx.textAlign = "right"; ctx.fillStyle = "#fff"; ctx.fillText(`Drawing for Prize #${S.sel}`, 876, 44); }
+    requestAnimationFrame(loop);
+  };
+  $("#draw").onclick = async () => {
+    if (busy) return;
+    if (!S.sel) return toast("Pick a prize number first 🎁");
+    if (used(S.sel)) return toast(`Prize #${S.sel} already has a winner`);
+    const left = pool(); if (!left.length) return toast(S.names.length ? "Everyone already won! 🎉" : "Add the teachers' names first ➜");
+    busy = true; $("#tk").classList.remove("show"); out = null; AUDIO.music("drumroll");
+    const no = S.sel, win = left[Math.random() * left.length | 0];
+    const t0 = performance.now(); let lastT = 0;
+    while (alive && performance.now() - t0 < 3500) { const k = (performance.now() - t0) / 3500; spin = .004 + Math.sin(k * Math.PI) * .09; if (performance.now() - lastT > 90 - k * 40) { lastT = performance.now(); beep("tick"); } await new Promise(r => requestAnimationFrame(r)); }
+    spin = .004; if (!alive) return;
+    out = { y: CY + R * .7, vy: 0, c: "#E21B3C" }; beep("go");
+    await new Promise(r => setTimeout(r, 700));
+    $("#tkp").textContent = `🎁 PRIZE #${no}`; $("#tkno").textContent = `Draw ${S.wins.length + 1}`; $("#tk").classList.add("show");
+    const tkn = $("#tkn"); let d = 50;
+    for (let k = 0; k < 18 && alive; k++) { tkn.textContent = left[Math.random() * left.length | 0]; beep("tick"); await new Promise(r => setTimeout(r, d)); d *= 1.12; }
+    if (!alive) return;
+    tkn.textContent = win; tkn.classList.add("pop"); setTimeout(() => tkn.classList.remove("pop"), 900);
+    AUDIO.stop(); AUDIO.sfx("bell"); confetti(180); setTimeout(() => alive && !busy && AUDIO.music("home"), 3500);
+    S.wins.push({ no, name: win, t: Date.now() }); S.sel = null; save();
+    drawGrid(); drawList(); drawSide(); busy = false; fill();
+  };
+  drawGrid(); drawList(); drawSide(); fill(); loop();
+  unsubs.push(() => alive = false);
 }
 
 
