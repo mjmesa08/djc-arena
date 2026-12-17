@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Titan+One&display=swap" rel="stylesheet">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>DJC ARENA</title>
+<title>DJC GAMEHub</title>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
 :root{--navy:#081833;--navy2:#13305A;--cyan:#00B4D8;--teal:#0E9F8E;--amber:#FFB703;--coral:#F25C54;--violet:#7B61FF;--ice:#EAF4FB;--ink:#13233F;--muted:#8796AD;
@@ -1163,7 +1163,7 @@ function fitText(root = document) {
 }
 window.addEventListener("resize", () => fitText());
 function header(crumbs) {
-  return `<div class="top"><div class="brand" data-go="home"><div class="logo"><img src="img/logo.png" alt="LPCNSHS-DJC logo"></div><span>DJC ARENA<small>Active Review and Engagement through Networked Assessment</small></span></div>
+  return `<div class="top"><div class="brand" data-go="home"><div class="logo"><img src="img/logo.png" alt="LPCNSHS-DJC logo"></div><span>DJC GAMEHub<small>Gamified Activities for Meaningful Engagement Hub</small></span></div>
   <div class="row">${DB.live ? "" : '<span class="demo">DEMO MODE</span>'}${muteBtn()}<button class="btn sm ghost" data-go="timer">⏱ Timer</button><button class="btn sm ghost" data-go="picker">🎲 Name Picker</button></div></div>
   ${crumbs ? `<div class="crumbs">${crumbs.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}`;
 }
@@ -1210,8 +1210,8 @@ function viewHome() {
   app.innerHTML = header() + `
   <div class="hero">
     <div class="panel herobox"><div class="row" style="gap:8px;margin-bottom:10px"><div class="pill schoolpill" style="margin:0">🏫 ${esc(SCHOOL)}</div>${XMAS ? '<div class="xbadge">🎄 Christmas Edition</div>' : ""}</div>
-      <h1 class="logotype">DJC <span>ARENA</span></h1>
-      <div class="meaning" data-fit>Doña Josefa Campus: Active Review and Engagement through Networked Assessment</div>
+      <h1 class="logotype">DJC <span>GAMEHub</span></h1>
+      <div class="meaning" data-fit>Doña Josefa Campus: Gamified Activities for Meaningful Engagement Hub</div>
       <p class="sub" style="margin-bottom:0">Fun, gamified lessons for every subject. Host live quizzes, post on boards, run live polls, play camera games and pick names.</p>
       <div class="parade">${parade.map((p, i) => `<span style="animation-delay:${i * .15}s">${cubby(p, 54)}</span>`).join("")}</div>
       <div class="credit"><svg class="cat" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g class="tail"><path d="M44 50 C58 50 60 36 52 30" stroke="#FFB703" stroke-width="5" fill="none" stroke-linecap="round"/></g><ellipse cx="30" cy="48" rx="16" ry="11" fill="#FFB703"/><g class="head"><path d="M14 18 L18 4 L26 14 Z M46 18 L42 4 L34 14 Z" fill="#FFB703"/><path d="M17 15 L19 8 L23 13 Z M43 15 L41 8 L37 13 Z" fill="#ff8fab"/><circle cx="30" cy="24" r="16" fill="#FFB703"/><g class="eyes"><ellipse cx="24" cy="23" rx="2.6" ry="3.4" fill="#13233F"/><ellipse cx="36" cy="23" rx="2.6" ry="3.4" fill="#13233F"/></g><path d="M28.5 28 L31.5 28 L30 30 Z" fill="#ff6b8a"/><path d="M30 30 Q27 33 25 31 M30 30 Q33 33 35 31" stroke="#13233F" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M14 27 L21 28 M14 31 L21 30 M46 27 L39 28 M46 31 L39 30" stroke="#7a4a00" stroke-width="1" stroke-linecap="round"/></g><path d="M20 56 v4 M28 57 v4 M36 57 v4" stroke="#e09a00" stroke-width="4" stroke-linecap="round"/></svg>${esc(CREDIT)}</div>
@@ -1241,7 +1241,7 @@ function viewHome() {
     <div class="card" data-arcade="fruit"><span class="tag">CAMERA • TOUCH</span><div class="ic" style="background:linear-gradient(135deg,#ff7b6e,#e21b3c)">🍉</div><b>Slice Frenzy</b><small>Slice flying fruit with your hands in front of the camera. Dodge the bombs!</small></div>
     <div class="card" data-arcade="flap"><span class="tag">CAMERA • TOUCH</span><div class="ic" style="background:linear-gradient(135deg,#FFD166,#FB8500)">🐥</div><b>Chick Rocket</b><small>Flap your arms like wings to launch your chick to the finish line. Fastest flapper wins!</small></div>
   </div>
-  <div class="footer">© DJC ARENA • ${esc(CREDIT)}<br><small>Cursor: "Gliter Blue" by oneloneman (<a href="http://www.rw-designer.com/cursor-set/gliter-blue" target="_blank" style="color:#ffe08a">rw-designer.com</a>), CC BY</small></div>`;
+  <div class="footer">© DJC GAMEHub • ${esc(CREDIT)}<br><small>Cursor: "Gliter Blue" by oneloneman (<a href="http://www.rw-designer.com/cursor-set/gliter-blue" target="_blank" style="color:#ffe08a">rw-designer.com</a>), CC BY</small></div>`;
   bindGo();
   app.querySelectorAll("[data-track]").forEach(el => el.onclick = () => { nav.track = el.dataset.track; go("track"); });
   app.querySelectorAll("[data-arcade]").forEach(el => el.onclick = () => viewArcadeSetup(el.dataset.arcade));
@@ -1253,7 +1253,7 @@ function viewHome() {
 function kitSoon() {
   const m = document.createElement("div"); m.className = "count";
   m.innerHTML = `<div class="panel" style="max-width:640px;text-align:center">${cubby("robot", 110)}<h1>DJCKit</h1><div class="pill" style="background:#FFB703;color:#3a2600;border:0">⏳ AVAILABLE SOON</div>
-    <p class="sub" style="margin-top:14px">Your own class spaces inside DJC ARENA.</p>
+    <p class="sub" style="margin-top:14px">Your own class spaces inside DJC GAMEHub.</p>
     <div style="text-align:left;line-height:1.9;font-weight:700">🏫 One class space per section, each with its own code and QR<br>🙋 <b>ClassPoints</b>: learners earn points and stars when they raise their hands, recite or present<br>📈 Points and stars stay with the learner for the whole quarter<br>🔑 No email or account needed: learners join with the class QR code</div>
     <button class="btn amber big" style="margin-top:16px">Can't wait! 🎉</button></div>`;
   m.onclick = e => { if (e.target === m || e.target.tagName === "BUTTON") m.remove(); };
@@ -1504,7 +1504,7 @@ async function playerJoin(pin) {
   let av = localStorage.getItem("djc_av") || randCubby();
   app.innerHTML = `<div class="pwrap"><div class="status" style="padding:20px 10px"><div id="avbig">${cubby(av, 110)}</div><h2>${esc(meta.subject || "")}</h2><p class="note">${esc(meta.topic || "")} • ${esc(meta.title || "")} • PIN ${esc(pin)}</p></div>
   <div class="panel"><input id="nm" maxlength="20" placeholder="Your name (e.g., Juan D.)" autocomplete="off" value="${esc(localStorage.getItem("djc_name") || "")}"><p class="note" style="margin:12px 0 6px;font-weight:800">Pick your character:</p>${avatarPicker(av)}<button class="btn amber big" id="go" style="width:100%;margin-top:12px">Join ▶</button></div>
-  <div class="footer">DJC ARENA • ${esc(CREDIT)}</div></div>`;
+  <div class="footer">DJC GAMEHub • ${esc(CREDIT)}</div></div>`;
   app.querySelectorAll("[data-av]").forEach(b => b.onclick = () => { av = b.dataset.av; app.querySelectorAll("[data-av]").forEach(x => x.classList.toggle("on", x === b)); $("#avbig").innerHTML = cubby(av, 110); beep("tick"); });
   const submit = async () => {
     const name = $("#nm").value.trim().replace(/\s+/g, " ");
