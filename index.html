@@ -1270,7 +1270,7 @@ function viewHome() {
   app.querySelectorAll("[data-tool]").forEach(el => el.onclick = () => { const t = el.dataset.tool; if (t === "board") viewBoardSetup(); else if (t === "meter") viewMeterHome(); else if (t === "frizie") viewFrizieHome(); else if (t === "laro") viewLaroHome(); else kitSoon(); });
   $("#dfCard").onclick = viewDuelFowlSetup;
   $("#joinBtn").onclick = () => { const p = $("#pinIn").value.trim(); if (/^\d{6}$/.test(p)) playerJoin(p); else toast("The Game PIN has 6 digits"); };
-  $("#pinIn").onkeydown = e => e.key === "Enter" && $("#joinBtn").click();
+  $("#pinIn").onkeydown = e => { if (e.key === "Enter") $("#joinBtn").click(); };
 }
 function kitSoon() {
   const m = document.createElement("div"); m.className = "count";
@@ -1539,7 +1539,7 @@ async function playerJoin(pin) {
     sessionStorage.setItem("djcq_pid_" + pin, pid);
     P = { pin, pid }; playerLoop();
   };
-  $("#go").onclick = submit; $("#nm").onkeydown = e => e.key === "Enter" && submit();
+  $("#go").onclick = submit; $("#nm").onkeydown = e => { if (e.key === "Enter") submit(); };
 }
 async function toolJoin(pin, meta) {
   const key = "djc_tool_" + pin; let me = null; try { me = JSON.parse(sessionStorage.getItem(key) || "null"); } catch {}
@@ -2946,7 +2946,7 @@ tpl("type", "Type the Answer", "⌨️", C4, "qa", "Type the correct answer for 
   G.el.innerHTML = qCard(it) + `<div class="row center" style="flex-wrap:nowrap;max-width:600px;margin:0 auto"><input id="ta" placeholder="Type your answer" autocomplete="off"><button class="btn amber" id="tg">Enter</button></div><p class="lans" id="tr"></p>`;
   const inp = G.el.querySelector("#ta"); inp.focus();
   const go = () => { const ok = norm(inp.value) === norm(it.a); inp.disabled = true; G.el.querySelector("#tg").disabled = true; ok ? G.ok(i) : G.bad(i); G.el.querySelector("#tr").innerHTML = ok ? "✅ Correct!" : `❌ Answer: <b>${esc(it.a)}</b>`; G.after(ok ? 300 : 900, next); };
-  G.el.querySelector("#tg").onclick = go; inp.onkeydown = e => e.key === "Enter" && go();
+  G.el.querySelector("#tg").onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); };
 }));
 
 tpl("pairs", "Matching Pairs", "🧩", C5, "pairs", "Tap a pair of tiles at a time to reveal if they are a match.", G => {
@@ -3148,7 +3148,7 @@ tpl("memorize", "Watch and Memorize", "👀", C5, "qa", "Watch carefully and rem
 tpl("math", "Maths Generator", "➗", C3, "math", "Choose an operation and number range. LaroLab creates the math questions for you.", G => nextSeq(G, (i, next) => {
   const it = G.D.items[i]; G.el.innerHTML = qCard(it) + `<div class="row center" style="flex-wrap:nowrap;max-width:420px;margin:0 auto"><input id="ta" inputmode="numeric" placeholder="Answer" autocomplete="off"><button class="btn amber" id="tg">Enter</button></div><p class="lans" id="tr"></p>`;
   const inp = G.el.querySelector("#ta"); inp.focus(); const go = () => { const ok = inp.value.trim() === it.a; inp.disabled = true; ok ? G.ok(i) : G.bad(i); G.el.querySelector("#tr").innerHTML = ok ? "✅ Correct!" : `❌ Answer: <b>${it.a}</b>`; G.after(ok ? 300 : 900, next); };
-  G.el.querySelector("#tg").onclick = go; inp.onkeydown = e => e.key === "Enter" && go();
+  G.el.querySelector("#tg").onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); };
 }));
 
 tpl("magnets", "Word Magnets", "🧲", C6, "sentences", "Drag and drop the words to arrange them into sentences.", G => nextSeq(G, (i, next) => {
@@ -3224,7 +3224,7 @@ function laroPlayAssigned(pin, me, meta) {
 }
 
 /* ===================== DJC CHRISTMAS PARTY RAFFLE (password protected) ===================== */
-const XR_KEY = "djc_xmasraffle", XR_HASH = "4e7fd341b5813a112c19f88a866bf2bbbee72f5d44ba94f17a754b302454f7aa", XR_MAX = 100;
+const XR_KEY = "djc_xmasraffle", XR_PATH = "rooms/841225/xmasraffle", XR_HASH = "4e7fd341b5813a112c19f88a866bf2bbbee72f5d44ba94f17a754b302454f7aa", XR_MAX = 100;
 async function xrHash(s) { try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); } catch { return s.split("").reverse().join("") === "yenaj" ? XR_HASH : ""; } }
 function xrOpen() {
   if (sessionStorage.getItem("djc_xr_ok") === "1") return viewXmasRaffle();
@@ -3239,19 +3239,21 @@ function xrOpen() {
     if ((await xrHash(inp.value.trim().toLowerCase())) === XR_HASH) { sessionStorage.setItem("djc_xr_ok", "1"); m.remove(); AUDIO.sfx("correct"); viewXmasRaffle(); }
     else { m.querySelector("#xrerr").textContent = "Wrong password 🔒"; AUDIO.sfx("wrong"); inp.select(); }
   };
-  m.querySelector("#xrgo").onclick = go; inp.onkeydown = e => e.key === "Enter" && go();
+  m.querySelector("#xrgo").onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); };
   m.querySelector("#xrx").onclick = () => m.remove();
 }
 function viewXmasRaffle() {
   if (sessionStorage.getItem("djc_xr_ok") !== "1") return xrOpen();
   cleanup(); document.body.classList.remove("home"); AUDIO.music("home");
-  let S = { n: 84, names: [], wins: [], absent: [], sel: null };
-  try { S = { ...S, ...JSON.parse(localStorage.getItem(XR_KEY) || "{}") }; } catch {}
-  const save = () => { try { localStorage.setItem(XR_KEY, JSON.stringify(S)); } catch {} };
+  const norm = v => { v = v || {}; const arr = x => Array.isArray(x) ? x.filter(Boolean) : x && typeof x === "object" ? Object.values(x) : []; return { n: Math.max(1, Math.min(XR_MAX, +v.n || 84)), names: arr(v.names), wins: arr(v.wins).sort((a, b) => (a.t || 0) - (b.t || 0)), absent: arr(v.absent), sel: v.sel || null }; };
+  let S = norm(null);
+  try { S = norm(JSON.parse(localStorage.getItem(XR_KEY) || "null")); } catch {}
+  let saveT = null;
+  const save = (now) => { try { localStorage.setItem(XR_KEY, JSON.stringify(S)); } catch {} clearTimeout(saveT); const push = () => DB.set(XR_PATH, { ...S, sel: S.sel || null, by: Date.now() }).catch(() => toast("Not saved online. Check the internet.")); now === false ? (saveT = setTimeout(push, 500)) : push(); };
   const used = no => S.wins.find(w => w.no === no);
   const pool = () => S.names.filter(n => !S.wins.some(w => w.name === n) && !S.absent.includes(n));
   app.innerHTML = header(["Name Picker", "DJC Christmas Party Raffle"]) + `
-  <div class="xr-head"><div><h1>🎄 DJC Christmas Party Raffle</h1><p class="sub" style="margin:0">Pick a prize number, then draw a name from the tambiolo.</p></div>
+  <div class="xr-head"><div><h1>🎄 DJC Christmas Party Raffle</h1><p class="sub" style="margin:0">Pick a prize number, then draw a name from the tambiolo. <span class="pill" id="xrSync">⏳ Connecting…</span></p></div>
     <div class="row"><button class="btn sm ghost" id="xrBack">← Name Picker</button><button class="btn sm ghost" id="xrLock">🔒 Lock</button></div></div>
   <div class="xr-wrap">
     <div>
@@ -3301,7 +3303,7 @@ function viewXmasRaffle() {
       : `<p class="note" style="text-align:center">No winners yet. Pick a prize number, then press DRAW A NAME!</p>`;
     const last = $("#wl").querySelector("tr.new"); last && last.scrollIntoView({ block: "nearest" });
   };
-  nl.oninput = () => { S.names = [...new Set(nl.value.split("\n").map(s => s.replace(/^\s*\d+[.)\-]?\s+/, "").trim()).filter(Boolean))]; save(); drawSide(); fill(); };
+  nl.oninput = () => { S.names = [...new Set(nl.value.split("\n").map(s => s.replace(/^\s*\d+[.)\-]?\s+/, "").trim()).filter(Boolean))]; save(false); drawSide(); fill(); };
   $("#xrPlus").onclick = () => { if (S.n >= XR_MAX) return toast(`Maximum is ${XR_MAX} prizes`); S.n++; save(); drawGrid(); };
   $("#xrMinus").onclick = () => { if (S.n <= 1) return; if (used(S.n)) return toast(`Prize #${S.n} already has a winner`); if (S.sel === S.n) S.sel = null; S.n--; save(); drawGrid(); };
   $("#xrRand").onclick = () => { const free = Array.from({ length: S.n }, (_, i) => i + 1).filter(no => !used(no)); if (!free.length) return toast("All prize numbers are done 🎉"); S.sel = free[Math.random() * free.length | 0]; save(); drawGrid(); AUDIO.sfx("correct"); };
@@ -3361,6 +3363,18 @@ function viewXmasRaffle() {
   };
   drawGrid(); drawList(); drawSide(); fill(); loop();
   unsubs.push(() => alive = false);
+  /* live sync: every device with the password sees the same raffle */
+  let first = true;
+  unsubs.push(DB.on(XR_PATH, v => {
+    $("#xrSync") && ($("#xrSync").textContent = "🟢 Live on all devices");
+    if (first) { first = false; if (!v) { if (S.names.length || S.wins.length) save(); return; } }
+    if (!v) return;
+    const before = S.wins.length; S = norm(v); try { localStorage.setItem(XR_KEY, JSON.stringify(S)); } catch {}
+    if (busy) return;
+    if (document.activeElement !== nl) nl.value = S.names.join("\n");
+    drawGrid(); drawList(); drawSide(); fill();
+    if (S.wins.length > before && !first) { const w = S.wins[S.wins.length - 1]; $("#tkp").textContent = `🎁 PRIZE #${w.no}`; $("#tkno").textContent = `Draw ${S.wins.length}`; $("#tkn").textContent = w.name; $("#tk").classList.add("show"); }
+  }));
 }
 
 
